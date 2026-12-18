@@ -1,9 +1,9 @@
 /* Studiofy content. Written by the editor at /admin (and by cms/scan.js). Every page reads its words from here.
    Hand edits are fine: what follows the equals sign must stay valid JSON. */
 window.SF_CONTENT = {
- "version": 6,
- "updated": "2026-12-18T21:07:18.120Z",
- "by": "Designer Pics import",
+ "version": 7,
+ "updated": "2026-12-18T21:24:45.021Z",
+ "by": "People wall flip",
  "hero": {
   "word": "Studiofy"
  },
@@ -3742,7 +3742,7 @@ window.SF_CONTENT = {
    },
    {
     "t": "Drag to explore. Hover anyone to see them in colour.",
-    "v": "Drag to explore. Hover anyone to see them in colour.",
+    "v": "Drag to explore. Hover anyone to see their studio.",
     "src": "teamwall.js"
    },
    {

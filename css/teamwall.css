@@ -83,3 +83,19 @@
 @media (max-width: 700px) { .tw-grp span { display: none; } .tw-grp img { max-width: 100%; height: 16px; } }
 @media (prefers-reduced-motion: reduce) { .tw-thumb, .tw-ph { transition: none; } }
 @media (prefers-reduced-transparency: reduce) { .tw-switch { background: #1c1c1a; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* flip: the photo turns over to show the studio's logo (no colour change, no pattern badges) */
+.tw-pat { display: none !important; }
+.tw-sticky.is-explore .tw-card:hover .tw-ph img, .tw-card:focus-visible .tw-ph img { filter: grayscale(1) contrast(1.06); }
+.tw-ph, .tw-back { backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1); }
+.tw-ph { transform: perspective(900px) rotateY(0deg); }
+.tw-back { position: absolute; inset: 0; border-radius: 10px; background: #1c1c1a; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10%; padding: 12%; text-align: center; transform: perspective(900px) rotateY(180deg); pointer-events: none; }
+.tw-back img { max-width: 78%; max-height: 42%; object-fit: contain; }
+.tw-back p { margin: 0; display: grid; gap: 2px; color: #f3f2ea; font-size: clamp(9px, 0.8vw, 12px); line-height: 1.2; }
+.tw-back p b { font-weight: 600; }
+.tw-back p span { opacity: 0.55; }
+.tw-lab { transition: opacity 200ms ease; }
+.tw-sticky.is-explore .tw-card:hover .tw-ph, .tw-card.flip .tw-ph { transform: perspective(900px) rotateY(-180deg); }
+.tw-sticky.is-explore .tw-card:hover .tw-back, .tw-card.flip .tw-back { transform: perspective(900px) rotateY(0deg); }
+.tw-sticky.is-explore .tw-card:hover .tw-lab, .tw-card.flip .tw-lab { opacity: 0 !important; }
+@media (prefers-reduced-motion: reduce) { .tw-ph, .tw-back { transition: none; } }

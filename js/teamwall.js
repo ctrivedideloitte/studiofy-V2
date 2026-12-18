@@ -122,7 +122,13 @@
     cards.forEach((c, i) => { const w = who(i), k = w ? studios.findIndex(st => st.slug === w.studio || st.name === w.studio) : -1; c.city = k >= 0 ? k : pool[i]; });
   }
   /* Pune's people wear the Wada pattern */
-  { let k = 0; cards.forEach(c => { if (studios[c.city].name === "Pune") c.el.querySelector(".tw-ph").insertAdjacentHTML("beforeend", WADA[k++ % WADA.length]); }); }
+  /* the back of every card: hover (or tap) turns the photo over to show the person's studio */
+  { const LGB = (window.SF && SF.logos) || {};
+    cards.forEach(c => {
+      const st = studios[c.city] || {}, logo = LGB[st.slug] ? LGB[st.slug].replace("-k.png", ".png") : "";
+      c.el.insertAdjacentHTML("beforeend", `<div class="tw-back" aria-hidden="true">${logo ? `<img src="${logo}" alt="" loading="lazy" decoding="async">` : ""}<p><b>${nameOf(c.i)}</b><span>${st.name || ""}</span></p></div>`);
+      if (coarse) c.el.addEventListener("click", () => { const on = !c.el.classList.contains("flip"); cards.forEach(o => o.el.classList.remove("flip")); c.el.classList.toggle("flip", on); });
+    }); }
   /* Mix / Sort. Sorted, every card flies to its studio's column; the wall stops drifting and cannot be dragged until it is mixed again. */
   const LG = (window.SF && SF.logos) || {};
   const groups = studios.map((st, i) => {
