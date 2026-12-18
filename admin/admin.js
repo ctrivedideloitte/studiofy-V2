@@ -429,7 +429,7 @@
     if (query) return searchView(main);
     const pg = PAGES.find(p => p.id === current);
     main.append(el("h1", null, pg.name), el("p", "lead", pg.lead || ""));
-    const open = el("a", "open", "Open this page on the site ↗"); open.href = "../" + pg.file; open.target = "_blank"; open.rel = "noopener"; main.append(open);
+    const open = el("a", "open", "Open this page on the site ↗"); open.href = "/" + pg.file; open.target = "_blank"; open.rel = "noopener"; main.append(open);
     if (pg.special === "team") teamPage(main);
     (pg.text || []).forEach(k => { const list = draft.text.pages[k] || []; phraseBlock(main, list, ["text", "pages", k], "Headings and text: " + (TEXT_NAMES[k] || k).toLowerCase(), "Everything written straight into the page, top to bottom."); });
     (pg.blocks || []).forEach(([p, title, help]) => {
@@ -500,7 +500,7 @@
     fixSlugs();
     try { localStorage.setItem(LS.draft, JSON.stringify(draft)); localStorage.setItem(LS.base, String(pub.version)); } catch (e) {}
     const pg = PAGES.find(p => p.id === current) || PAGES[0];
-    window.open("../" + pg.file + "?preview=1", "_blank", "noopener");
+    window.open("/" + pg.file + "?preview=1", "_blank", "noopener");
   }
   async function publish() {
     fixSlugs();
@@ -530,7 +530,7 @@
       $("#pubDlg").close(); $("#pubNote").value = "";
       footer(); refreshCount(); show(current, true);
       const b = el("div"); b.append(el("p", null, "Version " + j.version + " is on its way. The website shows it in about a minute."));
-      const a = el("a", "open", "Open the website ↗"); a.href = "../index.html"; a.target = "_blank"; a.style.marginTop = "14px"; b.append(a);
+      const a = el("a", "open", "Open the website ↗"); a.href = "/index.html"; a.target = "_blank"; a.style.marginTop = "14px"; b.append(a);
       ask("Published", b, [["Done", true, "primary"]]);
     } catch (err) { $("#pubErr").textContent = "Couldn't reach the server. Check the internet and try again. Your changes are safe in this browser."; }
     finally { go.disabled = false; go.textContent = "Publish now"; }
@@ -548,7 +548,7 @@
   /* ---------------------------------------------------------------- load */
   async function loadLatest() {
     try { const r = await fetch("/api/content", { cache: "no-store" }); if (r.ok) { online = true; return (await r.json()).content; } } catch (e) {}
-    try { const r = await fetch("../js/content.js?t=" + Date.now(), { cache: "no-store" }); if (r.ok) return parseContent(await r.text()); } catch (e) {}
+    try { const r = await fetch("/js/content.js?t=" + Date.now(), { cache: "no-store" }); if (r.ok) return parseContent(await r.text()); } catch (e) {}
     return null;
   }
   function footer() {
