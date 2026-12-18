@@ -4347,6 +4347,1324 @@ window.SF_CONTENT = {
      "sect": "",
      "near": "Recap."
     }
+   ],
+   "services": [
+    {
+     "t": "Draft for review, written for Deloitte teams. Text in",
+     "v": "Draft for review, written for Deloitte teams. Text in",
+     "g": 4,
+     "sect": "main",
+     "near": ""
+    },
+    {
+     "t": "[brackets]",
+     "v": "[brackets]",
+     "g": 4,
+     "sect": "main",
+     "near": ""
+    },
+    {
+     "t": "is still to be confirmed.",
+     "v": "is still to be confirmed.",
+     "g": 4,
+     "sect": "main",
+     "near": ""
+    },
+    {
+     "t": "Six ways to bring design in early.",
+     "v": "Six ways to bring design in early.",
+     "g": 8,
+     "sect": "hero",
+     "near": "Six ways to bring design in early."
+    },
+    {
+     "t": "For years, design has been called into the room once the meaningful decisions were made: to make something look good, not to help decide what gets built.",
+     "v": "For years, design has been called into the room once the meaningful decisions were made: to make something look good, not to help decide what gets built.",
+     "g": 10,
+     "sect": "hero",
+     "near": "Six ways to bring design in early."
+    },
+    {
+     "t": "Every deal won, platform adopted or client retained turns on a human decision: to trust, to choose, to act or to stay. Bring a Design seat into your pursuit or engagement early, and design helps shape that decision.",
+     "v": "Every deal won, platform adopted or client retained turns on a human decision: to trust, to choose, to act or to stay. Bring a Design seat into your pursuit or engagement early, and design helps shape that decision.",
+     "g": 11,
+     "sect": "hero",
+     "near": "Six ways to bring design in early."
+    },
+    {
+     "t": "A stronger deal.",
+     "v": "A stronger deal.",
+     "g": 13,
+     "sect": "hero",
+     "near": "Six ways to bring design in early."
+    },
+    {
+     "t": "A better rationale.",
+     "v": "A better rationale.",
+     "g": 14,
+     "sect": "hero",
+     "near": "Six ways to bring design in early."
+    },
+    {
+     "t": "More effective delivery.",
+     "v": "More effective delivery.",
+     "g": 15,
+     "sect": "hero",
+     "near": "Six ways to bring design in early."
+    },
+    {
+     "t": "Studiofy in numbers",
+     "v": "Studiofy in numbers",
+     "g": 17,
+     "sect": "svc-stats-title",
+     "near": "Studiofy in numbers"
+    },
+    {
+     "t": "Design hours in 2026",
+     "v": "Design hours in 2026",
+     "g": 20,
+     "sect": "svc-stats",
+     "near": "Studiofy in numbers"
+    },
+    {
+     "t": "416K",
+     "v": "416K",
+     "g": 21,
+     "sect": "svc-stats",
+     "near": "Studiofy in numbers"
+    },
+    {
+     "t": "Number of Designers",
+     "v": "Number of Designers",
+     "g": 23,
+     "sect": "svc-stats",
+     "near": "Studiofy in numbers"
+    },
+    {
+     "t": "247",
+     "v": "247",
+     "g": 24,
+     "sect": "svc-stats",
+     "near": "Studiofy in numbers"
+    },
+    {
+     "t": "Unique Clients served in 2026",
+     "v": "Unique Clients served in 2026",
+     "g": 26,
+     "sect": "svc-stats",
+     "near": "Studiofy in numbers"
+    },
+    {
+     "t": "160",
+     "v": "160",
+     "g": 27,
+     "sect": "svc-stats",
+     "near": "Studiofy in numbers"
+    },
+    {
+     "t": "Unique Projects in 2026",
+     "v": "Unique Projects in 2026",
+     "g": 29,
+     "sect": "svc-stats",
+     "near": "Studiofy in numbers"
+    },
+    {
+     "t": "324",
+     "v": "324",
+     "g": 30,
+     "sect": "svc-stats",
+     "near": "Studiofy in numbers"
+    },
+    {
+     "t": "Number of Studios",
+     "v": "Number of Studios",
+     "g": 32,
+     "sect": "svc-stats",
+     "near": "Studiofy in numbers"
+    },
+    {
+     "t": "Industries served",
+     "v": "Industries served",
+     "g": 35,
+     "sect": "svc-stats",
+     "near": "Studiofy in numbers"
+    },
+    {
+     "t": "Where each play comes in.",
+     "v": "Where each play comes in.",
+     "g": 39,
+     "sect": "journey-title",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Seven stages of the consulting journey. A filled dot means the play contributes at that stage, and most contribute at several.",
+     "v": "Seven stages of the consulting journey. A filled dot means the play contributes at that stage, and most contribute at several.",
+     "g": 40,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "The six plays across the seven stages of the consulting journey",
+     "v": "The six plays across the seven stages of the consulting journey",
+     "g": 41,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Journey stage",
+     "v": "Journey stage",
+     "g": 46,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "01",
+     "v": "01",
+     "g": 49,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Prioritize",
+     "v": "Prioritize",
+     "g": 50,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "02",
+     "v": "02",
+     "g": 53,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Innovate",
+     "v": "Innovate",
+     "g": 54,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "03",
+     "v": "03",
+     "g": 57,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Modernize",
+     "v": "Modernize",
+     "g": 58,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "04",
+     "v": "04",
+     "g": 61,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Reinvent with AI",
+     "v": "Reinvent with AI",
+     "g": 62,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "05",
+     "v": "05",
+     "g": 65,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Assess & Optimize",
+     "v": "Assess & Optimize",
+     "g": 66,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "06",
+     "v": "06",
+     "g": 69,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Scale",
+     "v": "Scale",
+     "g": 70,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "01 Develop the account",
+     "v": "01 Develop the account",
+     "g": 73,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Find a relevant conversation",
+     "v": "Find a relevant conversation",
+     "g": 74,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Contributes",
+     "v": "Contributes",
+     "g": 77,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Not a focus",
+     "v": "Not a focus",
+     "g": 83,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "02 Shape the opportunity",
+     "v": "02 Shape the opportunity",
+     "g": 94,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Define what could be valuable",
+     "v": "Define what could be valuable",
+     "g": 95,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "03 Pursue & win",
+     "v": "03 Pursue & win",
+     "g": 115,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Help the buying group commit",
+     "v": "Help the buying group commit",
+     "g": 116,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "04 Align & plan",
+     "v": "04 Align & plan",
+     "g": 136,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Agree the future and the path",
+     "v": "Agree the future and the path",
+     "g": 137,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "05 Design & deliver",
+     "v": "05 Design & deliver",
+     "g": 157,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Make the experience work",
+     "v": "Make the experience work",
+     "g": 158,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "06 Launch & adopt",
+     "v": "06 Launch & adopt",
+     "g": 178,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Support confident everyday use",
+     "v": "Support confident everyday use",
+     "g": 179,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "07 Operate & expand",
+     "v": "07 Operate & expand",
+     "g": 199,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Grow value from what is in use",
+     "v": "Grow value from what is in use",
+     "g": 200,
+     "sect": "journey",
+     "near": "Where each play comes in."
+    },
+    {
+     "t": "Ways to engage",
+     "v": "Ways to engage",
+     "g": 220,
+     "sect": "journey",
+     "near": "Ways to engage"
+    },
+    {
+     "t": "Pursuit support",
+     "v": "Pursuit support",
+     "g": 222,
+     "sect": "journey",
+     "near": "Ways to engage"
+    },
+    {
+     "t": "Workshops",
+     "v": "Workshops",
+     "g": 223,
+     "sect": "journey",
+     "near": "Ways to engage"
+    },
+    {
+     "t": "Sprints",
+     "v": "Sprints",
+     "g": 224,
+     "sect": "journey",
+     "near": "Ways to engage"
+    },
+    {
+     "t": "AI-enabled design pods",
+     "v": "AI-enabled design pods",
+     "g": 225,
+     "sect": "journey",
+     "near": "Ways to engage"
+    },
+    {
+     "t": "Ongoing advisory",
+     "v": "Ongoing advisory",
+     "g": 226,
+     "sect": "journey",
+     "near": "Ways to engage"
+    },
+    {
+     "t": "Reveal value through human insight",
+     "v": "Reveal value through human insight",
+     "g": 253,
+     "sect": "prioritize-title",
+     "near": "Reveal value through human insight"
+    },
+    {
+     "t": "Reveal a more valuable opportunity.",
+     "v": "Reveal a more valuable opportunity.",
+     "g": 254,
+     "sect": "service__intro",
+     "near": "Reveal value through human insight"
+    },
+    {
+     "t": "Bring evidence of people’s needs and behaviours into propositions, priorities and investment choices.",
+     "v": "Bring evidence of people’s needs and behaviours into propositions, priorities and investment choices.",
+     "g": 255,
+     "sect": "service__intro",
+     "near": "Reveal value through human insight"
+    },
+    {
+     "t": "Why it matters",
+     "v": "Why it matters",
+     "g": 258,
+     "sect": "prioritize-why",
+     "near": "Why it matters"
+    },
+    {
+     "t": "What else might we see in the client’s brief if we looked at it through the eyes of the people it affects?",
+     "v": "What else might we see in the client’s brief if we looked at it through the eyes of the people it affects?",
+     "g": 259,
+     "sect": "block",
+     "near": "Why it matters"
+    },
+    {
+     "t": "Look at what customers or employees are trying to do, where they get stuck, and how they’ve learned to work around it. Those patterns can reveal a need the client hasn’t considered. Human insight can reshape the proposal and change where the client invests.",
+     "v": "Look at what customers or employees are trying to do, where they get stuck, and how they’ve learned to work around it. Those patterns can reveal a need the client hasn’t considered. Human insight can reshape the proposal and change where the client invests.",
+     "g": 260,
+     "sect": "block",
+     "near": "Why it matters"
+    },
+    {
+     "t": "Service offerings",
+     "v": "Service offerings",
+     "g": 262,
+     "sect": "prioritize-offers",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Rapid Opportunity Validation",
+     "v": "Rapid Opportunity Validation",
+     "g": 265,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "A focused test of the one assumption that could change a pursuit or investment recommendation. We use AI to synthesise existing evidence, then go directly to the people whose experience could change the advice.",
+     "v": "A focused test of the one assumption that could change a pursuit or investment recommendation. We use AI to synthesise existing evidence, then go directly to the people whose experience could change the advice.",
+     "g": 266,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Frontline Research & Brief Reframing",
+     "v": "Frontline Research & Brief Reframing",
+     "g": 268,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "A sharper brief grounded in how work actually happens, including the exceptions and workarounds that matter.",
+     "v": "A sharper brief grounded in how work actually happens, including the exceptions and workarounds that matter.",
+     "g": 269,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Journey & Service Diagnostics",
+     "v": "Journey & Service Diagnostics",
+     "g": 271,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Evidence of where drop-off, repeat contact or rework begins and where the client could intervene.",
+     "v": "Evidence of where drop-off, repeat contact or rework begins and where the client could intervene.",
+     "g": 272,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Opportunity Prioritization",
+     "v": "Opportunity Prioritization",
+     "g": 274,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "A comparison of competing opportunities based on human need, commercial value and delivery feasibility.",
+     "v": "A comparison of competing opportunities based on human need, commercial value and delivery feasibility.",
+     "g": 275,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Bring us in when",
+     "v": "Bring us in when",
+     "g": 277,
+     "sect": "prioritize-when",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "Your client’s brief describes a solution, but nobody has described the problem.",
+     "v": "Your client’s brief describes a solution, but nobody has described the problem.",
+     "g": 279,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "One untested assumption could change your recommendation.",
+     "v": "One untested assumption could change your recommendation.",
+     "g": 280,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "Your client has more opportunities than budget and needs to choose.",
+     "v": "Your client has more opportunities than budget and needs to choose.",
+     "g": 281,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "A visible symptom, like repeat calls or drop-off, has no agreed cause.",
+     "v": "A visible symptom, like repeat calls or drop-off, has no agreed cause.",
+     "g": 282,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "Proof",
+     "v": "Proof",
+     "g": 284,
+     "sect": "prioritize-proof",
+     "near": "Proof"
+    },
+    {
+     "t": "The claim that settles itself",
+     "v": "The claim that settles itself",
+     "g": 286,
+     "sect": "block",
+     "near": "The claim that settles itself"
+    },
+    {
+     "t": "Forty claim calls told us the problem wasn’t speed. Nobody knew what happened next.",
+     "v": "Forty claim calls told us the problem wasn’t speed. Nobody knew what happened next.",
+     "g": 287,
+     "sect": "block",
+     "near": "The claim that settles itself"
+    },
+    {
+     "t": "[11 days → 48 hours]",
+     "v": "[11 days → 48 hours]",
+     "g": 288,
+     "sect": "block",
+     "near": "The claim that settles itself"
+    },
+    {
+     "t": "Read the case study",
+     "v": "Read the case study",
+     "g": 291,
+     "sect": "block",
+     "near": "The claim that settles itself"
+    },
+    {
+     "t": "[Confirm this is a real project; the live site marks it as a sample.]",
+     "v": "[Confirm this is a real project; the live site marks it as a sample.]",
+     "g": 292,
+     "sect": "block",
+     "near": "The claim that settles itself"
+    },
+    {
+     "t": "Request a Design seat",
+     "v": "Request a Design seat",
+     "g": 295,
+     "sect": "prioritize",
+     "near": "The claim that settles itself"
+    },
+    {
+     "t": "See the work",
+     "v": "See the work",
+     "g": 296,
+     "sect": "prioritize",
+     "near": "The claim that settles itself"
+    },
+    {
+     "t": "See which futures matter to people",
+     "v": "See which futures matter to people",
+     "g": 302,
+     "sect": "innovate-title",
+     "near": "See which futures matter to people"
+    },
+    {
+     "t": "Build conviction around a shared future.",
+     "v": "Build conviction around a shared future.",
+     "g": 303,
+     "sect": "service__intro",
+     "near": "See which futures matter to people"
+    },
+    {
+     "t": "Let clients and teams experience, compare and shape possibilities through stories and working prototypes.",
+     "v": "Let clients and teams experience, compare and shape possibilities through stories and working prototypes.",
+     "g": 304,
+     "sect": "service__intro",
+     "near": "See which futures matter to people"
+    },
+    {
+     "t": "We can show the client three convincing demos by Friday. How do we tell which of those futures would actually make a difference in people’s lives?",
+     "v": "We can show the client three convincing demos by Friday. How do we tell which of those futures would actually make a difference in people’s lives?",
+     "g": 308,
+     "sect": "block",
+     "near": "Why it matters"
+    },
+    {
+     "t": "Put people in the situations each future creates. See what becomes easier, what new burdens emerge and what the business would need to make true. Experience is the lens for deciding which future is worth building.",
+     "v": "Put people in the situations each future creates. See what becomes easier, what new burdens emerge and what the business would need to make true. Experience is the lens for deciding which future is worth building.",
+     "g": 309,
+     "sect": "block",
+     "near": "Why it matters"
+    },
+    {
+     "t": "Strategic Foresight & Scenario Design",
+     "v": "Strategic Foresight & Scenario Design",
+     "g": 314,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Plausible futures grounded in industry signals and human behaviour, with concrete examples of how people might live or work in each.",
+     "v": "Plausible futures grounded in industry signals and human behaviour, with concrete examples of how people might live or work in each.",
+     "g": 315,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Customer Touchpoint Innovation",
+     "v": "Customer Touchpoint Innovation",
+     "g": 317,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "A new way to reach, sell to or serve customers at a specific moment, with a clear view of what the frontline team or channel needs to make it work.",
+     "v": "A new way to reach, sell to or serve customers at a specific moment, with a clear view of what the frontline team or channel needs to make it work.",
+     "g": 318,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Proposition & Business Model Design",
+     "v": "Proposition & Business Model Design",
+     "g": 320,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "A clear offer, who it serves, why people would choose it and how the business could deliver and sustain it.",
+     "v": "A clear offer, who it serves, why people would choose it and how the business could deliver and sustain it.",
+     "g": 321,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Immersive & Spatial Experience Design",
+     "v": "Immersive & Spatial Experience Design",
+     "g": 323,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "An AR, VR or mixed-reality experience built around something people need to see, practise or decide in context.",
+     "v": "An AR, VR or mixed-reality experience built around something people need to see, practise or decide in context.",
+     "g": 324,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Experience Validation & Pilot Design",
+     "v": "Experience Validation & Pilot Design",
+     "g": 326,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Evidence of what gets better in each concept, what new burdens emerge and what a pilot needs to prove.",
+     "v": "Evidence of what gets better in each concept, what new burdens emerge and what a pilot needs to prove.",
+     "g": 327,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Your team has several convincing demos and no basis to choose between them.",
+     "v": "Your team has several convincing demos and no basis to choose between them.",
+     "g": 331,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "Your client agrees on the ambition but not on what it looks like.",
+     "v": "Your client agrees on the ambition but not on what it looks like.",
+     "g": 332,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "A new proposition needs a reason people would choose it.",
+     "v": "A new proposition needs a reason people would choose it.",
+     "g": 333,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "Your pitch needs to show the client their future, not describe it.",
+     "v": "Your pitch needs to show the client their future, not describe it.",
+     "g": 334,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "[Project name]",
+     "v": "[Project name]",
+     "g": 338,
+     "sect": "block",
+     "near": "[Project name]"
+    },
+    {
+     "t": "[Nominate a story from: Industry Futures, Customer Touchpoints Reimagined, New Propositions or Immersive Experiences]",
+     "v": "[Nominate a story from: Industry Futures, Customer Touchpoints Reimagined, New Propositions or Immersive Experiences]",
+     "g": 340,
+     "sect": "block",
+     "near": "[Project name]"
+    },
+    {
+     "t": "[The number that moved]",
+     "v": "[The number that moved]",
+     "g": 342,
+     "sect": "block",
+     "near": "[Project name]"
+    },
+    {
+     "t": "Connect the enterprise through experience",
+     "v": "Connect the enterprise through experience",
+     "g": 352,
+     "sect": "modernize-title",
+     "near": "Connect the enterprise through experience"
+    },
+    {
+     "t": "Turn ambition into coordinated change.",
+     "v": "Turn ambition into coordinated change.",
+     "g": 353,
+     "sect": "service__intro",
+     "near": "Connect the enterprise through experience"
+    },
+    {
+     "t": "Connect journeys across roles, channels and systems, then reveal what needs to change together.",
+     "v": "Connect journeys across roles, channels and systems, then reveal what needs to change together.",
+     "g": 354,
+     "sect": "service__intro",
+     "near": "Connect the enterprise through experience"
+    },
+    {
+     "t": "We’re moving everyone to a new platform. What makes us think people will give up the spreadsheets, inboxes and informal approvals they rely on to get the job done?",
+     "v": "We’re moving everyone to a new platform. What makes us think people will give up the spreadsheets, inboxes and informal approvals they rely on to get the job done?",
+     "g": 358,
+     "sect": "block",
+     "near": "Why it matters"
+    },
+    {
+     "t": "Those workarounds show what the formal workflow leaves unresolved. Start with what a customer or employee needs to do, then use that journey to align the teams, systems and processes that make it work. Experience is the organising principle for the transformation.",
+     "v": "Those workarounds show what the formal workflow leaves unresolved. Start with what a customer or employee needs to do, then use that journey to align the teams, systems and processes that make it work. Experience is the organising principle for the transformation.",
+     "g": 359,
+     "sect": "block",
+     "near": "Why it matters"
+    },
+    {
+     "t": "Workflow Redesign for Platform Transformation",
+     "v": "Workflow Redesign for Platform Transformation",
+     "g": 364,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "A future workflow grounded in how people actually work, with clear requirements for approvals, exceptions and workarounds that the new platform needs to address.",
+     "v": "A future workflow grounded in how people actually work, with clear requirements for approvals, exceptions and workarounds that the new platform needs to address.",
+     "g": 365,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Cross-Channel Journey Design",
+     "v": "Cross-Channel Journey Design",
+     "g": 367,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "A shared view of how customers move across channels and teams, with decisions on what information carries forward, who picks it up and how the customer sees progress.",
+     "v": "A shared view of how customers move across channels and teams, with decisions on what information carries forward, who picks it up and how the customer sees progress.",
+     "g": 368,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Frontline & Employee Experience Design",
+     "v": "Frontline & Employee Experience Design",
+     "g": 370,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "A design for the tools employees use in real situations, tested around the work they need to complete and the decisions they need to make.",
+     "v": "A design for the tools employees use in real situations, tested around the work they need to complete and the decisions they need to make.",
+     "g": 371,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Service & Operating Model Design",
+     "v": "Service & Operating Model Design",
+     "g": 373,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "A service blueprint that shows how roles, decisions, handoffs and systems need to work together to deliver the intended experience.",
+     "v": "A service blueprint that shows how roles, decisions, handoffs and systems need to work together to deliver the intended experience.",
+     "g": 374,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Transition Experience Design",
+     "v": "Transition Experience Design",
+     "g": 376,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "A rollout plan grounded in what people need to keep doing as old and new ways of working coexist, including the support they need, which workarounds might reappear and what to test before a wider rollout.",
+     "v": "A rollout plan grounded in what people need to keep doing as old and new ways of working coexist, including the support they need, which workarounds might reappear and what to test before a wider rollout.",
+     "g": 377,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Your client is moving to a new platform, and the real work lives in spreadsheets and inboxes.",
+     "v": "Your client is moving to a new platform, and the real work lives in spreadsheets and inboxes.",
+     "g": 381,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "Customers repeat themselves or chase updates across channels.",
+     "v": "Customers repeat themselves or chase updates across channels.",
+     "g": 382,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "Employees piece together information across tools to serve one person.",
+     "v": "Employees piece together information across tools to serve one person.",
+     "g": 383,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "A recurring service problem traces back to unclear ownership or handoffs.",
+     "v": "A recurring service problem traces back to unclear ownership or handoffs.",
+     "g": 384,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "[Nominate a story from: Enterprise Platforms & Workflows, Connected Customer Journeys, Employee & Frontline Tools or Service & Operating Model Transformation]",
+     "v": "[Nominate a story from: Enterprise Platforms & Workflows, Connected Customer Journeys, Employee & Frontline Tools or Service & Operating Model Transformation]",
+     "g": 390,
+     "sect": "block",
+     "near": "[Project name]"
+    },
+    {
+     "t": "Design how people steer and agents collaborate",
+     "v": "Design how people steer and agents collaborate",
+     "g": 402,
+     "sect": "reinvent-with-ai-title",
+     "near": "Design how people steer and agents collaborate"
+    },
+    {
+     "t": "Make AI useful and accountable in practice.",
+     "v": "Make AI useful and accountable in practice.",
+     "g": 403,
+     "sect": "service__intro",
+     "near": "Design how people steer and agents collaborate"
+    },
+    {
+     "t": "Design how people direct, review, question and recover as they work with AI.",
+     "v": "Design how people direct, review, question and recover as they work with AI.",
+     "g": 404,
+     "sect": "service__intro",
+     "near": "Design how people steer and agents collaborate"
+    },
+    {
+     "t": "When AI recommends a course of action and several agents can carry it out, where does the person get to make the call, and how does that choice guide what the agents do together?",
+     "v": "When AI recommends a course of action and several agents can carry it out, where does the person get to make the call, and how does that choice guide what the agents do together?",
+     "g": 408,
+     "sect": "block",
+     "near": "Why it matters"
+    },
+    {
+     "t": "Look at what people need to see before they decide, where they might want to change course, and what agents need to pass to one another to act on that choice. Experience gives people a way to direct the work they delegate.",
+     "v": "Look at what people need to see before they decide, where they might want to change course, and what agents need to pass to one another to act on that choice. Experience gives people a way to direct the work they delegate.",
+     "g": 409,
+     "sect": "block",
+     "near": "Why it matters"
+    },
+    {
+     "t": "We work this way ourselves. AI speeds up our research, exploration and iteration, so we know where it helps and where it needs a person.",
+     "v": "We work this way ourselves. AI speeds up our research, exploration and iteration, so we know where it helps and where it needs a person.",
+     "g": 410,
+     "sect": "block",
+     "near": "Why it matters"
+    },
+    {
+     "t": "AI Opportunity & Delegation Design",
+     "v": "AI Opportunity & Delegation Design",
+     "g": 415,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "A view of what people welcome help with, what they’re willing to hand over and which choices they want to keep.",
+     "v": "A view of what people welcome help with, what they’re willing to hand over and which choices they want to keep.",
+     "g": 416,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "AI Product & Interaction Design",
+     "v": "AI Product & Interaction Design",
+     "g": 418,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Designs for how people give direction, see the basis for AI recommendations and review or revise what AI produces.",
+     "v": "Designs for how people give direction, see the basis for AI recommendations and review or revise what AI produces.",
+     "g": 419,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Agentic Service Design",
+     "v": "Agentic Service Design",
+     "g": 421,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "A service blueprint showing where agents act and how people review, resume or redirect work as it unfolds.",
+     "v": "A service blueprint showing where agents act and how people review, resume or redirect work as it unfolds.",
+     "g": 422,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Multi-Agent Experience Design",
+     "v": "Multi-Agent Experience Design",
+     "g": 424,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Requirements for what agents share, what happens when they disagree and how a person’s choices carry across handoffs.",
+     "v": "Requirements for what agents share, what happens when they disagree and how a person’s choices carry across handoffs.",
+     "g": 425,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "AI Experience Validation",
+     "v": "AI Experience Validation",
+     "g": 427,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Evidence from realistic scenarios showing whether people understand what AI did, can intervene when it matters and how much checking or rework remains.",
+     "v": "Evidence from realistic scenarios showing whether people understand what AI did, can intervene when it matters and how much checking or rework remains.",
+     "g": 428,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Your client’s AI pilot works in the demo but not in daily work.",
+     "v": "Your client’s AI pilot works in the demo but not in daily work.",
+     "g": 432,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "People don’t know when to trust, check or override what AI produces.",
+     "v": "People don’t know when to trust, check or override what AI produces.",
+     "g": 433,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "An agentic workflow is changing what people do and what they hand over.",
+     "v": "An agentic workflow is changing what people do and what they hand over.",
+     "g": 434,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "Several agents need to act on one person’s decision.",
+     "v": "Several agents need to act on one person’s decision.",
+     "g": 435,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "[Nominate a story from: AI Assistants & Copilots, AI-Powered Products & Services, Agentic Workflows or Multi-Agent Experiences]",
+     "v": "[Nominate a story from: AI Assistants & Copilots, AI-Powered Products & Services, Agentic Workflows or Multi-Agent Experiences]",
+     "g": 441,
+     "sect": "block",
+     "near": "[Project name]"
+    },
+    {
+     "t": "Make experience quality measurable",
+     "v": "Make experience quality measurable",
+     "g": 453,
+     "sect": "assess-optimize-title",
+     "near": "Make experience quality measurable"
+    },
+    {
+     "t": "Give experience decisions a clear basis.",
+     "v": "Give experience decisions a clear basis.",
+     "g": 454,
+     "sect": "service__intro",
+     "near": "Make experience quality measurable"
+    },
+    {
+     "t": "Assess whether people can achieve the intended outcome, explain the gaps and prioritise improvements.",
+     "v": "Assess whether people can achieve the intended outcome, explain the gaps and prioritise improvements.",
+     "g": 455,
+     "sect": "service__intro",
+     "near": "Make experience quality measurable"
+    },
+    {
+     "t": "Our team or the client can build a convincing prototype. What would tell us it’s a good experience for the people who’ll use it and the decision we’re making now?",
+     "v": "Our team or the client can build a convincing prototype. What would tell us it’s a good experience for the people who’ll use it and the decision we’re making now?",
+     "g": 459,
+     "sect": "block",
+     "near": "Why it matters"
+    },
+    {
+     "t": "What counts as good depends on the context. A banking customer needs clarity about what happens when they confirm a transfer. A pursuit needs evidence of why people would choose the idea. A launch needs evidence that people can use it reliably and that it meets the requirements that apply. Experience Design defines what good means here and what it takes to prove it.",
+     "v": "What counts as good depends on the context. A banking customer needs clarity about what happens when they confirm a transfer. A pursuit needs evidence of why people would choose the idea. A launch needs evidence that people can use it reliably and that it meets the requirements that apply. Experience Design defines what good means here and what it takes to prove it.",
+     "g": 460,
+     "sect": "block",
+     "near": "Why it matters"
+    },
+    {
+     "t": "Experience Quality Assessment",
+     "v": "Experience Quality Assessment",
+     "g": 465,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "An assessment of a prototype, release candidate or live service against what matters for its industry, audience and stage: what holds up, what needs to change and what still needs evidence.",
+     "v": "An assessment of a prototype, release candidate or live service against what matters for its industry, audience and stage: what holds up, what needs to change and what still needs evidence.",
+     "g": 466,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Concept & Differentiation Testing",
+     "v": "Concept & Differentiation Testing",
+     "g": 468,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Evidence of whether people notice, value and would choose what’s different about a concept.",
+     "v": "Evidence of whether people notice, value and would choose what’s different about a concept.",
+     "g": 469,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Launch Experience Readiness Review",
+     "v": "Launch Experience Readiness Review",
+     "g": 471,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Evidence from testing critical tasks, accessibility, exceptions and recovery against the requirements that apply, with a clear view of issues that could block release.",
+     "v": "Evidence from testing critical tasks, accessibility, exceptions and recovery against the requirements that apply, with a clear view of issues that could block release.",
+     "g": 472,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Live Experience Diagnostics & Optimization",
+     "v": "Live Experience Diagnostics & Optimization",
+     "g": 474,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "A prioritised set of improvements grounded in where people need help and where the business is carrying avoidable effort.",
+     "v": "A prioritised set of improvements grounded in where people need help and where the business is carrying avoidable effort.",
+     "g": 475,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Your pitch needs evidence of why people would choose the idea.",
+     "v": "Your pitch needs evidence of why people would choose the idea.",
+     "g": 479,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "A prototype or MVP needs a decision on what to build, revise or test next.",
+     "v": "A prototype or MVP needs a decision on what to build, revise or test next.",
+     "g": 480,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "A release is coming and you need to know what could block it.",
+     "v": "A release is coming and you need to know what could block it.",
+     "g": 481,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "Usage looks healthy, but people repeat steps, call support or rely on manual fixes.",
+     "v": "Usage looks healthy, but people repeat steps, call support or rely on manual fixes.",
+     "g": 482,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "[Nominate a story from: Pursuit & Demo Reviews, Prototype & MVP Validation, Launch Readiness or Live Experience Optimization]",
+     "v": "[Nominate a story from: Pursuit & Demo Reviews, Prototype & MVP Validation, Launch Readiness or Live Experience Optimization]",
+     "g": 488,
+     "sect": "block",
+     "near": "[Project name]"
+    },
+    {
+     "t": "Extend the experience advantage",
+     "v": "Extend the experience advantage",
+     "g": 500,
+     "sect": "scale-title",
+     "near": "Extend the experience advantage"
+    },
+    {
+     "t": "Extend the return on design.",
+     "v": "Extend the return on design.",
+     "g": 501,
+     "sect": "service__intro",
+     "near": "Extend the experience advantage"
+    },
+    {
+     "t": "Make strong experience foundations reusable across products, teams, markets and channels.",
+     "v": "Make strong experience foundations reusable across products, teams, markets and channels.",
+     "g": 502,
+     "sect": "service__intro",
+     "near": "Extend the experience advantage"
+    },
+    {
+     "t": "The client wants to move quickly across markets or teams. Where can they build on what already works, and what needs to be in place before they roll it out more widely?",
+     "v": "The client wants to move quickly across markets or teams. Where can they build on what already works, and what needs to be in place before they roll it out more widely?",
+     "g": 506,
+     "sect": "block",
+     "near": "Why it matters"
+    },
+    {
+     "t": "Use what we’ve learned across engagements to show where the client can move faster, what each team will need to adapt and which checks protect them from costly rework. That gives the client a basis for deciding what to roll out first, how fast to expand and what standard each rollout needs to meet.",
+     "v": "Use what we’ve learned across engagements to show where the client can move faster, what each team will need to adapt and which checks protect them from costly rework. That gives the client a basis for deciding what to roll out first, how fast to expand and what standard each rollout needs to meet.",
+     "g": 507,
+     "sect": "block",
+     "near": "Why it matters"
+    },
+    {
+     "t": "Rapid Experience Mobilization",
+     "v": "Rapid Experience Mobilization",
+     "g": 512,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Relevant research, precedents and proven patterns from prior work, applied to the client’s context. The team gets a head start and a short list of questions it still needs to answer.",
+     "v": "Relevant research, precedents and proven patterns from prior work, applied to the client’s context. The team gets a head start and a short list of questions it still needs to answer.",
+     "g": 513,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Experience Patterns & Design Systems",
+     "v": "Experience Patterns & Design Systems",
+     "g": 515,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Reusable interaction and service patterns, with guidance on where they work, what quality they need to meet and how teams can adapt them.",
+     "v": "Reusable interaction and service patterns, with guidance on where they work, what quality they need to meet and how teams can adapt them.",
+     "g": 516,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Experience Assurance for Fast Delivery",
+     "v": "Experience Assurance for Fast Delivery",
+     "g": 518,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Agreement on what can be reused and what evidence is essential before committing, so you can see both the cost of delaying an improvement and the cost of carrying an unresolved issue into launch.",
+     "v": "Agreement on what can be reused and what evidence is essential before committing, so you can see both the cost of delaying an improvement and the cost of carrying an unresolved issue into launch.",
+     "g": 519,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Rollout & Adaptation Design",
+     "v": "Rollout & Adaptation Design",
+     "g": 521,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "A plan for taking a proven experience into new settings, including what made it work, what each team needs to recreate and what to verify before extending the rollout.",
+     "v": "A plan for taking a proven experience into new settings, including what made it work, what each team needs to recreate and what to verify before extending the rollout.",
+     "g": 522,
+     "sect": "block",
+     "near": "Service offerings"
+    },
+    {
+     "t": "Your client wants to move fast across markets, brands or teams.",
+     "v": "Your client wants to move fast across markets, brands or teams.",
+     "g": 526,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "A new engagement could start from what the studio has already learned.",
+     "v": "A new engagement could start from what the studio has already learned.",
+     "g": 527,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "A compressed timeline needs to know which checks it can’t skip.",
+     "v": "A compressed timeline needs to know which checks it can’t skip.",
+     "g": 528,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "A proven experience is moving to a new team, market or business unit.",
+     "v": "A proven experience is moving to a new team, market or business unit.",
+     "g": 529,
+     "sect": "callout",
+     "near": "Bring us in when"
+    },
+    {
+     "t": "[Nominate a story from: Experience Knowledge & Playbooks, Reusable Patterns & Design Systems, Quality at Speed or Rollout & Local Adaptation]",
+     "v": "[Nominate a story from: Experience Knowledge & Playbooks, Reusable Patterns & Design Systems, Quality at Speed or Rollout & Local Adaptation]",
+     "g": 535,
+     "sect": "block",
+     "near": "[Project name]"
+    },
+    {
+     "t": "Bring one opportunity.",
+     "v": "Bring one opportunity.",
+     "g": 544,
+     "sect": "closing-title",
+     "near": "Bring one opportunity."
+    },
+    {
+     "t": "A named pursuit, an upcoming client milestone or a delivery challenge. Bring it to us and leave with a way to take it forward with design.",
+     "v": "A named pursuit, an upcoming client milestone or a delivery challenge. Bring it to us and leave with a way to take it forward with design.",
+     "g": 545,
+     "sect": "contact",
+     "near": "Bring one opportunity."
+    },
+    {
+     "t": "[Route for Design seat requests to confirm: a form, an inbox or a Teams channel.]",
+     "v": "[Route for Design seat requests to confirm: a form, an inbox or a Teams channel.]",
+     "g": 549,
+     "sect": "contact-route",
+     "near": "Bring one opportunity."
+    }
    ]
   }
  }

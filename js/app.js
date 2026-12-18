@@ -105,7 +105,7 @@
 
   /* ---------- chrome ---------- */
   /* the menu, as in the IA of 16 Dec: Home, About, Work, Service catalogue, Crafts, News & events. How we work is shelved: the page is still in the folder, nothing links to it. */
-  const links = [["about.html", "About", "about"], ["work.html", "Work", "work"], ["service-catalogue.html", "Service catalogue", "service"], ["skills.html", "Crafts", "skills"], ["news.html", "News & events", "news"]];
+  const links = [["about.html", "About", "about"], ["work.html", "Work", "work"], ["services.html", "Services", "services"], ["service-catalogue.html", "Service catalogue", "service"], ["skills.html", "Crafts", "skills"], ["news.html", "News & events", "news"]];
   const navKey = { case: "work", event: "news", article: "news" }[page] || page;
   const cur = k => (k === navKey ? ' aria-current="page"' : "");
   document.body.insertAdjacentHTML("afterbegin", `

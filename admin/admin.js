@@ -40,6 +40,8 @@
     { id: "work", name: "Work & case studies", file: "work.html", text: ["work", "case"],
       lead: "Every case study: the card on Work and the full case page.",
       blocks: [["data.cases", "Case studies", "Each case study's words. New cases need their images added to assets/cases by the developer."]] },
+    { id: "services", name: "Services", file: "services.html", text: ["services"],
+      lead: "The six plays: numbers, where each play comes in, offerings, when to bring us in, and proof." },
     { id: "service", name: "Service catalogue", file: "service-catalogue.html", text: ["service"], src: ["catalogue.js", "catalogue-folds.js", "catalogue-projects.js"],
       lead: "The six pillars and the projects behind each one.",
       blocks: [["catalogueProjects", "Projects behind each pillar", "The project sheets that open from each pillar."]] },
@@ -68,7 +70,7 @@
     { id: "everywhere", name: "Menu, footer & labels", file: "index.html", src: ["app.js", "*"],
       lead: "Words that sit on many pages: the menu, the footer, buttons and small labels." }
   ];
-  const TEXT_NAMES = { home: "Home page", about: "About page", work: "Work page", case: "Case study page", service: "Service catalogue page", skills: "Crafts page", news: "News page", article: "Article page", event: "Summit page" };
+  const TEXT_NAMES = { home: "Home page", about: "About page", work: "Work page", case: "Case study page", service: "Service catalogue page", services: "Services page", skills: "Crafts page", news: "News page", article: "Article page", event: "Summit page" };
   const SRC_NAMES = { "app.js": "Menu, footer and shared page parts", "opener.js": "Opening animation", "pillars.js": "Pillars", "wave1.js": "Four moves", "wave2.js": "Case cards and the small screens drawn in them", "wave4.js": "Home extras", "wave5.js": "Home extras", "services.js": "Capabilities grid", "teamwall.js": "People wall", "catalogue-projects.js": "Project sheets", "skills.js": "Crafts page", "about.js": "About page", "film.js": "Showreel", "fold-figma.js": "Image strip", "folds.js": "Home folds" };
 
   /* ---------------------------------------------------------------- labels and rules per field */

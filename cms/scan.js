@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const PAGES = [
-  ['index.html', 'home'], ['about.html', 'about'], ['work.html', 'work'], ['case.html', 'case'], ['service-catalogue.html', 'service'],
+  ['index.html', 'home'], ['about.html', 'about'], ['work.html', 'work'], ['case.html', 'case'], ['service-catalogue.html', 'service'], ['services.html', 'services'],
   ['skills.html', 'skills'], ['news.html', 'news'], ['article.html', 'article'], ['event.html', 'event']
 ];
 /* page scripts whose built-in words are shown on screen (data files are handled as structured content, not here) */
