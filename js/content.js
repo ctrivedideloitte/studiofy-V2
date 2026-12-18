@@ -1,8 +1,8 @@
 /* Studiofy content. Written by the editor at /admin (and by cms/scan.js). Every page reads its words from here.
    Hand edits are fine: what follows the equals sign must stay valid JSON. */
 window.SF_CONTENT = {
- "version": 2,
- "updated": "2026-12-18T15:58:22.638Z",
+ "version": 3,
+ "updated": "2026-12-18T15:59:10.469Z",
  "by": "Chitransh Trivedi",
  "hero": {
   "word": "Studiofy"
@@ -3207,7 +3207,7 @@ window.SF_CONTENT = {
    "home": [
     {
      "t": "Every brief",
-     "v": "Every brief arrives",
+     "v": "Every brief",
      "g": 9,
      "sect": "statement",
      "near": "Every brief"
