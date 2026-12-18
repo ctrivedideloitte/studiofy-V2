@@ -1,9 +1,9 @@
 /* Studiofy content. Written by the editor at /admin (and by cms/scan.js). Every page reads its words from here.
    Hand edits are fine: what follows the equals sign must stay valid JSON. */
 window.SF_CONTENT = {
- "version": 5,
- "updated": "2026-12-18T20:59:28.839Z",
- "by": "2026 numbers update",
+ "version": 6,
+ "updated": "2026-12-18T21:07:18.120Z",
+ "by": "Designer Pics import",
  "hero": {
   "word": "Studiofy"
  },
@@ -2105,277 +2105,277 @@ window.SF_CONTENT = {
   {
    "name": "Aashna Walia",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "aashna-walia.jpg"
   },
   {
    "name": "Aayar Krishna",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "aayar-krishna.jpg"
   },
   {
    "name": "Abhilash Mahapatra",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "abhilash-mahapatra.jpg"
   },
   {
    "name": "Adithya Nair",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "adithya-nair.jpg"
   },
   {
    "name": "Adithyanand MS",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "adithyanand-ms.jpg"
   },
   {
    "name": "Aditya Ramvarzi",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "aditya-ramvarzi.jpg"
   },
   {
    "name": "Akanksha Satpathy",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "akanksha-satpathy.jpg"
   },
   {
    "name": "Akash Hirosh",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "akash-hirosh.jpg"
   },
   {
    "name": "Amani Gangisetty",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "amani-gangisetty.jpg"
   },
   {
    "name": "Anant Kaur",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "anant-kaur.jpg"
   },
   {
    "name": "Anjali Goel",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "anjali-goel.jpg"
   },
   {
    "name": "Anwesha Mukherjee",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "anwesha-mukherjee.jpg"
   },
   {
    "name": "Archit Dhupia",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "archit-dhupia.jpg"
   },
   {
    "name": "Atish Ray",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "atish-ray.jpg"
   },
   {
    "name": "Ayushi Sihorkar",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "ayushi-sihorkar.jpg"
   },
   {
    "name": "Bharat Manoj",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "bharat-manoj.jpg"
   },
   {
    "name": "Chetan Hiremath",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "chetan-hiremath.jpg"
   },
   {
    "name": "Chethna Sreenivasan",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "chethna-sreenivasan.jpg"
   },
   {
    "name": "Deepankar Gupta",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "deepankar-gupta.jpg"
   },
   {
    "name": "Devesh Verma",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "devesh-verma.jpg"
   },
   {
    "name": "Devika Varma",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "devika-varma.jpg"
   },
   {
    "name": "Esha Bhanawat",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "esha-bhanawat.jpg"
   },
   {
    "name": "Falguni Chandrashekhar",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "falguni-chandrashekhar.jpg"
   },
   {
    "name": "Gourab Mondal",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "gourab-mondal.jpg"
   },
   {
    "name": "Harish Joshi",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "harish-joshi.jpg"
   },
   {
    "name": "Harshita Gulia",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "harshita-gulia.jpg"
   },
   {
    "name": "Hema V",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "hema-v.jpg"
   },
   {
    "name": "Ipsita Roy",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "ipsita-roy.jpg"
   },
   {
    "name": "Keith Nelthropp",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "keith-nelthropp.jpg"
   },
   {
    "name": "Kritik Shivanshu",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "kritik-shivanshu.jpg"
   },
   {
    "name": "Maanas Singh",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "maanas-singh.jpg"
   },
   {
    "name": "Malavika Mohan",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "malavika-mohan.jpg"
   },
   {
    "name": "Mano SG",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "mano-sg.jpg"
   },
   {
    "name": "Medhika",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "medhika.jpg"
   },
   {
    "name": "Meghana Kumar",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "meghana-kumar.jpg"
   },
   {
    "name": "Mehak Mandhana",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "mehak-mandhana.jpg"
   },
   {
    "name": "Parishmita Ghosh",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "parishmita-ghosh.jpg"
   },
   {
    "name": "Prahlad Reddy",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "prahlad-reddy.jpg"
   },
   {
    "name": "Pratham Charlu",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "pratham-charlu.jpg"
   },
   {
    "name": "Priyal Gupta",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "priyal-gupta.jpg"
   },
   {
    "name": "Raj Kiran",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "raj-kiran.jpg"
   },
   {
    "name": "Reba Parel",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "reba-parel.jpg"
   },
   {
    "name": "Rehana Naziruddin",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "rehana-naziruddin.jpg"
   },
   {
    "name": "Sabarish",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "sabarish.jpg"
   },
   {
    "name": "Sachin Rex",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "sachin-rex.jpg"
   },
   {
    "name": "Sahana Ramprasad",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "sahana-ramprasad.jpg"
   },
   {
    "name": "Saurav Maitra",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "saurav-maitra.jpg"
   },
   {
    "name": "Sayanee Halder",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "sayanee-halder.jpg"
   },
   {
    "name": "Sehej Pahujaa",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "sehej-pahujaa.jpg"
   },
   {
    "name": "Shahabas Poozhithara",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "shahabas-poozhithara.jpg"
   },
   {
    "name": "Sharmila Malladi",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "sharmila-malladi.jpg"
   },
   {
    "name": "Shirin Binesh",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "shirin-binesh.jpg"
   },
   {
    "name": "Shreya Shree",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "shreya-shree.jpg"
   },
   {
    "name": "Shreya Solleti",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "shreya-solleti.jpg"
   },
   {
    "name": "Shreyanvitha Shashidhar",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "shreyanvitha-shashidhar.jpg"
   },
   {
    "name": "Shweta Rashinkar",
@@ -2385,117 +2385,117 @@ window.SF_CONTENT = {
   {
    "name": "Shyam Prasanth",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "shyam-prasanth.jpg"
   },
   {
    "name": "Sri KN",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "sri-kn.jpg"
   },
   {
    "name": "Vignesh V",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "vignesh-v.jpg"
   },
   {
    "name": "Yuvika Rathore",
    "studio": "bengaluru",
-   "photo": ""
+   "photo": "yuvika-rathore.jpg"
   },
   {
    "name": "Aashika K",
    "studio": "chennai",
-   "photo": ""
+   "photo": "aashika-k.jpg"
   },
   {
    "name": "Anbunila",
    "studio": "chennai",
-   "photo": ""
+   "photo": "anbunila.jpg"
   },
   {
    "name": "Ashwin Kumarasamy",
    "studio": "chennai",
-   "photo": ""
+   "photo": "ashwin-kumarasamy.jpg"
   },
   {
    "name": "Dhanalakshmi Selvam",
    "studio": "chennai",
-   "photo": ""
+   "photo": "dhanalakshmi-selvam.jpg"
   },
   {
    "name": "Heera SV",
    "studio": "chennai",
-   "photo": ""
+   "photo": "heera-sv.jpg"
   },
   {
    "name": "Jayavarshaa SV",
    "studio": "chennai",
-   "photo": ""
+   "photo": "jayavarshaa-sv.jpg"
   },
   {
    "name": "Kavin",
    "studio": "chennai",
-   "photo": ""
+   "photo": "kavin.jpg"
   },
   {
    "name": "Manoj Subramanian",
    "studio": "chennai",
-   "photo": ""
+   "photo": "manoj-subramanian.jpg"
   },
   {
    "name": "Michael Barath",
    "studio": "chennai",
-   "photo": ""
+   "photo": "michael-barath.jpg"
   },
   {
    "name": "Rachita Khatavkar",
    "studio": "chennai",
-   "photo": ""
+   "photo": "rachita-khatavkar.jpg"
   },
   {
    "name": "Ashwin S",
    "studio": "chennai",
-   "photo": ""
+   "photo": "ashwin-s.jpg"
   },
   {
    "name": "Vimal Kishore",
    "studio": "chennai",
-   "photo": ""
+   "photo": "vimal-kishore.jpg"
   },
   {
    "name": "Vishal NS",
    "studio": "chennai",
-   "photo": ""
+   "photo": "vishal-ns.jpg"
   },
   {
    "name": "Aashna Gupta",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "aashna-gupta.jpg"
   },
   {
    "name": "Adarsh Kumar",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "adarsh-kumar.jpg"
   },
   {
    "name": "Aditya Singh",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "aditya-singh.jpg"
   },
   {
    "name": "Adya Saha",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "adya-saha.jpg"
   },
   {
    "name": "Amrita Singh",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "amrita-singh.jpg"
   },
   {
    "name": "Anisha Gupta",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "anisha-gupta.jpg"
   },
   {
    "name": "Anmol Ratan",
@@ -2505,12 +2505,12 @@ window.SF_CONTENT = {
   {
    "name": "Aryan Yadav",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "aryan-yadav.jpg"
   },
   {
    "name": "Ashveen Kaur",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "ashveen-kaur.jpg"
   },
   {
    "name": "Deepanshi Wahal",
@@ -2520,32 +2520,32 @@ window.SF_CONTENT = {
   {
    "name": "Hemant Singh",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "hemant-singh.jpg"
   },
   {
    "name": "Ishita Karwal",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "ishita-karwal.jpg"
   },
   {
    "name": "Ishtpreet Sodhi",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "ishtpreet-sodhi.jpg"
   },
   {
    "name": "Khyati Jain",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "khyati-jain.jpg"
   },
   {
    "name": "Kshitij Rajpal",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "kshitij-rajpal.jpg"
   },
   {
    "name": "Lakshay Jain",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "lakshay-jain.jpg"
   },
   {
    "name": "Lalit Arya",
@@ -2555,7 +2555,7 @@ window.SF_CONTENT = {
   {
    "name": "Lavanya Bhatt",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "lavanya-bhatt.jpg"
   },
   {
    "name": "Mallika Johari",
@@ -2565,7 +2565,7 @@ window.SF_CONTENT = {
   {
    "name": "Manish Tomar",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "manish-tomar.jpg"
   },
   {
    "name": "Mohammad Asif",
@@ -2580,12 +2580,12 @@ window.SF_CONTENT = {
   {
    "name": "Neha Bharti",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "neha-bharti.jpg"
   },
   {
    "name": "Niharika Sharma",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "niharika-sharma.jpg"
   },
   {
    "name": "Nishtha Batra",
@@ -2600,32 +2600,32 @@ window.SF_CONTENT = {
   {
    "name": "Prachi Goel",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "prachi-goel.jpg"
   },
   {
    "name": "Prakhar Agrawal",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "prakhar-agrawal.jpg"
   },
   {
    "name": "Rashmi Singh",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "rashmi-singh.jpg"
   },
   {
    "name": "Rohan Vyas",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "rohan-vyas.jpg"
   },
   {
    "name": "Saachi Merwah",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "saachi-merwah.jpg"
   },
   {
    "name": "Sachin Kumaar",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "sachin-kumaar.jpg"
   },
   {
    "name": "Sambhav Jain",
@@ -2655,7 +2655,7 @@ window.SF_CONTENT = {
   {
    "name": "Smruti Raushan",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "smruti-raushan.jpg"
   },
   {
    "name": "Srishti Deou",
@@ -2665,67 +2665,67 @@ window.SF_CONTENT = {
   {
    "name": "Tanvi Bhushan",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "tanvi-bhushan.jpg"
   },
   {
    "name": "Veda Pandya",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "veda-pandya.jpg"
   },
   {
    "name": "Vidhu Saxena",
    "studio": "gurugram",
-   "photo": ""
+   "photo": "vidhu-saxena.jpg"
   },
   {
    "name": "Amit Sharma",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "amit-sharma.jpg"
   },
   {
    "name": "Anshika Gupta",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "anshika-gupta.jpg"
   },
   {
    "name": "Anukriti Srivastava",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "anukriti-srivastava.jpg"
   },
   {
    "name": "Bhagyashree Khinnavar",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "bhagyashree-khinnavar.jpg"
   },
   {
    "name": "Bhumika",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "bhumika.jpg"
   },
   {
    "name": "Dakshaini",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "dakshaini.jpg"
   },
   {
    "name": "Danthuluri Raju",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "danthuluri-raju.jpg"
   },
   {
    "name": "Debdatta Maitra",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "debdatta-maitra.jpg"
   },
   {
    "name": "Eapen George",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "eapen-george.jpg"
   },
   {
    "name": "Jetin Reddy",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "jetin-reddy.jpg"
   },
   {
    "name": "Karthik Thota",
@@ -2735,22 +2735,22 @@ window.SF_CONTENT = {
   {
    "name": "Manish Kumar",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "manish-kumar.jpg"
   },
   {
    "name": "Manisha Mandal",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "manisha-mandal.jpg"
   },
   {
    "name": "Mayaank Sah",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "mayaank-sah.jpg"
   },
   {
    "name": "Mihika Relekar",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "mihika-relekar.jpg"
   },
   {
    "name": "Karthik",
@@ -2760,22 +2760,22 @@ window.SF_CONTENT = {
   {
    "name": "Nandini Haria",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "nandini-haria.jpg"
   },
   {
    "name": "Niharika Handa",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "niharika-handa.jpg"
   },
   {
    "name": "Pradhiksha",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "pradhiksha.jpg"
   },
   {
    "name": "Pravanth Kumar",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "pravanth-kumar.jpg"
   },
   {
    "name": "Riddhima Sharma",
@@ -2785,42 +2785,42 @@ window.SF_CONTENT = {
   {
    "name": "Sanika Awati",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "sanika-awati.jpg"
   },
   {
    "name": "Saransh Chauhan",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "saransh-chauhan.jpg"
   },
   {
    "name": "Shreyas",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "shreyas.jpg"
   },
   {
    "name": "Sneha Iyer",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "sneha-iyer.jpg"
   },
   {
    "name": "Srismrithi Nampally",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "srismrithi-nampally.jpg"
   },
   {
    "name": "Surya Meduri",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "surya-meduri.jpg"
   },
   {
    "name": "Teesha Madan",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "teesha-madan.jpg"
   },
   {
    "name": "Tushita Bhatia",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "tushita-bhatia.jpg"
   },
   {
    "name": "Zahra Munshi",
@@ -2830,17 +2830,17 @@ window.SF_CONTENT = {
   {
    "name": "Zoya Faisal",
    "studio": "hyderabad",
-   "photo": ""
+   "photo": "zoya-faisal.jpg"
   },
   {
    "name": "Arup Karmakar",
    "studio": "kolkata",
-   "photo": ""
+   "photo": "arup-karmakar.jpg"
   },
   {
    "name": "Ayushman Chowdhury",
    "studio": "kolkata",
-   "photo": ""
+   "photo": "ayushman-chowdhury.jpg"
   },
   {
    "name": "Aachal Khetan",
@@ -2850,87 +2850,87 @@ window.SF_CONTENT = {
   {
    "name": "Abhijeet Rege",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "abhijeet-rege.jpg"
   },
   {
    "name": "Adwait Gharat",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "adwait-gharat.jpg"
   },
   {
    "name": "Amit Jangid",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "amit-jangid.jpg"
   },
   {
    "name": "Anjali Bhati",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "anjali-bhati.jpg"
   },
   {
    "name": "Ankita Soumya",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "ankita-soumya.jpg"
   },
   {
    "name": "Anuradha Bhosale",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "anuradha-bhosale.jpg"
   },
   {
    "name": "Daniel Cardoz",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "daniel-cardoz.jpg"
   },
   {
    "name": "Daryil Lobo",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "daryil-lobo.jpg"
   },
   {
    "name": "Dhvani Timbadia",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "dhvani-timbadia.jpg"
   },
   {
    "name": "Diya Bhandari",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "diya-bhandari.jpg"
   },
   {
    "name": "Hasika Tejwani",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "hasika-tejwani.jpg"
   },
   {
    "name": "Janhavi Parab",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "janhavi-parab.jpg"
   },
   {
    "name": "Jash Mehta",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "jash-mehta.jpg"
   },
   {
    "name": "Kajal Saglani",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "kajal-saglani.jpg"
   },
   {
    "name": "Koshy Oommen",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "koshy-oommen.jpg"
   },
   {
    "name": "Kriti Arora",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "kriti-arora.jpg"
   },
   {
    "name": "Maithili Mankar",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "maithili-mankar.jpg"
   },
   {
    "name": "Mihir Mehta",
@@ -2940,112 +2940,112 @@ window.SF_CONTENT = {
   {
    "name": "Mrudul Saitavdekar",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "mrudul-saitavdekar.jpg"
   },
   {
    "name": "Nikita Gupta",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "nikita-gupta.jpg"
   },
   {
    "name": "Nimay Ingale",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "nimay-ingale.jpg"
   },
   {
    "name": "Niti Shah",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "niti-shah.jpg"
   },
   {
    "name": "Nirmalkumar Patel",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "nirmalkumar-patel.jpg"
   },
   {
    "name": "Prajna Raghuveer",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "prajna-raghuveer.jpg"
   },
   {
    "name": "Prashita Gupta",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "prashita-gupta.jpg"
   },
   {
    "name": "Pratik Raul",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "pratik-raul.jpg"
   },
   {
    "name": "Prerna Ambasta",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "prerna-ambasta.jpg"
   },
   {
    "name": "Priyanka Rajwade",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "priyanka-rajwade.jpg"
   },
   {
    "name": "Purbayan Roy",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "purbayan-roy.jpg"
   },
   {
    "name": "Raji Keluskar",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "raji-keluskar.jpg"
   },
   {
    "name": "Ramya Bhaiya",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "ramya-bhaiya.jpg"
   },
   {
    "name": "Rati Ghosh",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "rati-ghosh.jpg"
   },
   {
    "name": "Ravikant Joshi",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "ravikant-joshi.jpg"
   },
   {
    "name": "Rhea Barretto",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "rhea-barretto.jpg"
   },
   {
    "name": "Rhea Joseph",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "rhea-joseph.jpg"
   },
   {
    "name": "Sanjana Banerjee",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "sanjana-banerjee.jpg"
   },
   {
    "name": "Shambhavi Budholiya",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "shambhavi-budholiya.jpg"
   },
   {
    "name": "Shraddha Vassa",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "shraddha-vassa.jpg"
   },
   {
    "name": "Shristi Poddar",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "shristi-poddar.jpg"
   },
   {
    "name": "Simran Kejriwal",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "simran-kejriwal.jpg"
   },
   {
    "name": "Snehal Agare",
@@ -3055,132 +3055,132 @@ window.SF_CONTENT = {
   {
    "name": "Tanaya Kadam",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "tanaya-kadam.jpg"
   },
   {
    "name": "Tanya Papneja",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "tanya-papneja.jpg"
   },
   {
    "name": "Tanya Singh",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "tanya-singh.jpg"
   },
   {
    "name": "Tanya Swaminathan",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "tanya-swaminathan.jpg"
   },
   {
    "name": "Vaishnavi Rajhans",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "vaishnavi-rajhans.jpg"
   },
   {
    "name": "Vidhi Vora",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "vidhi-vora.jpg"
   },
   {
    "name": "Viplav Mane",
    "studio": "mumbai",
-   "photo": ""
+   "photo": "viplav-mane.jpg"
   },
   {
    "name": "Abhijeet Bhalgat",
    "studio": "pune",
-   "photo": ""
+   "photo": "abhijeet-bhalgat.jpg"
   },
   {
    "name": "Ananya Agarwal",
    "studio": "pune",
-   "photo": ""
+   "photo": "ananya-agarwal.jpg"
   },
   {
    "name": "Aniket Kakade",
    "studio": "pune",
-   "photo": ""
+   "photo": "aniket-kakade.jpg"
   },
   {
    "name": "Anjali Lalwani",
    "studio": "pune",
-   "photo": ""
+   "photo": "anjali-lalwani.jpg"
   },
   {
    "name": "Anjali Bhagwani",
    "studio": "pune",
-   "photo": ""
+   "photo": "anjali-bhagwani.jpg"
   },
   {
    "name": "Anurag Chakraborty",
    "studio": "pune",
-   "photo": ""
+   "photo": "anurag-chakraborty.jpg"
   },
   {
    "name": "Anwesha Das",
    "studio": "pune",
-   "photo": ""
+   "photo": "anwesha-das.jpg"
   },
   {
    "name": "Arushi Patni",
    "studio": "pune",
-   "photo": ""
+   "photo": "arushi-patni.jpg"
   },
   {
    "name": "Atharva Bengeri",
    "studio": "pune",
-   "photo": ""
+   "photo": "atharva-bengeri.jpg"
   },
   {
    "name": "Chitransh Trivedi",
    "studio": "pune",
-   "photo": ""
+   "photo": "chitransh-trivedi.jpg"
   },
   {
    "name": "Diksha Khetan",
    "studio": "pune",
-   "photo": ""
+   "photo": "diksha-khetan.jpg"
   },
   {
    "name": "Dipsy Kamdar",
    "studio": "pune",
-   "photo": ""
+   "photo": "dipsy-kamdar.jpg"
   },
   {
    "name": "Geetanjali Singh",
    "studio": "pune",
-   "photo": ""
+   "photo": "geetanjali-singh.jpg"
   },
   {
    "name": "Harshal Vavale",
    "studio": "pune",
-   "photo": ""
+   "photo": "harshal-vavale.jpg"
   },
   {
    "name": "Hozefa Matiwala",
    "studio": "pune",
-   "photo": ""
+   "photo": "hozefa-matiwala.jpg"
   },
   {
    "name": "Kunal Jagtap",
    "studio": "pune",
-   "photo": ""
+   "photo": "kunal-jagtap.jpg"
   },
   {
    "name": "Kushal Asbe",
    "studio": "pune",
-   "photo": ""
+   "photo": "kushal-asbe.jpg"
   },
   {
    "name": "Manthana Nichani",
    "studio": "pune",
-   "photo": ""
+   "photo": "manthana-nichani.jpg"
   },
   {
    "name": "Mihir Shah",
    "studio": "pune",
-   "photo": ""
+   "photo": "mihir-shah.jpg"
   },
   {
    "name": "Nandini Chaudhary",
@@ -3190,32 +3190,32 @@ window.SF_CONTENT = {
   {
    "name": "Nav Rajpurohit",
    "studio": "pune",
-   "photo": ""
+   "photo": "nav-rajpurohit.jpg"
   },
   {
    "name": "Nayan Nayak",
    "studio": "pune",
-   "photo": ""
+   "photo": "nayan-nayak.jpg"
   },
   {
    "name": "Palak Jhaveri",
    "studio": "pune",
-   "photo": ""
+   "photo": "palak-jhaveri.jpg"
   },
   {
    "name": "Parikshit Punekar",
    "studio": "pune",
-   "photo": ""
+   "photo": "parikshit-punekar.jpg"
   },
   {
    "name": "Payal Rathod",
    "studio": "pune",
-   "photo": ""
+   "photo": "payal-rathod.jpg"
   },
   {
    "name": "Rachana Parhe",
    "studio": "pune",
-   "photo": ""
+   "photo": "rachana-parhe.jpg"
   },
   {
    "name": "Rishi Potdar",
@@ -3225,107 +3225,107 @@ window.SF_CONTENT = {
   {
    "name": "Rugwed Jadhav",
    "studio": "pune",
-   "photo": ""
+   "photo": "rugwed-jadhav.jpg"
   },
   {
    "name": "Rutuja Bhansali",
    "studio": "pune",
-   "photo": ""
+   "photo": "rutuja-bhansali.jpg"
   },
   {
    "name": "Sahil Bagade",
    "studio": "pune",
-   "photo": ""
+   "photo": "sahil-bagade.jpg"
   },
   {
    "name": "Sakina Kathawala",
    "studio": "pune",
-   "photo": ""
+   "photo": "sakina-kathawala.jpg"
   },
   {
    "name": "Savni Mahatme",
    "studio": "pune",
-   "photo": ""
+   "photo": "savni-mahatme.jpg"
   },
   {
    "name": "Shailesh Chaudhari",
    "studio": "pune",
-   "photo": ""
+   "photo": "shailesh-chaudhari.jpg"
   },
   {
    "name": "Shobhana Ujjwal",
    "studio": "pune",
-   "photo": ""
+   "photo": "shobhana-ujjwal.jpg"
   },
   {
    "name": "Shreyas Kulkarni",
    "studio": "pune",
-   "photo": ""
+   "photo": "shreyas-kulkarni.jpg"
   },
   {
    "name": "Shubhangi Metkar",
    "studio": "pune",
-   "photo": ""
+   "photo": "shubhangi-metkar.jpg"
   },
   {
    "name": "Siddhant Bhatnagar",
    "studio": "pune",
-   "photo": ""
+   "photo": "siddhant-bhatnagar.jpg"
   },
   {
    "name": "Siddhi Thakur",
    "studio": "pune",
-   "photo": ""
+   "photo": "siddhi-thakur.jpg"
   },
   {
    "name": "Soham Fadnavis",
    "studio": "pune",
-   "photo": ""
+   "photo": "soham-fadnavis.jpg"
   },
   {
    "name": "Srishti Kaushal",
    "studio": "pune",
-   "photo": ""
+   "photo": "srishti-kaushal.jpg"
   },
   {
    "name": "Swetash Naik",
    "studio": "pune",
-   "photo": ""
+   "photo": "swetash-naik.jpg"
   },
   {
    "name": "Tanisha Waykar",
    "studio": "pune",
-   "photo": ""
+   "photo": "tanisha-waykar.jpg"
   },
   {
    "name": "Tara Nair",
    "studio": "pune",
-   "photo": ""
+   "photo": "tara-nair.jpg"
   },
   {
    "name": "Tejal Firodiya",
    "studio": "pune",
-   "photo": ""
+   "photo": "tejal-firodiya.jpg"
   },
   {
    "name": "Varnit Dhodi",
    "studio": "pune",
-   "photo": ""
+   "photo": "varnit-dhodi.jpg"
   },
   {
    "name": "Vidisha Tripathi",
    "studio": "pune",
-   "photo": ""
+   "photo": "vidisha-tripathi.jpg"
   },
   {
    "name": "Vivek Majumdar",
    "studio": "pune",
-   "photo": ""
+   "photo": "vivek-majumdar.jpg"
   },
   {
    "name": "Zakiya Shaikh",
    "studio": "pune",
-   "photo": ""
+   "photo": "zakiya-shaikh.jpg"
   }
  ],
  "text": {

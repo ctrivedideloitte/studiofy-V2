@@ -69,7 +69,9 @@
   /* the designer count comes from the numbers edited at /admin ("247", or "250+") */
   const DES = (() => { const st = ((window.SF && SF.stats) || []).find(x => /designer/i.test(x[1])); const v = st ? String(st[0]) : "250+"; return { n: parseInt(v.replace(/\D/g, ""), 10) || 250, plus: v.includes("+") }; })();
   /* the real roster, edited at /admin ("Designers"): [{ name, studio, photo }]. The wall has 72 seats; with a longer roster each visit shows a different 72. */
-  const ROSTER = ((window.SF_CONTENT && SF_CONTENT.team) || []).filter(p => p && p.name && p.name.trim());
+  const ALL = ((window.SF_CONTENT && SF_CONTENT.team) || []).filter(p => p && p.name && p.name.trim());
+  /* only people with their own photo go on the wall (a stand-in face must never carry a real name); if there are too few photos, everyone is used */
+  const WITH = ALL.filter(p => p.photo && p.photo.trim()), ROSTER = WITH.length >= 24 ? WITH : ALL;
   const PICK = (() => { const ix = ROSTER.map((_, i) => i); if (ix.length > N) for (let i = ix.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ix[i], ix[j]] = [ix[j], ix[i]]; } return ix; })();
   const who = i => ROSTER.length ? ROSTER[PICK[i % PICK.length]] : null;
   const nameOf = i => { const w = who(i); return w ? w.name.replace(/[<>&]/g, "") : standIn(i); };
