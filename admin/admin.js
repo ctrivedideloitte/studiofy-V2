@@ -10,6 +10,7 @@
   const parseContent = s => JSON.parse(s.slice(s.indexOf(MARK) + MARK.length).trim().replace(/;\s*$/, ""));
   const LS = { draft: "sf_draft", base: "sf_draft_base", name: "sf_editor_name" };
 
+  let notSetUp = false;
   let pub = null, draft = null, online = false, current = "home", query = "";
 
   /* ---------------------------------------------------------------- what is where */
@@ -547,14 +548,14 @@
 
   /* ---------------------------------------------------------------- load */
   async function loadLatest() {
-    try { const r = await fetch("/api/content", { cache: "no-store" }); if (r.ok) { online = true; return (await r.json()).content; } } catch (e) {}
+    try { const r = await fetch("/api/content", { cache: "no-store" }); if (r.ok) { online = true; return (await r.json()).content; } if (r.status === 503) notSetUp = true; } catch (e) {}
     try { const r = await fetch("/js/content.js?t=" + Date.now(), { cache: "no-store" }); if (r.ok) return parseContent(await r.text()); } catch (e) {}
     return null;
   }
   function footer() {
     const f = $("#foot"); if (!pub) return;
     const when = pub.updated ? new Date(pub.updated) : null;
-    f.textContent = "Live: version " + pub.version + (pub.by ? " by " + pub.by : "") + (when ? ", " + when.toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "") + (online ? "" : " · not connected to publishing (local copy)");
+    f.textContent = "Live: version " + pub.version + (pub.by ? " by " + pub.by : "") + (when ? ", " + when.toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "") + (online ? "" : notSetUp ? " · publishing not set up yet" : " · not connected to publishing (local copy)");
   }
   async function start() {
     buildSide();
@@ -575,7 +576,8 @@
     footer();
     show(location.hash.slice(1) || "home");
     refreshCount();
-    if (!online) $("#main").prepend(el("p", "note", "This is a local copy, so Publish is off. You can still look around and use Preview. To publish, open the editor on the live website (your-site.vercel.app/admin)."));
+    if (!online && notSetUp) $("#main").prepend(el("p", "note", "Publishing isn't switched on yet: the password and GitHub token still need to be added in Vercel (see cms/README.md). You can look around, edit and use Preview meanwhile."));
+    else if (!online) $("#main").prepend(el("p", "note", "This is a local copy, so Publish is off. You can still look around and use Preview. To publish, open the editor on the live website (your-site.vercel.app/admin)."));
   }
 
   window.addEventListener("hashchange", () => { query = ""; $("#q").value = ""; show(location.hash.slice(1)); });
