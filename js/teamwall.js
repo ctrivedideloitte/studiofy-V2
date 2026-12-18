@@ -65,7 +65,12 @@
   /* stand-in names: replace from SF.team ([{ name, studio, photo }]) when the roster arrives */
   const FIRST = ["Aarav", "Diya", "Kabir", "Meera", "Rohan", "Ananya", "Vikram", "Ishita", "Arjun", "Sneha", "Nikhil", "Pooja", "Rahul", "Tanvi", "Siddharth", "Kavya", "Aditya", "Neha", "Karan", "Riya", "Manish", "Shreya", "Varun", "Aisha"];
   const LAST = ["Kulkarni", "Sharma", "Iyer", "Deshmukh", "Reddy", "Banerjee", "Nair", "Mehta", "Joshi", "Rao", "Kapoor", "Pillai"];
-  const nameOf = i => FIRST[i % FIRST.length] + " " + LAST[(i * 5 + Math.floor(i / FIRST.length) * 3) % LAST.length];
+  const standIn = i => FIRST[i % FIRST.length] + " " + LAST[(i * 5 + Math.floor(i / FIRST.length) * 3) % LAST.length];
+  /* the real roster, edited at /admin ("Designers"): [{ name, studio, photo }]. The wall has 72 seats; with a longer roster each visit shows a different 72. */
+  const ROSTER = ((window.SF_CONTENT && SF_CONTENT.team) || []).filter(p => p && p.name && p.name.trim());
+  const PICK = (() => { const ix = ROSTER.map((_, i) => i); if (ix.length > N) for (let i = ix.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ix[i], ix[j]] = [ix[j], ix[i]]; } return ix; })();
+  const who = i => ROSTER.length ? ROSTER[PICK[i % PICK.length]] : null;
+  const nameOf = i => { const w = who(i); return w ? w.name.replace(/[<>&]/g, "") : standIn(i); };
   /* the Wada pattern, drawn from the Wada logo: squares and quarter-circles in its four colours. Two cuts of it: a 2 x 2 block and a strip of five. */
   const WC = { o: "#E07E27", l: "#BFCE1C", t: "#84C9C6", n: "#272A5A" };
   const tile = (k, c, x, y) => { const f = ` fill="${WC[c]}"`; return k === "s" ? `<rect x="${x}" y="${y}" width="1" height="1"${f}/>` : k === "a" ? `<path d="M${x + 1} ${y + 1}V${y}A1 1 0 0 0 ${x} ${y + 1}Z"${f}/>` : k === "b" ? `<path d="M${x} ${y + 1}V${y}A1 1 0 0 1 ${x + 1} ${y + 1}Z"${f}/>` : k === "c" ? `<path d="M${x} ${y}H${x + 1}A1 1 0 0 1 ${x} ${y + 1}Z"${f}/>` : `<path d="M${x + 1} ${y}H${x}A1 1 0 0 0 ${x + 1} ${y + 1}Z"${f}/>`; };
@@ -90,7 +95,8 @@
     const el = document.createElement("div");
     el.className = "tw-card";
     const craft = CRAFTS[Math.floor(rnd() * CRAFTS.length)];
-    el.innerHTML = `<div class="tw-ph"><img src="${sp.src}" alt="" loading="lazy" decoding="async" style="object-position:${sp.c.ox}% ${sp.c.oy}%;transform:scale(${sp.c.f * sp.c.s},${sp.c.s});transform-origin:${sp.c.ox}% ${sp.c.oy}%"></div><span class="tw-lab">${nameOf(i)}</span>`;
+    const own = who(i) && who(i).photo ? who(i).photo.trim() : "", ph = own ? (own.includes("/") ? own : "assets/team/" + own) : "";
+    el.innerHTML = ph ? `<div class="tw-ph"><img src="${ph.replace(/"/g, "")}" alt="" loading="lazy" decoding="async" style="object-fit:cover"></div><span class="tw-lab">${nameOf(i)}</span>` : `<div class="tw-ph"><img src="${sp.src}" alt="" loading="lazy" decoding="async" style="object-position:${sp.c.ox}% ${sp.c.oy}%;transform:scale(${sp.c.f * sp.c.s},${sp.c.s});transform-origin:${sp.c.ox}% ${sp.c.oy}%"></div><span class="tw-lab">${nameOf(i)}</span>`;
     field.append(el);
     const seat = seatOrder[i], col = seat % COLS, row = Math.floor(seat / COLS);
     return {
@@ -109,7 +115,7 @@
     q.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left-- > 0) n0[i]++; });
     const pool = []; n0.forEach((n, i) => { for (let k = 0; k < n; k++) pool.push(i); });
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-    cards.forEach((c, i) => { c.city = pool[i]; });
+    cards.forEach((c, i) => { const w = who(i), k = w ? studios.findIndex(st => st.slug === w.studio || st.name === w.studio) : -1; c.city = k >= 0 ? k : pool[i]; });
   }
   /* Pune's people wear the Wada pattern */
   { let k = 0; cards.forEach(c => { if (studios[c.city].name === "Pune") c.el.querySelector(".tw-ph").insertAdjacentHTML("beforeend", WADA[k++ % WADA.length]); }); }

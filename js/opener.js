@@ -15,7 +15,7 @@
   const el = document.createElement("div");
   el.id = "opener"; el.setAttribute("aria-hidden", "true");
   const word = document.createElement("div"); word.className = "op-word";
-  word.innerHTML = [..."Studiofy"].map(ch => `<span>${ch === " " ? "&nbsp;" : ch}</span>`).join("");
+  word.innerHTML = [...((window.SF_CONTENT && SF_CONTENT.hero && SF_CONTENT.hero.word) || "Studiofy")].map(ch => `<span>${ch === " " ? "&nbsp;" : ch}</span>`).join("");
   const track = document.createElement("div"); track.className = "op-track";
   const links = [["about.html", "About"], ["work.html", "Work"], ["service-catalogue.html", "Service catalogue"], ["skills.html", "Crafts"], ["news.html", "News & events"]];
   const bar = document.createElement("div"); bar.className = "op-bar";

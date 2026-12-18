@@ -4,38 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s), SF = window.SF || {};
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const A = {
-    /* How we got here. Source: Studio deck and the "Twelve years of the studio" page. `studios: true` is where the seven studios open out. */
-    story: [
-      ["2012", "Deloitte and ÜberMIND came together.", "Deloitte Digital begins."],
-      ["2013", "We started as a little corner in Deloitte.", "A small team, low maturity and little work."],
-      ["", "We started from zero.", "A bunch of passionate folks came together to create something special. We began with training and guidance, and early help from the Sydney and Seattle studios."],
-      ["", "Our first project.", "Made mistakes. Took chances. Went bold."],
-      ["", "We landed more work.", "Design processes, agile methodologies and atomic frameworks. We matured, and made mistakes along the way."],
-      ["", "We expanded.", "From four studios to seven. We made friends with institutes and hired great talent from lateral hires, hot shops, and design and engineering schools. The team grew, and so did the work.", true],
-      ["Today", "Seven studios, one team.", "Satisfied clients, a happy team, and time to retrospect."]
-    ],
-    /* The word wall. A leading * marks the words the studio page emphasises. Source: "Twelve years" page. */
-    words: ["Intense", "Transformative", "Evolving", "Mindful", "Thoughtful", "*Open-ended", "Rebellious", "*Ambitious", "Challenging", "*Diverse", "Eager", "*Experimental", "Unconventional", "Structured yet unstructured", "Varied", "Young", "Fresh", "Relaxed", "*Dynamic", "Playful", "Nurturing", "Ambiguous", "*Flexible", "Complex", "Design-first", "*Elevating", "Simplifying", "Multidisciplinary", "Imaginative", "Disruptive", "Inventive", "Resourceful", "Cultural", "Restless", "Human", "Fun", "*Collaborative", "Memorable", "*Connected", "*Bonded", "Personable", "Theatrical", "Adventurous", "Fearless", "Joyful", "*Spacious", "Homely", "Enterprising", "Out-of-the-way", "United", "*Unique", "Hierarchical", "*Boundless", "*Free", "Chaotic", "Chatty", "Fluid", "Casual"],
-    /* Source: Studio deck. */
-    traits: [["Committed", "Hard-working, focused, competitive, fast learners."], ["Innovation", "Solutions, accelerators, ideas, repeatable processes."], ["Young", "Average age around 26. Mostly digital natives."], ["Vibrant", "Pushing limits. Mavericks, curious and collaborative."], ["Creative", "Bollywood, marketing, start-ups, designers with flair."]],
-    hire: ["Lateral hires", "Hot shops", "Engineering schools", "Design schools"],
-    /* Where the work sits. Source: DDHub, Client Proposals, 268 results, 15 Dec 2026. One proposal can carry several tags, so totals overlap. */
-    explorer: { total: 268, source: "Counts are across the 268 client proposals. One proposal can carry several tags, so counts overlap.", cuts: [
-      /* Billed hours by designers in 2026, by industry (supplied 16 Dec 2026): 416,219 hours in all. */
-      { label: "Hours, 2026", total: 416219, noun: "hours billed in 2026", source: "Hours billed by designers in 2026, by industry: 416,219 in all, for 160 unique clients.", nodes: [["Life Sciences & Health Care", 132336], ["Internal", 99718], ["Government & Public Services", 49231], ["Consumer", 44381], ["Financial Services", 36669], ["Technology, Media & Telecom", 34843], ["Energy, Resources & Industrials", 16605], ["Other", 2437]] },
-      { label: "Industry", nodes: [
-        ["Consumer", 76, [["Automotive", 14], ["Retail Consumer Products", 26], ["Retail, Wholesale & Distribution", 18], ["Transportation, Hospitality & Services", 17]]],
-        ["Financial Services", 53, [["Banking & Capital Markets", 31], ["Insurance", 7]]],
-        ["Life Sciences & Healthcare", 46, [["Health Care", 28], ["Life Sciences", 16]]],
-        ["Technology, Media and Telecom", 40, [["Technology", 15], ["Telecommunications, Media & Entertainment", 24]]],
-        ["Energy, Resources & Industrials", 16, [["Industrial Products & Construction", 3], ["Oil, Gas & Chemicals", 6], ["Power, Utilities & Renewables", 5]]],
-        ["Government & Public Services", 2, [["Defense, Security & Justice", 1]]]] },
-      { label: "Domain", nodes: [["Customer Engineering", 168], ["Advertising", 42], ["Marketing", 32], ["Customer & Commercial Strategy", 15], ["Digital Commerce", 11], ["Service", 11], ["Sales", 4]] },
-      { label: "Differentiator", nodes: [["AI and Analytics", 34], ["Innovation & Assets", 17], ["Alliances", 6], ["Creativity", 6], ["Enduring", 5]] },
-      { label: "Focus area", note: "Focus areas with six or more proposals (14 of 39).", nodes: [["Design", 86], ["Engineering", 70], ["Experience Vision", 54], ["Engagement Management", 51], ["Product Management", 41], ["Operate", 16], ["Experiences & Products at Scale", 14], ["B2C", 13], ["Benchmarks & Assessments", 13], ["Digital AOR", 13], ["Product Incubation", 10], ["1-1 Engagement", 8], ["Composable Experiences", 6], ["Enterprise UX", 6]] }
-    ] }
-  };
+  const A = (window.SF_CONTENT && window.SF_CONTENT.about) || { story: [], words: [], traits: [], hire: [], explorer: { cuts: [] } };   // every word of this page is edited at /admin (js/content.js)
   const seen = (el, fn, th) => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(); io.disconnect(); } }), { threshold: th || 0.2 }); io.observe(el); };
 
   /* ---------- at a glance: tiles rise in, numbers count up ---------- */

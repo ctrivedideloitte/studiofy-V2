@@ -1,0 +1,4353 @@
+/* Studiofy content. Written by the editor at /admin (and by cms/scan.js). Every page reads its words from here.
+   Hand edits are fine: what follows the equals sign must stay valid JSON. */
+window.SF_CONTENT = {
+ "version": 1,
+ "updated": "2026-12-18T14:37:44.428Z",
+ "by": "Initial import",
+ "hero": {
+  "word": "Studiofy"
+ },
+ "data": {
+  "glance": [
+   [
+    "250+",
+    "designers",
+    "lime"
+   ],
+   [
+    "160",
+    "clients in 2026",
+    "cyan"
+   ],
+   [
+    "200+",
+    "active engagements",
+    "ink"
+   ],
+   [
+    "416,219",
+    "hours billed by designers in 2026",
+    "line"
+   ],
+   [
+    "14",
+    "industries",
+    "cyan"
+   ],
+   [
+    "268",
+    "client proposals",
+    "lime"
+   ],
+   [
+    "7",
+    "studios, seven identities",
+    "line"
+   ],
+   [
+    "2013",
+    "the year we started",
+    "paper"
+   ]
+  ],
+  "pillars": [
+   [
+    "Uncover value through human insight",
+    "Are we committing money and effort to the right problem?",
+    "Improve the investment decision"
+   ],
+   [
+    "Make the future tangible",
+    "How do I open a conversation beyond the work we already do?",
+    "Create a broader opportunity"
+   ],
+   [
+    "Connect the experience across the enterprise",
+    "We have a platform plan. What will each phase change for the business?",
+    "Prioritise the transformation"
+   ],
+   [
+    "Design the human role in AI",
+    "How do we improve service without continually adding effort and cost?",
+    "Improve service economics"
+   ],
+   [
+    "Make experience quality measurable",
+    "The demo looks good. Where will people struggle when it is used?",
+    "Find and prioritise gaps in use"
+   ],
+   [
+    "Scale the experience advantage",
+    "Will the solution work in practice without costly changes later?",
+    "Protect delivery margin and value"
+   ]
+  ],
+  "logos": {
+   "mumbai": "assets/studio-logos/khopchaa-k.png",
+   "pune": "assets/studio-logos/wada-k.png",
+   "bengaluru": "assets/studio-logos/namma-studio-k.png",
+   "hyderabad": "assets/studio-logos/m-k.png",
+   "chennai": "assets/studio-logos/madras-studio-k.png",
+   "gurugram": "assets/studio-logos/chaupaal-k.png",
+   "kolkata": "assets/studio-logos/kolkata-k.png"
+  },
+  "leaders": [
+   {
+    "name": "Arjun Mehta",
+    "role": "Creative Fellow",
+    "studio": "mumbai"
+   },
+   {
+    "name": "Ananya Rao",
+    "role": "Group Creative Director",
+    "studio": "pune"
+   },
+   {
+    "name": "Rohan Kulkarni",
+    "role": "Group Creative Director",
+    "studio": "hyderabad"
+   },
+   {
+    "name": "Meera Iyer",
+    "role": "Creative Director",
+    "studio": "bengaluru"
+   },
+   {
+    "name": "Vikram Nair",
+    "role": "Creative Director",
+    "studio": "chennai"
+   },
+   {
+    "name": "Kavya Banerjee",
+    "role": "Creative Director",
+    "studio": "kolkata"
+   },
+   {
+    "name": "Sameer Khanna",
+    "role": "Creative Director",
+    "studio": "gurugram"
+   },
+   {
+    "name": "Nikhil Desai",
+    "role": "Creative Director",
+    "studio": "mumbai"
+   }
+  ],
+  "useCaseImages": true,
+  "disciplines": [
+   "Research",
+   "Experience design",
+   "Visual & brand",
+   "Design systems",
+   "Content design",
+   "Motion & prototyping",
+   "Accessibility",
+   "Service design",
+   "Design technology"
+  ],
+  "studios": [
+   {
+    "slug": "mumbai",
+    "n": 1,
+    "name": "Mumbai",
+    "count": 40,
+    "line": "Deadlines are a sport here.",
+    "words": [
+     "Bold.",
+     "Quick.",
+     "Loud."
+    ],
+    "motif": "dots",
+    "what": "Mumbai leads brand, content and visual design, and the work that has to land by Friday. If a launch needs a new look, new words and a hundred assets by the weekend, it starts here.",
+    "caps": [
+     "Visual & brand",
+     "Content design"
+    ],
+    "industries": [
+     "Life sciences",
+     "Media"
+    ],
+    "lead": {
+     "name": "Studio lead",
+     "role": "Mumbai studio",
+     "line": "We move fast because we sweat the details early."
+    },
+    "rituals": [
+     [
+      "Friday show-and-tell on the terrace.",
+      "Everyone shows one thing, finished or not."
+     ],
+     [
+      "Vada pav on launch days.",
+      "Ship it first, then eat."
+     ],
+     [
+      "The monsoon crit.",
+      "Work gets pinned up while it pours outside."
+     ]
+    ],
+    "checkpoints": [
+     [
+      "2019",
+      "The first brand sprint",
+      "Five designers, one deadline and one very long weekend."
+     ],
+     [
+      "2022",
+      "The content studio forms",
+      "Writers sat next to designers for the first time."
+     ],
+     [
+      "Next",
+      "On the road to the Summit",
+      "Hyderabad, end of January."
+     ]
+    ],
+    "stats": [
+     [
+      "260",
+      "projects"
+     ],
+     [
+      "45",
+      "clients"
+     ],
+     [
+      "1,800",
+      "hours of research"
+     ],
+     [
+      "12",
+      "design systems"
+     ]
+    ],
+    "where": "Lower Parel, Mumbai",
+    "drop": "Mon–Thu, 11 am to 5 pm",
+    "ask": "the studio lead",
+    "mapQ": "Mumbai"
+   },
+   {
+    "slug": "pune",
+    "n": 2,
+    "name": "Pune",
+    "count": 55,
+    "line": "Rain, research and a lot of chai.",
+    "words": [
+     "Curious.",
+     "Patient.",
+     "Precise."
+    ],
+    "motif": "rain",
+    "what": "Pune leads research and design systems for banking, insurance and life sciences. If a project needs 40 interviews in three languages, it usually starts here.",
+    "caps": [
+     "Research",
+     "Design systems"
+    ],
+    "industries": [
+     "Banking",
+     "Insurance",
+     "Life sciences"
+    ],
+    "lead": {
+     "name": "Studio lead",
+     "role": "Pune studio",
+     "line": "Good research is mostly listening, and a little chai."
+    },
+    "rituals": [
+     [
+      "Monday stand-up over poha.",
+      "Everyone, one table, ten minutes."
+     ],
+     [
+      "Friday crit.",
+      "Anyone can question anyone's work, kindly."
+     ],
+     [
+      "A monsoon trek to Sinhagad every July.",
+      "The whole studio, rain jackets on."
+     ]
+    ],
+    "checkpoints": [
+     [
+      "2018",
+      "The first team",
+      "A handful of designers and one very big whiteboard."
+     ],
+     [
+      "2020",
+      "The first design system",
+      "Fourteen shades of blue became one."
+     ],
+     [
+      "2022",
+      "The research lab opens",
+      "Two rooms, one-way glass, endless tea."
+     ],
+     [
+      "2024",
+      "Crossed 50 people",
+      "The long table got longer."
+     ],
+     [
+      "Next",
+      "On the road to the Summit",
+      "Hyderabad, end of January."
+     ]
+    ],
+    "stats": [
+     [
+      "220",
+      "projects"
+     ],
+     [
+      "40",
+      "clients"
+     ],
+     [
+      "4,000",
+      "hours of research"
+     ],
+     [
+      "30",
+      "design systems"
+     ]
+    ],
+    "where": "Hinjewadi, Pune",
+    "drop": "Tue–Thu, 11 am to 5 pm",
+    "ask": "the studio lead",
+    "mapQ": "Pune"
+   },
+   {
+    "slug": "hyderabad",
+    "n": 3,
+    "name": "Hyderabad",
+    "count": 35,
+    "line": "Host city of the Summit.",
+    "words": [
+     "Warm.",
+     "Generous.",
+     "Steady."
+    ],
+    "motif": "dots",
+    "what": "Hyderabad leads service design and accessibility for public sector and healthcare, and hosts the Experience Summit. If a service has to work for everyone, in more than one language, it starts here.",
+    "caps": [
+     "Service design",
+     "Accessibility"
+    ],
+    "industries": [
+     "Public sector",
+     "Healthcare"
+    ],
+    "lead": {
+     "name": "Studio lead",
+     "role": "Hyderabad studio",
+     "line": "A service is only good when the last person in the queue can use it."
+    },
+    "rituals": [
+     [
+      "Biryani Fridays.",
+      "One table, one big pot, no laptops."
+     ],
+     [
+      "Accessibility walk-throughs.",
+      "Every new screen is tried with a screen reader before it ships."
+     ],
+     [
+      "The language lab.",
+      "Telugu, Hindi and English tested side by side."
+     ]
+    ],
+    "checkpoints": [
+     [
+      "2019",
+      "The service design team",
+      "Journeys drawn on the floor with masking tape."
+     ],
+     [
+      "2022",
+      "The accessibility lab",
+      "Screen readers, switch devices and a lot of patience."
+     ],
+     [
+      "Next",
+      "Hosting the Experience Summit",
+      "End of January."
+     ]
+    ],
+    "stats": [
+     [
+      "150",
+      "projects"
+     ],
+     [
+      "30",
+      "clients"
+     ],
+     [
+      "2,100",
+      "hours of research"
+     ],
+     [
+      "9",
+      "design systems"
+     ]
+    ],
+    "where": "HITEC City, Hyderabad",
+    "drop": "Wed–Fri, 11 am to 5 pm",
+    "ask": "the studio lead",
+    "mapQ": "Hyderabad"
+   },
+   {
+    "slug": "bengaluru",
+    "n": 4,
+    "name": "Bengaluru",
+    "count": 50,
+    "line": "Product minds, filter coffee.",
+    "words": [
+     "Fast.",
+     "Technical.",
+     "Playful."
+    ],
+    "motif": "dots",
+    "what": "Bengaluru leads product design, platforms and the screens people use all day. If a team ships every week and needs design that keeps pace, it starts here.",
+    "caps": [
+     "Experience design",
+     "Design technology"
+    ],
+    "industries": [
+     "Banking",
+     "Technology"
+    ],
+    "lead": {
+     "name": "Studio lead",
+     "role": "Bengaluru studio",
+     "line": "The best design here ships on a Tuesday and gets better by Friday."
+    },
+    "rituals": [
+     [
+      "Filter coffee at four.",
+      "The whole floor, one tray, ten minutes off the screen."
+     ],
+     [
+      "Demo Thursdays.",
+      "Designers and engineers show what shipped, side by side."
+     ],
+     [
+      "The hack night.",
+      "Once a quarter, build the idea nobody asked for."
+     ]
+    ],
+    "checkpoints": [
+     [
+      "2018",
+      "The first product squad",
+      "Designers sat inside an engineering team for the first time."
+     ],
+     [
+      "2021",
+      "The platform team",
+      "One set of shared parts for every product."
+     ],
+     [
+      "Next",
+      "On the road to the Summit",
+      "Hyderabad, end of January."
+     ]
+    ],
+    "stats": [
+     [
+      "190",
+      "projects"
+     ],
+     [
+      "38",
+      "clients"
+     ],
+     [
+      "2,400",
+      "hours of research"
+     ],
+     [
+      "18",
+      "design systems"
+     ]
+    ],
+    "where": "Whitefield, Bengaluru",
+    "drop": "Tue–Thu, 11 am to 5 pm",
+    "ask": "the studio lead",
+    "mapQ": "Bengaluru"
+   },
+   {
+    "slug": "chennai",
+    "n": 5,
+    "name": "Chennai",
+    "count": 25,
+    "line": "Quiet rooms and very good ideas.",
+    "words": [
+     "Calm.",
+     "Careful.",
+     "Kind."
+    ],
+    "motif": "dots",
+    "what": "Chennai leads design research and information design for banking and manufacturing. If the problem is hard to see, it usually starts here.",
+    "caps": [
+     "Research",
+     "Content design"
+    ],
+    "industries": [
+     "Banking",
+     "Manufacturing"
+    ],
+    "lead": {
+     "name": "Studio lead",
+     "role": "Chennai studio",
+     "line": "Slow down for the first week and the rest goes faster."
+    },
+    "rituals": [
+     [
+      "Morning filter kaapi.",
+      "The first twenty minutes are for talking about anything but work."
+     ],
+     [
+      "The reading wall.",
+      "Pin a paper, a book or a poster, and everyone adds a note."
+     ],
+     [
+      "Sunday sketch walks.",
+      "Notebooks, the beach, no phones."
+     ]
+    ],
+    "checkpoints": [
+     [
+      "2020",
+      "The research room",
+      "A sofa, a one-way mirror and endless coffee."
+     ],
+     [
+      "Next",
+      "On the road to the Summit",
+      "Hyderabad, end of January."
+     ]
+    ],
+    "stats": [
+     [
+      "90",
+      "projects"
+     ],
+     [
+      "22",
+      "clients"
+     ],
+     [
+      "1,500",
+      "hours of research"
+     ],
+     [
+      "6",
+      "design systems"
+     ]
+    ],
+    "where": "OMR, Chennai",
+    "drop": "Wed–Fri, 11 am to 4 pm",
+    "ask": "the studio lead",
+    "mapQ": "Chennai"
+   },
+   {
+    "slug": "kolkata",
+    "n": 6,
+    "name": "Kolkata",
+    "count": 15,
+    "line": "Adda, art and the long conversation.",
+    "words": [
+     "Thoughtful.",
+     "Artful.",
+     "Unhurried."
+    ],
+    "motif": "dots",
+    "what": "Kolkata leads illustration, motion and storytelling. If an idea needs to be felt before it is understood, it usually starts here.",
+    "caps": [
+     "Motion & prototyping",
+     "Visual & brand"
+    ],
+    "industries": [
+     "Media",
+     "Education"
+    ],
+    "lead": {
+     "name": "Studio lead",
+     "role": "Kolkata studio",
+     "line": "Give the idea time to be talked about, and it comes back better."
+    },
+    "rituals": [
+     [
+      "Adda on Fridays.",
+      "Chairs in a circle, no agenda, plenty of tea."
+     ],
+     [
+      "The sketchbook swap.",
+      "Trade books, steal ideas, give them back."
+     ],
+     [
+      "Pujo in the studio.",
+      "Lights, music and a very long lunch."
+     ]
+    ],
+    "checkpoints": [
+     [
+      "2021",
+      "The motion corner",
+      "A small desk, a big screen and a lot of storyboards."
+     ],
+     [
+      "Next",
+      "On the road to the Summit",
+      "Hyderabad, end of January."
+     ]
+    ],
+    "stats": [
+     [
+      "60",
+      "projects"
+     ],
+     [
+      "15",
+      "clients"
+     ],
+     [
+      "900",
+      "hours of research"
+     ],
+     [
+      "3",
+      "design systems"
+     ]
+    ],
+    "where": "Salt Lake, Kolkata",
+    "drop": "Tue–Thu, 11 am to 5 pm",
+    "ask": "the studio lead",
+    "mapQ": "Kolkata"
+   },
+   {
+    "slug": "gurugram",
+    "n": 7,
+    "name": "Gurugram",
+    "count": 20,
+    "line": "Early starts and very big whiteboards.",
+    "words": [
+     "Early.",
+     "Organised.",
+     "Ambitious."
+    ],
+    "motif": "dots",
+    "what": "Gurugram leads design for enterprise platforms and large transformations. If a programme has twenty teams and one deadline, it starts here.",
+    "caps": [
+     "Design systems",
+     "Experience design"
+    ],
+    "industries": [
+     "Technology",
+     "Telecom"
+    ],
+    "lead": {
+     "name": "Studio lead",
+     "role": "Gurugram studio",
+     "line": "Get everyone looking at the same board, and the argument is half over."
+    },
+    "rituals": [
+     [
+      "The 8 am whiteboard.",
+      "The whole day planned on one board before it starts."
+     ],
+     [
+      "Team lunch on the 15th.",
+      "Everyone, one long table."
+     ],
+     [
+      "The wall of wins.",
+      "Every shipped thing gets a sticky note."
+     ]
+    ],
+    "checkpoints": [
+     [
+      "2020",
+      "The first enterprise programme",
+      "Twelve teams, one board and one very big wall."
+     ],
+     [
+      "Next",
+      "On the road to the Summit",
+      "Hyderabad, end of January."
+     ]
+    ],
+    "stats": [
+     [
+      "110",
+      "projects"
+     ],
+     [
+      "26",
+      "clients"
+     ],
+     [
+      "1,300",
+      "hours of research"
+     ],
+     [
+      "10",
+      "design systems"
+     ]
+    ],
+    "where": "Cyber City, Gurugram",
+    "drop": "Mon–Wed, 11 am to 5 pm",
+    "ask": "the studio lead",
+    "mapQ": "Gurugram"
+   }
+  ],
+  "cases": [
+   {
+    "slug": "the-claim-that-settles-itself",
+    "title": "The claim that settles itself.",
+    "industry": "Insurance",
+    "studio": "pune",
+    "client": "A leading insurer",
+    "caps": [
+     "Research",
+     "Experience design"
+    ],
+    "weeks": 14,
+    "team": "Researcher, 2 designers, content designer",
+    "line": "Claims took 11 days and six phone calls. We rebuilt the journey around the moment of loss, not the policy number. Now 7 in 10 claims settle within 48 hours.",
+    "pal": [
+     "#1b3a2f",
+     "#c6f31e",
+     "#f3f2ea",
+     "#0b0b0a"
+    ],
+    "brief": "They asked for a new app.",
+    "found": "Nobody needed an app. They needed one fewer phone call.",
+    "made": [
+     [
+      "Start from the loss, not the policy.",
+      "The journey opens with what happened, in plain words, and asks for the policy number last."
+     ],
+     [
+      "One thread, no repeats.",
+      "Every document, photo and call note lives in one place the customer and the adjuster both see."
+     ],
+     [
+      "Status that says what is next.",
+      "Not 'in progress'. 'We need one photo of the bumper by Thursday.'"
+     ]
+    ],
+    "numbers": [
+     [
+      "11 days",
+      "48 hours",
+      "Time to settle"
+     ],
+     [
+      "6 calls",
+      "1",
+      "Calls per claim"
+     ],
+     [
+      "7 in 10",
+      "",
+      "Claims settled within 48 hours"
+     ]
+    ],
+    "quote": [
+     "They asked what the customer needs on the worst day of their year. Nobody had asked us that before.",
+     "Head of Claims, a leading insurer"
+    ],
+    "viz": [
+     [
+      "bars",
+      264,
+      48
+     ],
+     [
+      "bars",
+      6,
+      1
+     ],
+     [
+      "ring",
+      70
+     ]
+    ],
+    "skin": "calm",
+    "problem": "Claims took 11 days and six phone calls.",
+    "solution": "We rebuilt the journey around the moment of loss, not the policy number.",
+    "ds": {
+     "name": "Calm",
+     "type": [
+      "Fraunces",
+      "A soft serif for headings, so the worst day of the year reads gently."
+     ],
+     "colors": [
+      [
+       "Moss",
+       "#1F5A45"
+      ],
+      [
+       "Paper",
+       "#F4EFE6"
+      ],
+      [
+       "Ember",
+       "#E8743B"
+      ],
+      [
+       "Ink",
+       "#17251F"
+      ]
+     ],
+     "shape": "Corners of 30. Pills for every action."
+    }
+   },
+   {
+    "slug": "47-screens-became-9",
+    "title": "47 screens became 9.",
+    "industry": "Banking",
+    "studio": "bengaluru",
+    "client": "A private bank",
+    "caps": [
+     "Experience design",
+     "Content design"
+    ],
+    "weeks": 12,
+    "team": "3 designers, content designer, design technologist",
+    "line": "An onboarding flow built over ten years, rebuilt in twelve weeks. Same checks, a third of the questions. Drop-off fell 38%.",
+    "pal": [
+     "#101a2e",
+     "#7aa7ff",
+     "#f3f2ea",
+     "#c6f31e"
+    ],
+    "brief": "They asked us to make onboarding faster.",
+    "found": "The flow wasn't slow. It was asking things the bank already knew.",
+    "made": [
+     [
+      "Ask once.",
+      "Every question was traced back to a rule. Forty percent were already answered somewhere else."
+     ],
+     [
+      "Say why, in one line.",
+      "Each remaining question explains why it is asked, in the customer's words."
+     ],
+     [
+      "Save and return.",
+      "Leave at screen five, come back from your phone at screen five."
+     ]
+    ],
+    "numbers": [
+     [
+      "47",
+      "9",
+      "Screens"
+     ],
+     [
+      "10 years",
+      "12 weeks",
+      "Time to rebuild"
+     ],
+     [
+      "−38%",
+      "",
+      "Drop-off"
+     ]
+    ],
+    "quote": [
+     "We thought onboarding was slow. It was asking us things we already knew. They showed us the numbers.",
+     "Head of Digital, a private bank"
+    ],
+    "viz": [
+     [
+      "bars",
+      47,
+      9
+     ],
+     [
+      "bars",
+      520,
+      12
+     ],
+     [
+      "ring",
+      38
+     ]
+    ],
+    "skin": "grid",
+    "problem": "An onboarding flow built over ten years: 47 screens.",
+    "solution": "Same checks, a third of the questions. Nine screens.",
+    "ds": {
+     "name": "Ledger",
+     "type": [
+      "Space Grotesk + Plex Mono",
+      "A grotesk for the words, a mono for every number and label."
+     ],
+     "colors": [
+      [
+       "Signal",
+       "#4D7CFF"
+      ],
+      [
+       "Midnight",
+       "#080D1C"
+      ],
+      [
+       "Go",
+       "#B8FF5C"
+      ],
+      [
+       "Frost",
+       "#EAF0FF"
+      ]
+     ],
+     "shape": "Corners of 3. Everything sits on a 72 grid."
+    }
+   },
+   {
+    "slug": "one-system-fourteen-products",
+    "title": "One system. Fourteen products.",
+    "industry": "Life sciences",
+    "studio": "mumbai",
+    "client": "A global pharma company",
+    "caps": [
+     "Design systems"
+    ],
+    "weeks": 26,
+    "team": "Design system lead, 4 designers, 3 design technologists",
+    "line": "Fourteen product teams, fourteen shades of blue. One design system later, new screens ship in days, not sprints: 3.2× faster.",
+    "pal": [
+     "#0a2830",
+     "#33f0ff",
+     "#f3f2ea",
+     "#c6f31e"
+    ],
+    "brief": "They asked for a style guide.",
+    "found": "A style guide would have been the fifteenth opinion. They needed one set of parts.",
+    "made": [
+     [
+      "One set of parts.",
+      "Components built once in code and in Figma, owned by one team, used by fourteen."
+     ],
+     [
+      "Rules that travel.",
+      "Accessibility checks and content rules ship inside every component."
+     ],
+     [
+      "A front door for teams.",
+      "Docs that answer 'which one do I use?' in under a minute."
+     ]
+    ],
+    "numbers": [
+     [
+      "14 shades",
+      "1",
+      "Of blue"
+     ],
+     [
+      "3.2×",
+      "",
+      "Faster to ship a new screen"
+     ],
+     [
+      "14",
+      "",
+      "Products on one system"
+     ]
+    ],
+    "quote": [
+     "Fourteen teams, one set of parts. The first week felt strange. By week six nobody wanted the old way.",
+     "Head of Product Design, a global pharma company"
+    ],
+    "viz": [
+     [
+      "bars",
+      14,
+      1
+     ],
+     [
+      "bars",
+      1,
+      3.2,
+      "1×",
+      "3.2×"
+     ],
+     [
+      "dots",
+      14
+     ]
+    ],
+    "skin": "spec",
+    "problem": "Fourteen product teams, fourteen shades of blue.",
+    "solution": "One set of parts, built once in code and in Figma, used by fourteen teams.",
+    "ds": {
+     "name": "One",
+     "type": [
+      "IBM Plex Sans",
+      "One humanist sans, two weights, for fourteen products."
+     ],
+     "colors": [
+      [
+       "Teal",
+       "#00A7B5"
+      ],
+      [
+       "White",
+       "#FFFFFF"
+      ],
+      [
+       "Amber",
+       "#FFC83D"
+      ],
+      [
+       "Deep",
+       "#0A2830"
+      ]
+     ],
+     "shape": "Corners of 12. Pills for tags only."
+    }
+   },
+   {
+    "slug": "a-form-nobody-fears",
+    "title": "A form nobody fears.",
+    "industry": "Public sector",
+    "studio": "hyderabad",
+    "client": "A state department",
+    "caps": [
+     "Service design",
+     "Accessibility"
+    ],
+    "weeks": 10,
+    "team": "Service designer, 2 designers, accessibility lead, translator",
+    "line": "A 22-page form people dreaded, turned into a short conversation in two languages. Completion went from 41% to 83%.",
+    "pal": [
+     "#3a1a0b",
+     "#ffb347",
+     "#f3f2ea",
+     "#c6f31e"
+    ],
+    "brief": "They asked us to put the form online.",
+    "found": "Putting it online would just move the fear to a screen.",
+    "made": [
+     [
+      "A conversation, not a form.",
+      "One question per screen, in the language the person picks first."
+     ],
+     [
+      "Built for every user.",
+      "Checked against WCAG and tested with screen reader users, not guessed."
+     ],
+     [
+      "Help in the room.",
+      "A paper version and a counter script, so the front desk matches the screen."
+     ]
+    ],
+    "numbers": [
+     [
+      "22 pages",
+      "1 conversation",
+      "The form"
+     ],
+     [
+      "41%",
+      "83%",
+      "Completion"
+     ],
+     [
+      "2",
+      "",
+      "Languages at launch"
+     ]
+    ],
+    "quote": [
+     "My mother filled it in without calling me. That was the whole brief.",
+     "Director of Citizen Services, a state department"
+    ],
+    "viz": [
+     [
+      "bars",
+      22,
+      1
+     ],
+     [
+      "bars",
+      41,
+      83
+     ],
+     [
+      "dots",
+      2
+     ]
+    ],
+    "skin": "",
+    "problem": "A 22-page form people dreaded.",
+    "solution": "A short conversation, in two languages.",
+    "ds": {
+     "name": "Studio",
+     "type": [
+      "Helvetica Neue",
+      "The studio's own type, bold and tight."
+     ],
+     "colors": [
+      [
+       "Lime",
+       "#C6F31E"
+      ],
+      [
+       "Ink",
+       "#0B0B0A"
+      ],
+      [
+       "Cyan",
+       "#33F0FF"
+      ],
+      [
+       "Paper",
+       "#F3F2EA"
+      ]
+     ],
+     "shape": "Corners of 20. Pills for actions."
+    }
+   }
+  ],
+  "posts": [
+   {
+    "slug": "why-we-stopped-designing-dashboards-first",
+    "type": "Article",
+    "date": "12 November 2026",
+    "studio": "pune",
+    "title": "Why we stopped designing dashboards first.",
+    "dek": "Start with the decision someone has to make on Monday morning. The dashboard comes last.",
+    "author": "Studio lead, Pune",
+    "read": "6 min read",
+    "body": [
+     "Start with the decision someone has to make on Monday morning. The dashboard comes last. Here is the short version: the work that moves a number is rarely the work that looks biggest on day one.",
+     "We start with a person and a decision. Everything else, the screens, the system, the dashboard, follows from getting that right. When we skip that step, we ship things that are tidy and unused.",
+     "> “Good design looks obvious. Getting there isn't.”",
+     "## What we do differently",
+     "We write the number down in week two, before anyone opens a design tool. Then we make, measure, and keep going until it moves. The next project starts from what we wrote down."
+    ]
+   },
+   {
+    "slug": "pune-research-lab",
+    "type": "News",
+    "date": "29 October 2026",
+    "studio": "pune",
+    "title": "Pune studio opens its research lab.",
+    "dek": "Two rooms, one-way glass and a lot of tea. The lab is open to every studio.",
+    "author": "",
+    "read": "",
+    "body": [
+     "Two rooms, one-way glass and a lot of tea. The lab is open to every studio. Here is the short version: the work that moves a number is rarely the work that looks biggest on day one.",
+     "We start with a person and a decision. Everything else, the screens, the system, the dashboard, follows from getting that right. When we skip that step, we ship things that are tidy and unused.",
+     "> “Good design looks obvious. Getting there isn't.”",
+     "## What we do differently",
+     "We write the number down in week two, before anyone opens a design tool. Then we make, measure, and keep going until it moves. The next project starts from what we wrote down."
+    ]
+   },
+   {
+    "slug": "12000-hours",
+    "type": "Article",
+    "date": "15 September 2026",
+    "studio": "bengaluru",
+    "title": "What 12,000 hours of user research taught us.",
+    "dek": "Five things we stopped doing, and one we started.",
+    "author": "Design lead, Bengaluru",
+    "read": "8 min read",
+    "body": [
+     "Five things we stopped doing, and one we started. Here is the short version: the work that moves a number is rarely the work that looks biggest on day one.",
+     "We start with a person and a decision. Everything else, the screens, the system, the dashboard, follows from getting that right. When we skip that step, we ship things that are tidy and unused.",
+     "> “Good design looks obvious. Getting there isn't.”",
+     "## What we do differently",
+     "We write the number down in week two, before anyone opens a design tool. Then we make, measure, and keep going until it moves. The next project starts from what we wrote down."
+    ]
+   },
+   {
+    "slug": "summit",
+    "type": "Event",
+    "date": "End of January",
+    "studio": "hyderabad",
+    "title": "Experience Summit, Hyderabad.",
+    "dek": "Every studio. One floor. Two days of talks, crits and work on the wall.",
+    "author": "",
+    "read": "",
+    "body": [
+     "Every studio. One floor. Two days of talks, crits and work on the wall. Here is the short version: the work that moves a number is rarely the work that looks biggest on day one.",
+     "We start with a person and a decision. Everything else, the screens, the system, the dashboard, follows from getting that right. When we skip that step, we ship things that are tidy and unused.",
+     "> “Good design looks obvious. Getting there isn't.”",
+     "## What we do differently",
+     "We write the number down in week two, before anyone opens a design tool. Then we make, measure, and keep going until it moves. The next project starts from what we wrote down."
+    ]
+   },
+   {
+    "slug": "recognition-1",
+    "type": "Recognition",
+    "date": "7 October 2026",
+    "studio": "mumbai",
+    "title": "One design system now serves fourteen product teams.",
+    "dek": "The Mumbai studio's system is the reference for how new screens get built, and other studios are adopting it.",
+    "author": "",
+    "read": "",
+    "body": [
+     "The Mumbai studio's system is the reference for how new screens get built, and other studios are adopting it. Here is the short version: the work that moves a number is rarely the work that looks biggest on day one.",
+     "We start with a person and a decision. Everything else, the screens, the system, the dashboard, follows from getting that right. When we skip that step, we ship things that are tidy and unused.",
+     "> “Good design looks obvious. Getting there isn't.”",
+     "## What we do differently",
+     "We write the number down in week two, before anyone opens a design tool. Then we make, measure, and keep going until it moves. The next project starts from what we wrote down."
+    ]
+   }
+  ],
+  "capabilities": [
+   [
+    "Research & Strategy",
+    "We talk to the people who'll use it before anyone opens a design tool.",
+    "the-claim-that-settles-itself",
+    "assets/photos/who-3.jpg",
+    "A team at a whiteboard covered in sticky notes during a research workshop"
+   ],
+   [
+    "Experience design",
+    "Journeys, flows and screens that make complex work feel simple.",
+    "47-screens-became-9",
+    "assets/cases/47-screens-became-9-2.jpg",
+    "A hand sketching a screen flow with a pencil on paper"
+   ],
+   [
+    "Visual & brand",
+    "Interfaces and identities people remember for the right reasons.",
+    "one-system-fourteen-products",
+    "assets/cases/one-system-fourteen-products-1.jpg",
+    "Colour swatches, a laptop and a drawing tablet on a designer's desk"
+   ],
+   [
+    "Design systems",
+    "One set of parts, so every team ships faster and looks like one company.",
+    "one-system-fourteen-products",
+    "assets/cases/one-system-fourteen-products-2.jpg",
+    "A wall of component cards being arranged into one system"
+   ],
+   [
+    "Content design",
+    "Words that do work: clear labels, kind errors, honest buttons.",
+    "47-screens-became-9",
+    "assets/cases/a-form-nobody-fears-1.jpg",
+    "Someone writing in a notebook, drafting words for an interface"
+   ],
+   [
+    "Motion & prototyping",
+    "We show how it moves before anyone builds it.",
+    "the-claim-that-settles-itself",
+    "assets/cases/the-claim-that-settles-itself-3.jpg",
+    "A phone showing an app prototype on screen"
+   ],
+   [
+    "Accessibility",
+    "Built for every user. Checked against WCAG, not guessed.",
+    "a-form-nobody-fears",
+    "assets/photos/who-1.jpg",
+    "A diverse group of colleagues reviewing a design together on a laptop"
+   ],
+   [
+    "Service design",
+    "The parts of the experience no screen can fix alone.",
+    "a-form-nobody-fears",
+    "assets/cases/a-form-nobody-fears-2.jpg",
+    "A handshake between a service provider and a customer"
+   ]
+  ],
+  "capSpecs": [
+   [
+    "A research plan, interview insights, the one problem to solve and how we will measure it",
+    "2 to 4 weeks"
+   ],
+   [
+    "Journeys, flows and tested prototypes, with hand-off files the team can build from",
+    "6 to 12 weeks"
+   ],
+   [
+    "A visual language, a UI kit and guidelines for the brand inside the product",
+    "4 to 8 weeks"
+   ],
+   [
+    "Components in code and in Figma, documentation and a way to run it",
+    "12 to 26 weeks"
+   ],
+   [
+    "A content model, interface writing and a library of errors, empty states and buttons",
+    "3 to 6 weeks"
+   ],
+   [
+    "Interactive prototypes, motion specs and demos ready for user testing",
+    "2 to 5 weeks"
+   ],
+   [
+    "A WCAG audit, a fix-it plan and testing with assistive technology",
+    "2 to 6 weeks"
+   ],
+   [
+    "A service blueprint, journey maps and a pilot plan for the parts no screen can fix",
+    "6 to 10 weeks"
+   ]
+  ],
+  "voices": [
+   {
+    "project": "The claim that settles itself",
+    "industry": "Insurance",
+    "tone": "lime",
+    "quote": "They asked what the customer needs on the worst day of their year. Nobody had asked us that before.",
+    "who": "Head of Claims, a leading insurer"
+   },
+   {
+    "project": "47 screens became 9",
+    "industry": "Banking",
+    "tone": "paper",
+    "quote": "We thought onboarding was slow. It was asking us things we already knew. They showed us the numbers.",
+    "who": "Head of Digital, a private bank"
+   },
+   {
+    "project": "One system. Fourteen products.",
+    "industry": "Life sciences",
+    "tone": "pink",
+    "quote": "Fourteen teams, one set of parts. The first week felt strange. By week six nobody wanted the old way.",
+    "who": "Head of Product Design, a global pharma company"
+   },
+   {
+    "project": "A form nobody fears",
+    "industry": "Public sector",
+    "tone": "ink",
+    "quote": "My mother filled it in without calling me. That was the whole brief.",
+    "who": "Director of Citizen Services, a state department"
+   },
+   {
+    "project": "Friday crit",
+    "industry": "Inside the studio",
+    "tone": "lime",
+    "quote": "Anyone can question anyone's work, kindly. That is why the work is good.",
+    "who": "A design lead, Studiofy"
+   }
+  ],
+  "moves": [
+   [
+    "Listen",
+    "Research with the people who will use it, before anyone opens a design tool."
+   ],
+   [
+    "Frame",
+    "Agree on the one problem worth solving, and the number that will prove it."
+   ],
+   [
+    "Make",
+    "Design, prototype, test. Repeat until the number moves."
+   ],
+   [
+    "Prove",
+    "Measure what changed and write it down, so the next project starts from here."
+   ]
+  ],
+  "stats": [
+   [
+    "250+",
+    "designers"
+   ],
+   [
+    "416,219",
+    "hours billed by designers in 2026"
+   ],
+   [
+    "268",
+    "client proposals"
+   ],
+   [
+    "200+",
+    "active engagements"
+   ],
+   [
+    "160",
+    "clients in 2026"
+   ],
+   [
+    "14",
+    "industries"
+   ],
+   [
+    "7",
+    "studios, one team"
+   ],
+   [
+    "6",
+    "design skills"
+   ]
+  ],
+  "summit": {
+   "state": "before",
+   "city": "Hyderabad",
+   "when": "29–30 January 2027",
+   "line": "250 designers, every studio, two days of talks, crits and work on the wall."
+  },
+  "recognition": [
+   [
+    "2026",
+    "Experience Summit: the first event with every studio on one floor",
+    "Hyderabad"
+   ],
+   [
+    "2025",
+    "Talk: Designing a claim around the moment of loss",
+    "Pune studio"
+   ],
+   [
+    "2025",
+    "Workshop: Research in three languages, open to every studio",
+    "Pune research lab"
+   ],
+   [
+    "2024",
+    "One design system shared by fourteen product teams",
+    "Mumbai studio"
+   ]
+  ]
+ },
+ "about": {
+  "story": [
+   [
+    "2012",
+    "Deloitte and ÜberMIND came together.",
+    "Deloitte Digital begins."
+   ],
+   [
+    "2013",
+    "We started as a little corner in Deloitte.",
+    "A small team, low maturity and little work."
+   ],
+   [
+    "",
+    "We started from zero.",
+    "A bunch of passionate folks came together to create something special. We began with training and guidance, and early help from the Sydney and Seattle studios."
+   ],
+   [
+    "",
+    "Our first project.",
+    "Made mistakes. Took chances. Went bold."
+   ],
+   [
+    "",
+    "We landed more work.",
+    "Design processes, agile methodologies and atomic frameworks. We matured, and made mistakes along the way."
+   ],
+   [
+    "",
+    "We expanded.",
+    "From four studios to seven. We made friends with institutes and hired great talent from lateral hires, hot shops, and design and engineering schools. The team grew, and so did the work.",
+    true
+   ],
+   [
+    "Today",
+    "Seven studios, one team.",
+    "Satisfied clients, a happy team, and time to retrospect."
+   ]
+  ],
+  "words": [
+   "Intense",
+   "Transformative",
+   "Evolving",
+   "Mindful",
+   "Thoughtful",
+   "*Open-ended",
+   "Rebellious",
+   "*Ambitious",
+   "Challenging",
+   "*Diverse",
+   "Eager",
+   "*Experimental",
+   "Unconventional",
+   "Structured yet unstructured",
+   "Varied",
+   "Young",
+   "Fresh",
+   "Relaxed",
+   "*Dynamic",
+   "Playful",
+   "Nurturing",
+   "Ambiguous",
+   "*Flexible",
+   "Complex",
+   "Design-first",
+   "*Elevating",
+   "Simplifying",
+   "Multidisciplinary",
+   "Imaginative",
+   "Disruptive",
+   "Inventive",
+   "Resourceful",
+   "Cultural",
+   "Restless",
+   "Human",
+   "Fun",
+   "*Collaborative",
+   "Memorable",
+   "*Connected",
+   "*Bonded",
+   "Personable",
+   "Theatrical",
+   "Adventurous",
+   "Fearless",
+   "Joyful",
+   "*Spacious",
+   "Homely",
+   "Enterprising",
+   "Out-of-the-way",
+   "United",
+   "*Unique",
+   "Hierarchical",
+   "*Boundless",
+   "*Free",
+   "Chaotic",
+   "Chatty",
+   "Fluid",
+   "Casual"
+  ],
+  "traits": [
+   [
+    "Committed",
+    "Hard-working, focused, competitive, fast learners."
+   ],
+   [
+    "Innovation",
+    "Solutions, accelerators, ideas, repeatable processes."
+   ],
+   [
+    "Young",
+    "Average age around 26. Mostly digital natives."
+   ],
+   [
+    "Vibrant",
+    "Pushing limits. Mavericks, curious and collaborative."
+   ],
+   [
+    "Creative",
+    "Bollywood, marketing, start-ups, designers with flair."
+   ]
+  ],
+  "hire": [
+   "Lateral hires",
+   "Hot shops",
+   "Engineering schools",
+   "Design schools"
+  ],
+  "explorer": {
+   "total": 268,
+   "source": "Counts are across the 268 client proposals. One proposal can carry several tags, so counts overlap.",
+   "cuts": [
+    {
+     "label": "Hours, 2026",
+     "total": 416219,
+     "noun": "hours billed in 2026",
+     "source": "Hours billed by designers in 2026, by industry: 416,219 in all, for 160 unique clients.",
+     "nodes": [
+      [
+       "Life Sciences & Health Care",
+       132336
+      ],
+      [
+       "Internal",
+       99718
+      ],
+      [
+       "Government & Public Services",
+       49231
+      ],
+      [
+       "Consumer",
+       44381
+      ],
+      [
+       "Financial Services",
+       36669
+      ],
+      [
+       "Technology, Media & Telecom",
+       34843
+      ],
+      [
+       "Energy, Resources & Industrials",
+       16605
+      ],
+      [
+       "Other",
+       2437
+      ]
+     ]
+    },
+    {
+     "label": "Industry",
+     "nodes": [
+      [
+       "Consumer",
+       76,
+       [
+        [
+         "Automotive",
+         14
+        ],
+        [
+         "Retail Consumer Products",
+         26
+        ],
+        [
+         "Retail, Wholesale & Distribution",
+         18
+        ],
+        [
+         "Transportation, Hospitality & Services",
+         17
+        ]
+       ]
+      ],
+      [
+       "Financial Services",
+       53,
+       [
+        [
+         "Banking & Capital Markets",
+         31
+        ],
+        [
+         "Insurance",
+         7
+        ]
+       ]
+      ],
+      [
+       "Life Sciences & Healthcare",
+       46,
+       [
+        [
+         "Health Care",
+         28
+        ],
+        [
+         "Life Sciences",
+         16
+        ]
+       ]
+      ],
+      [
+       "Technology, Media and Telecom",
+       40,
+       [
+        [
+         "Technology",
+         15
+        ],
+        [
+         "Telecommunications, Media & Entertainment",
+         24
+        ]
+       ]
+      ],
+      [
+       "Energy, Resources & Industrials",
+       16,
+       [
+        [
+         "Industrial Products & Construction",
+         3
+        ],
+        [
+         "Oil, Gas & Chemicals",
+         6
+        ],
+        [
+         "Power, Utilities & Renewables",
+         5
+        ]
+       ]
+      ],
+      [
+       "Government & Public Services",
+       2,
+       [
+        [
+         "Defense, Security & Justice",
+         1
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "label": "Domain",
+     "nodes": [
+      [
+       "Customer Engineering",
+       168
+      ],
+      [
+       "Advertising",
+       42
+      ],
+      [
+       "Marketing",
+       32
+      ],
+      [
+       "Customer & Commercial Strategy",
+       15
+      ],
+      [
+       "Digital Commerce",
+       11
+      ],
+      [
+       "Service",
+       11
+      ],
+      [
+       "Sales",
+       4
+      ]
+     ]
+    },
+    {
+     "label": "Differentiator",
+     "nodes": [
+      [
+       "AI and Analytics",
+       34
+      ],
+      [
+       "Innovation & Assets",
+       17
+      ],
+      [
+       "Alliances",
+       6
+      ],
+      [
+       "Creativity",
+       6
+      ],
+      [
+       "Enduring",
+       5
+      ]
+     ]
+    },
+    {
+     "label": "Focus area",
+     "note": "Focus areas with six or more proposals (14 of 39).",
+     "nodes": [
+      [
+       "Design",
+       86
+      ],
+      [
+       "Engineering",
+       70
+      ],
+      [
+       "Experience Vision",
+       54
+      ],
+      [
+       "Engagement Management",
+       51
+      ],
+      [
+       "Product Management",
+       41
+      ],
+      [
+       "Operate",
+       16
+      ],
+      [
+       "Experiences & Products at Scale",
+       14
+      ],
+      [
+       "B2C",
+       13
+      ],
+      [
+       "Benchmarks & Assessments",
+       13
+      ],
+      [
+       "Digital AOR",
+       13
+      ],
+      [
+       "Product Incubation",
+       10
+      ],
+      [
+       "1-1 Engagement",
+       8
+      ],
+      [
+       "Composable Experiences",
+       6
+      ],
+      [
+       "Enterprise UX",
+       6
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "skills": {
+  "intro": "Experience Design covers two disciplines: Interaction Design and User Experience Design.",
+  "skills": [
+   {
+    "id": "dm",
+    "name": "Design Maturity",
+    "body": "The standard you hold for everything you make. Craft, judgment and the eye that knows when something is right before it can explain why. Good judgment saves more than good software does."
+   },
+   {
+    "id": "pt",
+    "name": "Product Thinking",
+    "body": "The ability to interrogate the brief before answering it. Connecting design decisions to outcomes, not just deliverables. A beautiful design that doesn’t work for the business is still a failure."
+   },
+   {
+    "id": "ai",
+    "name": "AI Adaptability",
+    "body": "How precisely you direct AI. Fluency with judgment about what AI should and shouldn’t do goes beyond fluency with tools. That judgment is what separates a good designer from someone just hitting buttons."
+   },
+   {
+    "id": "pm",
+    "name": "Project Management",
+    "body": "Owning delivery end-to-end. Maintain delivery discipline by estimating honestly, leading through ambiguity and making quality inevitable at scale."
+   },
+   {
+    "id": "cc",
+    "name": "Communication & Collaboration",
+    "body": "How you show up in rooms, with clients, teams, and stakeholders. The trust you build and the clarity you bring. How you present determines whether your design decisions hold up in the room."
+   },
+   {
+    "id": "tl",
+    "name": "Thought Leadership",
+    "body": "Your point of view on design beyond the project. A clear perspective makes you memorable. Opinion that becomes influence and eventually shapes the practice."
+   }
+  ],
+  "at": [
+   {
+    "dm": "Gets the basics right every time (spacing, colour, type, layout) without being reminded.",
+    "pt": "Knows the project goals, who the users are, and what the MVP needs to do before starting.",
+    "ai": "Gives AI tasks, not questions, and includes context, constraints, and what “good” means for this specific project.",
+    "pm": "Gets tasks done on time and to the standard expected without being chased.",
+    "cc": "Keeps the team updated without being asked; flags when something is blocked.",
+    "tl": "Keeps up with what’s happening in design and tech by reading, watching, and staying curious."
+   },
+   {
+    "dm": "Produces high-quality, pixel-perfect work across a full project with light oversight.",
+    "pt": "Converts briefs into well-defined problems before designing anything.",
+    "ai": "Has developed a clear view on where AI genuinely accelerates their work and where it doesn’t, and applies that judgment by default, not case by case.",
+    "pm": "Manages their own work and helps coordinate others’ tasks when needed.",
+    "cc": "Leads at least one section of a client presentation per engagement and handles questions live.",
+    "tl": "Has a developing perspective on what makes great product design and states it clearly."
+   },
+   {
+    "dm": "Sets and applies an editorial standard for everything the team ships, human or AI-made.",
+    "pt": "Owns the product design strategy within the project and balances data, business needs, and good experiences.",
+    "ai": "Builds reusable AI processes from repeated tasks and shares them so the team doesn’t reinvent the same approaches.",
+    "pm": "Owns the full delivery arc and plans, estimates and leads a design team.",
+    "cc": "Runs day-to-day client communication independently and is the trusted voice in the relationship.",
+    "tl": "Has a clear, articulable perspective on product design and states it in team and client settings."
+   },
+   {
+    "dm": "Directs the creative vision across the whole programme; every artefact reflects a deliberate north star.",
+    "pt": "Shapes the product roadmap with sector insight and connects design to strategic tradeoffs.",
+    "ai": "Defines which tasks across the workstream are ready for AI versus which require human judgment first, and makes it a team convention, not a personal preference.",
+    "pm": "Responsible for the full project lifecycle: strategy, estimates, multi-person team leadership.",
+    "cc": "Coaches the team across all aspects of client interaction, feedback handling and professionalism.",
+    "tl": "Has a distinctive perspective on product design and AI that shapes both internal and client discussions."
+   },
+   {
+    "dm": "Holds a single quality standard across several programmes, not just one.",
+    "pt": "Shapes product direction across engagements, balancing common patterns with distinct user and client needs.",
+    "ai": "Sets consistent AI quality and review expectations across engagements, adapting them to client requirements and the risks of the work.",
+    "pm": "Sets priorities across programmes, balancing delivery commitments, team capability and workload.",
+    "cc": "Builds senior client relationships that influence design direction beyond a single programme.",
+    "tl": "POV is visible across multiple accounts, not just one programme."
+   },
+   {
+    "dm": "Defines the quality standard for the practice, visible, learnable, non-negotiable at every level.",
+    "pt": "Makes the business case for experience design with evidence and connects decisions made in the work to commercial outcomes the client can point to.",
+    "ai": "Defines the practice’s AI workflow standards: what types of work go to AI, what stays with designers, and why.",
+    "pm": "Develops programme strategy from limited or ambiguous inputs.",
+    "cc": "Leads innovation initiatives that reshape how the client thinks about design’s commercial value.",
+    "tl": "Is a recognised thought leader in product design, internally and in the broader industry."
+   },
+   {
+    "dm": "Sets the creative vision for the entire practice, the whole discipline.",
+    "pt": "Challenges clients to rethink product strategy from first principles, not just improve what exists.",
+    "ai": "Defines the ethical and strategic position of AI in the practice’s work: what it governs, what it protects, and why that matters.",
+    "pm": "Manages a portfolio of client engagements, internal programs, and market-facing initiatives simultaneously.",
+    "cc": "Builds and leads teams that span business lines, geographies, and skill sets, not just the design team.",
+    "tl": "Recognised externally as one of the leading design thinkers in the industry; you publish, speak, and build a body of work the market references."
+   }
+  ],
+  "crafts": [
+   [
+    "Researcher",
+    "Finds out what people need before we build.",
+    [
+     "Interviews and field visits",
+     "Usability tests",
+     "Insight reports"
+    ]
+   ],
+   [
+    "Experience designer",
+    "Shapes how a product works, end to end.",
+    [
+     "Journeys and flows",
+     "Wireframes and prototypes",
+     "Interaction patterns"
+    ]
+   ],
+   [
+    "Visual designer",
+    "Gives the product its look and feel.",
+    [
+     "Interface design",
+     "Layout, type and colour",
+     "Illustration and icons"
+    ]
+   ],
+   [
+    "Brand designer",
+    "Builds the identity people remember.",
+    [
+     "Logos and identity systems",
+     "Campaign visuals",
+     "Brand guidelines"
+    ]
+   ],
+   [
+    "Motion artist",
+    "Makes ideas move.",
+    [
+     "Animation and transitions",
+     "Product films",
+     "Prototypes in motion"
+    ]
+   ],
+   [
+    "Content designer",
+    "Writes the words inside the product.",
+    [
+     "Interface copy",
+     "Content structure",
+     "Tone of voice"
+    ]
+   ],
+   [
+    "Design system designer",
+    "Builds the parts every team uses.",
+    [
+     "Components and tokens",
+     "Documentation",
+     "Design-to-code handoff"
+    ]
+   ],
+   [
+    "Service designer",
+    "Designs the service around the screen.",
+    [
+     "Service blueprints",
+     "Front and back stage flows",
+     "Operating models"
+    ]
+   ],
+   [
+    "Accessibility specialist",
+    "Makes sure everyone can use it.",
+    [
+     "Audits against WCAG",
+     "Testing with assistive technology",
+     "Inclusive patterns"
+    ]
+   ],
+   [
+    "Design technologist",
+    "Turns designs into working prototypes.",
+    [
+     "Coded prototypes",
+     "Proofs of concept",
+     "AI workflows"
+    ]
+   ]
+  ],
+  "introTail": "Six skills describe what great looks like."
+ },
+ "catalogueProjects": [
+  [
+   {
+    "title": "ARES",
+    "points": [
+     "Discovery",
+     "Competitive analysis",
+     "Benchmarking UI patterns at the intersection of the finance industry and CMS-managed experiences"
+    ]
+   },
+   {
+    "title": "Project to be added",
+    "tbc": true
+   }
+  ],
+  [
+   {
+    "title": "CA CARES: AI Intake Assistant",
+    "fields": [
+     {
+      "k": "Objective",
+      "v": "Reduce the administrative burden of collecting, documenting and tracking information over a hotline call, so caseworkers spend more time gathering information and less time entering it."
+     },
+     {
+      "k": "Solution",
+      "v": "During a hotline call, the system shows a checklist of details to capture and transcribes the audio into a narrative. The narrative fills the form, and the caseworker reviews it later."
+     },
+     {
+      "k": "Outcome",
+      "v": "Presented and well received at the CWDA & ISM Conference. The asset is being expanded into other processes in the child welfare domain, and other child welfare projects plan to integrate it."
+     }
+    ]
+   },
+   {
+    "title": "FS Imagine",
+    "points": [
+     "Design-led",
+     "Harnesses design, leveraging institutional knowledge",
+     "Agentic tool",
+     "Tested AI use case",
+     "Good alignment with industry leadership"
+    ]
+   },
+   {
+    "title": "Pigeon",
+    "points": [
+     "First-in-market digital wallet",
+     "Multi-touchpoint",
+     "Regulated domain (FS)",
+     "Web, mobile and in-store",
+     "Product Owner partnership"
+    ]
+   }
+  ],
+  [
+   {
+    "title": "PCS Retirement",
+    "tbc": true
+   },
+   {
+    "title": "Project to be added",
+    "tbc": true
+   }
+  ],
+  [
+   {
+    "title": "ARFocus: Interview Assistant",
+    "tbc": true
+   },
+   {
+    "title": "Design Support Agent",
+    "tbc": true
+   },
+   {
+    "title": "Project to be added",
+    "tbc": true
+   },
+   {
+    "title": "Project to be added",
+    "tbc": true
+   }
+  ],
+  [
+   {
+    "title": "Project to be added",
+    "tbc": true
+   },
+   {
+    "title": "Project to be added",
+    "tbc": true
+   }
+  ],
+  [
+   {
+    "title": "Manulife John Hancock",
+    "points": [
+     "Industry and institutional knowledge used to create designs less likely to fail in practice",
+     "A large design team delivering a good scope of work in a short period",
+     "Designing both sides of the experience, back end and front end",
+     "20 designers across different PODs delivered around 25 journeys (800 screens) in 6 months"
+    ]
+   },
+   {
+    "title": "Colorado PEAK",
+    "tbc": true
+   },
+   {
+    "title": "CA CARES",
+    "fields": [
+     {
+      "k": "Challenge",
+      "v": "The first build failed in UAT. More than 1,000 screens, built across multiple pods by different pod owners, did not sync, so the product behaved inconsistently."
+     },
+     {
+      "k": "Solution",
+      "v": "A design system and 12 templates. About 80% of screens were built from those templates, which brought consistency across the product."
+     },
+     {
+      "k": "Why it mattered",
+      "v": "The same product serves 58 California counties. Repeated, predictable flows let users learn the system once and apply that knowledge on every screen. The goal was a tool that speeds up their work instead of adding to the learning curve."
+     }
+    ]
+   }
+  ]
+ ],
+ "team": [
+  {
+   "name": "Aarav Kulkarni",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Diya Banerjee",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Kabir Kapoor",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Meera Deshmukh",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Rohan Joshi",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Ananya Sharma",
+   "studio": "kolkata",
+   "photo": ""
+  },
+  {
+   "name": "Vikram Nair",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Ishita Pillai",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Arjun Reddy",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Sneha Rao",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Nikhil Iyer",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Pooja Mehta",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Rahul Kulkarni",
+   "studio": "kolkata",
+   "photo": ""
+  },
+  {
+   "name": "Tanvi Banerjee",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Siddharth Kapoor",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Kavya Deshmukh",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Aditya Joshi",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Neha Sharma",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Karan Nair",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Riya Pillai",
+   "studio": "kolkata",
+   "photo": ""
+  },
+  {
+   "name": "Manish Reddy",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Shreya Rao",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Varun Iyer",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Aisha Mehta",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Aarav Deshmukh",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Diya Joshi",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Kabir Sharma",
+   "studio": "kolkata",
+   "photo": ""
+  },
+  {
+   "name": "Meera Nair",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Rohan Pillai",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Ananya Reddy",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Vikram Rao",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Ishita Iyer",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Arjun Mehta",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Sneha Kulkarni",
+   "studio": "kolkata",
+   "photo": ""
+  },
+  {
+   "name": "Nikhil Banerjee",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Pooja Kapoor",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Rahul Deshmukh",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Tanvi Joshi",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Siddharth Sharma",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Kavya Nair",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Aditya Pillai",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Neha Reddy",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Karan Rao",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Riya Iyer",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Manish Mehta",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Shreya Kulkarni",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Varun Banerjee",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Aisha Kapoor",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Aarav Nair",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Diya Pillai",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Kabir Reddy",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Meera Rao",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Rohan Iyer",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Ananya Mehta",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Vikram Kulkarni",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Ishita Banerjee",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Arjun Kapoor",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Sneha Deshmukh",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Nikhil Joshi",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Pooja Sharma",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Rahul Nair",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Tanvi Pillai",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Siddharth Reddy",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Kavya Rao",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Aditya Iyer",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Neha Mehta",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Karan Kulkarni",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Riya Banerjee",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Manish Kapoor",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Shreya Deshmukh",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Varun Joshi",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Aisha Sharma",
+   "studio": "pune",
+   "photo": ""
+  }
+ ],
+ "text": {
+  "shared": [
+   {
+    "t": "Skip to content",
+    "v": "Skip to content",
+    "src": "app.js"
+   },
+   {
+    "t": "Home",
+    "v": "Home",
+    "src": "app.js"
+   },
+   {
+    "t": "Menu",
+    "v": "Menu",
+    "src": "app.js"
+   },
+   {
+    "t": "Studiofy · Deloitte India",
+    "v": "Studiofy · Deloitte India",
+    "src": "app.js"
+   },
+   {
+    "t": "The design studio inside Deloitte India. 250+ designers, doing it every day.",
+    "v": "The design studio inside Deloitte India. 250+ designers, doing it every day.",
+    "src": "app.js"
+   },
+   {
+    "t": "© Studiofy · Deloitte India. Draft.",
+    "v": "© Studiofy · Deloitte India. Draft.",
+    "src": "app.js"
+   },
+   {
+    "t": "A studio inside Deloitte India.",
+    "v": "A studio inside Deloitte India.",
+    "src": "app.js"
+   },
+   {
+    "t": "designers met",
+    "v": "designers met",
+    "src": "app.js"
+   },
+   {
+    "t": "Scroll to drive",
+    "v": "Scroll to drive",
+    "src": "app.js"
+   },
+   {
+    "t": "The studio, counted",
+    "v": "The studio, counted",
+    "src": "app.js"
+   },
+   {
+    "t": "The studio, counted.",
+    "v": "The studio, counted.",
+    "src": "app.js"
+   },
+   {
+    "t": "Numbers · Canvas",
+    "v": "Numbers · Canvas",
+    "src": "app.js"
+   },
+   {
+    "t": "Grouped",
+    "v": "Grouped",
+    "src": "app.js"
+   },
+   {
+    "t": "layers",
+    "v": "layers",
+    "src": "app.js"
+   },
+   {
+    "t": "four moves.",
+    "v": "four moves.",
+    "src": "app.js"
+   },
+   {
+    "t": "Experience Summit",
+    "v": "Experience Summit",
+    "src": "app.js"
+   },
+   {
+    "t": "Design is more than what meets the eye.",
+    "v": "Design is more than what meets the eye.",
+    "src": "app.js"
+   },
+   {
+    "t": "Day 1 · 29 Jan · Live proof",
+    "v": "Day 1 · 29 Jan · Live proof",
+    "src": "app.js"
+   },
+   {
+    "t": "Day 2 · 30 Jan · Design Stories",
+    "v": "Day 2 · 30 Jan · Design Stories",
+    "src": "app.js"
+   },
+   {
+    "t": "Hosted by the USI Experience Design team",
+    "v": "Hosted by the USI Experience Design team",
+    "src": "app.js"
+   },
+   {
+    "t": "for USI leaders",
+    "v": "for USI leaders",
+    "src": "app.js"
+   },
+   {
+    "t": "Designers",
+    "v": "Designers",
+    "src": "app.js"
+   },
+   {
+    "t": "Where",
+    "v": "Where",
+    "src": "app.js"
+   },
+   {
+    "t": "Studio leadership",
+    "v": "Studio leadership",
+    "src": "app.js"
+   },
+   {
+    "t": "moves.",
+    "v": "moves.",
+    "src": "app.js"
+   },
+   {
+    "t": "Work",
+    "v": "Work",
+    "src": "app.js"
+   },
+   {
+    "t": "Case study",
+    "v": "Case study",
+    "src": "app.js"
+   },
+   {
+    "t": "Client",
+    "v": "Client",
+    "src": "app.js"
+   },
+   {
+    "t": "Industry",
+    "v": "Industry",
+    "src": "app.js"
+   },
+   {
+    "t": "Studio",
+    "v": "Studio",
+    "src": "app.js"
+   },
+   {
+    "t": "Duration",
+    "v": "Duration",
+    "src": "app.js"
+   },
+   {
+    "t": "Capabilities",
+    "v": "Capabilities",
+    "src": "app.js"
+   },
+   {
+    "t": "The brief.",
+    "v": "The brief.",
+    "src": "app.js"
+   },
+   {
+    "t": "Colour",
+    "v": "Colour",
+    "src": "app.js"
+   },
+   {
+    "t": "Type",
+    "v": "Type",
+    "src": "app.js"
+   },
+   {
+    "t": "Aa",
+    "v": "Aa",
+    "src": "app.js"
+   },
+   {
+    "t": "Shape",
+    "v": "Shape",
+    "src": "app.js"
+   },
+   {
+    "t": "Continue",
+    "v": "Continue",
+    "src": "app.js"
+   },
+   {
+    "t": "Back",
+    "v": "Back",
+    "src": "app.js"
+   },
+   {
+    "t": "A field, at rest",
+    "v": "A field, at rest",
+    "src": "app.js"
+   },
+   {
+    "t": "In their words",
+    "v": "In their words",
+    "src": "app.js"
+   },
+   {
+    "t": "Next case study",
+    "v": "Next case study",
+    "src": "app.js"
+   },
+   {
+    "t": "More work",
+    "v": "More work",
+    "src": "app.js"
+   },
+   {
+    "t": "studio.",
+    "v": "studio.",
+    "src": "app.js"
+   },
+   {
+    "t": "What we do here.",
+    "v": "What we do here.",
+    "src": "app.js"
+   },
+   {
+    "t": "Case studies from this studio are on their way. In the meantime,",
+    "v": "Case studies from this studio are on their way. In the meantime,",
+    "src": "app.js"
+   },
+   {
+    "t": "see the work from every studio",
+    "v": "see the work from every studio",
+    "src": "app.js"
+   },
+   {
+    "t": "The crew.",
+    "v": "The crew.",
+    "src": "app.js"
+   },
+   {
+    "t": "Everyone",
+    "v": "Everyone",
+    "src": "app.js"
+   },
+   {
+    "t": "How we live.",
+    "v": "How we live.",
+    "src": "app.js"
+   },
+   {
+    "t": "designers",
+    "v": "designers",
+    "src": "app.js"
+   },
+   {
+    "t": "disciplines",
+    "v": "disciplines",
+    "src": "app.js"
+   },
+   {
+    "t": "What this studio leads",
+    "v": "What this studio leads",
+    "src": "app.js"
+   },
+   {
+    "t": "Checkpoints.",
+    "v": "Checkpoints.",
+    "src": "app.js"
+   },
+   {
+    "t": "Scroll sideways",
+    "v": "Scroll sideways",
+    "src": "app.js"
+   },
+   {
+    "t": "In numbers.",
+    "v": "In numbers.",
+    "src": "app.js"
+   },
+   {
+    "t": "From the studio.",
+    "v": "From the studio.",
+    "src": "app.js"
+   },
+   {
+    "t": "Good to know.",
+    "v": "Good to know.",
+    "src": "app.js"
+   },
+   {
+    "t": "Drop in",
+    "v": "Drop in",
+    "src": "app.js"
+   },
+   {
+    "t": "Ask for",
+    "v": "Ask for",
+    "src": "app.js"
+   },
+   {
+    "t": "Open in maps",
+    "v": "Open in maps",
+    "src": "app.js"
+   },
+   {
+    "t": "Next studio",
+    "v": "Next studio",
+    "src": "app.js"
+   },
+   {
+    "t": "All studios",
+    "v": "All studios",
+    "src": "app.js"
+   },
+   {
+    "t": "Nothing here yet. Check back soon.",
+    "v": "Nothing here yet. Check back soon.",
+    "src": "app.js"
+   },
+   {
+    "t": "News & events",
+    "v": "News & events",
+    "src": "app.js"
+   },
+   {
+    "t": "Placeholder reel. Add",
+    "v": "Placeholder reel. Add",
+    "src": "app.js"
+   },
+   {
+    "t": "and it plays here instead.",
+    "v": "and it plays here instead.",
+    "src": "app.js"
+   },
+   {
+    "t": "Play showreel",
+    "v": "Play showreel",
+    "src": "app.js"
+   },
+   {
+    "t": "Close",
+    "v": "Close",
+    "src": "app.js"
+   },
+   {
+    "t": "Scroll",
+    "v": "Scroll",
+    "src": "app.js"
+   },
+   {
+    "t": "Every brief arrives messy.",
+    "v": "Every brief arrives messy.",
+    "src": "app.js"
+   },
+   {
+    "t": "It leaves simple.",
+    "v": "It leaves simple.",
+    "src": "app.js"
+   },
+   {
+    "t": "One team.",
+    "v": "One team.",
+    "src": "opener.js"
+   },
+   {
+    "t": "One creative practice.",
+    "v": "One creative practice.",
+    "src": "opener.js"
+   },
+   {
+    "t": "One line about this pillar goes here. Dummy text.",
+    "v": "One line about this pillar goes here. Dummy text.",
+    "src": "pillars.js"
+   },
+   {
+    "t": "People",
+    "v": "People",
+    "src": "teamwall.js"
+   },
+   {
+    "t": "250+ designers",
+    "v": "250+ designers",
+    "src": "teamwall.js"
+   },
+   {
+    "t": "Mix",
+    "v": "Mix",
+    "src": "teamwall.js"
+   },
+   {
+    "t": "Sort",
+    "v": "Sort",
+    "src": "teamwall.js"
+   },
+   {
+    "t": "Scroll to meet them",
+    "v": "Scroll to meet them",
+    "src": "teamwall.js"
+   },
+   {
+    "t": "250+ designers. A wall of portraits you can explore.",
+    "v": "250+ designers. A wall of portraits you can explore.",
+    "src": "teamwall.js"
+   },
+   {
+    "t": "Drag sideways to explore.",
+    "v": "Drag sideways to explore.",
+    "src": "teamwall.js"
+   },
+   {
+    "t": "Drag to explore. Hover anyone to see them in colour.",
+    "v": "Drag to explore. Hover anyone to see them in colour.",
+    "src": "teamwall.js"
+   },
+   {
+    "t": "Sorted by studio. Hover anyone to see them.",
+    "v": "Sorted by studio. Hover anyone to see them.",
+    "src": "teamwall.js"
+   },
+   {
+    "t": "What you get",
+    "v": "What you get",
+    "src": "wave2.js"
+   },
+   {
+    "t": "How long",
+    "v": "How long",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Which studios",
+    "v": "Which studios",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Claim 2024-0481",
+    "v": "Claim 2024-0481",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Settled",
+    "v": "Settled",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Your claim",
+    "v": "Your claim",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Paid in 48 hours.",
+    "v": "Paid in 48 hours.",
+    "src": "wave2.js"
+   },
+   {
+    "t": "The money is in your account ending 4471. Nothing more to do.",
+    "v": "The money is in your account ending 4471. Nothing more to do.",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Reported",
+    "v": "Reported",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Photos",
+    "v": "Photos",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Assessed",
+    "v": "Assessed",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Paid",
+    "v": "Paid",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Time to settle",
+    "v": "Time to settle",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Calls made",
+    "v": "Calls made",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Next",
+    "v": "Next",
+    "src": "wave2.js"
+   },
+   {
+    "t": "None",
+    "v": "None",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Message from Meera, your adjuster",
+    "v": "Message from Meera, your adjuster",
+    "src": "wave2.js"
+   },
+   {
+    "t": "I have everything I need. You will not need to call again.",
+    "v": "I have everything I need. You will not need to call again.",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Open an account",
+    "v": "Open an account",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Step 4 of 9",
+    "v": "Step 4 of 9",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Question 4",
+    "v": "Question 4",
+    "src": "wave2.js"
+   },
+   {
+    "t": "What is your PAN?",
+    "v": "What is your PAN?",
+    "src": "wave2.js"
+   },
+   {
+    "t": "ABCDE1234F",
+    "v": "ABCDE1234F",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Why we ask: the law needs it once, so you will not be asked again.",
+    "v": "Why we ask: the law needs it once, so you will not be asked again.",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Save and come back",
+    "v": "Save and come back",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Parts library",
+    "v": "Parts library",
+    "src": "wave2.js"
+   },
+   {
+    "t": "v3.2 · 14 products",
+    "v": "v3.2 · 14 products",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Button",
+    "v": "Button",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Secondary",
+    "v": "Secondary",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Label",
+    "v": "Label",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Tag",
+    "v": "Tag",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Selected",
+    "v": "Selected",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Card",
+    "v": "Card",
+    "src": "wave2.js"
+   },
+   {
+    "t": "One set of parts",
+    "v": "One set of parts",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Built once in code and in Figma, used by fourteen teams.",
+    "v": "Built once in code and in Figma, used by fourteen teams.",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Ships in",
+    "v": "Ships in",
+    "src": "wave2.js"
+   },
+   {
+    "t": "days",
+    "v": "days",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Application",
+    "v": "Application",
+    "src": "wave2.js"
+   },
+   {
+    "t": "English",
+    "v": "English",
+    "src": "wave2.js"
+   },
+   {
+    "t": "What is your name?",
+    "v": "What is your name?",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Lakshmi Devi",
+    "v": "Lakshmi Devi",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Where do you live?",
+    "v": "Where do you live?",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Nalgonda",
+    "v": "Nalgonda",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Is anyone helping you today?",
+    "v": "Is anyone helping you today?",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Finish the form in one sitting",
+    "v": "Finish the form in one sitting",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Read the case",
+    "v": "Read the case",
+    "src": "wave2.js"
+   },
+   {
+    "t": "What changed",
+    "v": "What changed",
+    "src": "wave2.js"
+   },
+   {
+    "t": "What we made",
+    "v": "What we made",
+    "src": "wave2.js"
+   },
+   {
+    "t": "The brief",
+    "v": "The brief",
+    "src": "wave2.js"
+   },
+   {
+    "t": "They asked",
+    "v": "They asked",
+    "src": "wave2.js"
+   },
+   {
+    "t": "What we found",
+    "v": "What we found",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Turn over",
+    "v": "Turn over",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Fine. But nobody reads this.",
+    "v": "Fine. But nobody reads this.",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Bigger. Say it like you mean it.",
+    "v": "Bigger. Say it like you mean it.",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Heavier. It's a claim, not a caption.",
+    "v": "Heavier. It's a claim, not a caption.",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Tighter. Take the air out.",
+    "v": "Tighter. Take the air out.",
+    "src": "wave2.js"
+   },
+   {
+    "t": "One accent is enough.",
+    "v": "One accent is enough.",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Put it on black. Now it can't be missed.",
+    "v": "Put it on black. Now it can't be missed.",
+    "src": "wave2.js"
+   },
+   {
+    "t": "Project",
+    "v": "Project",
+    "src": "catalogue-projects.js"
+   },
+   {
+    "t": "Demo",
+    "v": "Demo",
+    "src": "film.js"
+   },
+   {
+    "t": "See how it grows",
+    "v": "See how it grows",
+    "src": "skills.js"
+   }
+  ],
+  "pages": {
+   "home": [
+    {
+     "t": "Every brief",
+     "v": "Every brief",
+     "g": 9,
+     "sect": "statement",
+     "near": "Every brief"
+    },
+    {
+     "t": "arrives",
+     "v": "arrives",
+     "g": 10,
+     "sect": "statement",
+     "near": "arrives"
+    },
+    {
+     "t": "messy.",
+     "v": "messy.",
+     "g": 11,
+     "sect": "statement",
+     "near": "messy."
+    },
+    {
+     "t": "We listen until we hear the one problem, frame it, make it, and prove it moved a number. What leaves is simple, useful and beautiful.",
+     "v": "We listen until we hear the one problem, frame it, make it, and prove it moved a number. What leaves is simple, useful and beautiful.",
+     "g": 12,
+     "sect": "statement",
+     "near": "messy."
+    },
+    {
+     "t": "Listen",
+     "v": "Listen",
+     "g": 17,
+     "sect": "statement",
+     "near": "messy."
+    },
+    {
+     "t": "Until we hear the one problem.",
+     "v": "Until we hear the one problem.",
+     "g": 19,
+     "sect": "statement",
+     "near": "messy."
+    },
+    {
+     "t": "Frame",
+     "v": "Frame",
+     "g": 22,
+     "sect": "statement",
+     "near": "messy."
+    },
+    {
+     "t": "Put that problem into words.",
+     "v": "Put that problem into words.",
+     "g": 24,
+     "sect": "statement",
+     "near": "messy."
+    },
+    {
+     "t": "Make",
+     "v": "Make",
+     "g": 27,
+     "sect": "statement",
+     "near": "messy."
+    },
+    {
+     "t": "Build the thing that solves it.",
+     "v": "Build the thing that solves it.",
+     "g": 29,
+     "sect": "statement",
+     "near": "messy."
+    },
+    {
+     "t": "Prove",
+     "v": "Prove",
+     "g": 32,
+     "sect": "statement",
+     "near": "messy."
+    },
+    {
+     "t": "Show the number it moved.",
+     "v": "Show the number it moved.",
+     "g": 34,
+     "sect": "statement",
+     "near": "messy."
+    },
+    {
+     "t": "Proof, not portfolio.",
+     "v": "Proof, not portfolio.",
+     "g": 38,
+     "sect": "section",
+     "near": "Proof, not portfolio."
+    },
+    {
+     "t": "A few projects we'd show anyone. Each with the problem, the work, and the number that moved.",
+     "v": "A few projects we'd show anyone. Each with the problem, the work, and the number that moved.",
+     "g": 39,
+     "sect": "section",
+     "near": "Proof, not portfolio."
+    },
+    {
+     "t": "All case studies",
+     "v": "All case studies",
+     "g": 44,
+     "sect": "section",
+     "near": "Proof, not portfolio."
+    },
+    {
+     "t": "From the first interview to the last",
+     "v": "From the first interview to the last",
+     "g": 51,
+     "sect": "what",
+     "near": "From the first interview to the last"
+    },
+    {
+     "t": "pixel.",
+     "v": "pixel.",
+     "g": 52,
+     "sect": "what",
+     "near": "pixel."
+    },
+    {
+     "t": "Eight capabilities, one team. Each one has a project behind it.",
+     "v": "Eight capabilities, one team. Each one has a project behind it.",
+     "g": 54,
+     "sect": "what",
+     "near": "pixel."
+    },
+    {
+     "t": "The service catalogue",
+     "v": "The service catalogue",
+     "g": 56,
+     "sect": "what",
+     "near": "pixel."
+    },
+    {
+     "t": "01 → 06",
+     "v": "01 → 06",
+     "g": 63,
+     "sect": "pillars",
+     "near": "pixel."
+    },
+    {
+     "t": "Our pillars",
+     "v": "Our pillars",
+     "g": 64,
+     "sect": "pillars",
+     "near": "Our pillars"
+    },
+    {
+     "t": "Service catalogue",
+     "v": "Service catalogue",
+     "g": 66,
+     "sect": "pillars",
+     "near": "Our pillars"
+    },
+    {
+     "t": "What’s happening now.",
+     "v": "What’s happening now.",
+     "g": 72,
+     "sect": "section",
+     "near": "What’s happening now."
+    },
+    {
+     "t": "All news & events",
+     "v": "All news & events",
+     "g": 74,
+     "sect": "section",
+     "near": "What’s happening now."
+    },
+    {
+     "t": "Simple",
+     "v": "Simple",
+     "g": 77,
+     "sect": "main",
+     "near": "What’s happening now."
+    }
+   ],
+   "about": [
+    {
+     "t": "Design, since 2013.",
+     "v": "Design, since 2013.",
+     "g": 4,
+     "sect": "page-head",
+     "near": "Design, since 2013."
+    },
+    {
+     "t": "The studio at a glance, and the numbers behind it.",
+     "v": "The studio at a glance, and the numbers behind it.",
+     "g": 5,
+     "sect": "page-head",
+     "near": "Design, since 2013."
+    },
+    {
+     "t": "How we got here.",
+     "v": "How we got here.",
+     "g": 10,
+     "sect": "ab-story",
+     "near": "How we got here."
+    },
+    {
+     "t": "And how the team grew with it.",
+     "v": "And how the team grew with it.",
+     "g": 11,
+     "sect": "wrap",
+     "near": "How we got here."
+    },
+    {
+     "t": "Today, we are described as…",
+     "v": "Today, we are described as…",
+     "g": 15,
+     "sect": "ab-words",
+     "near": "Today, we are described as…"
+    },
+    {
+     "t": "What defines us.",
+     "v": "What defines us.",
+     "g": 19,
+     "sect": "ab-traits",
+     "near": "What defines us."
+    },
+    {
+     "t": "And where we find our people.",
+     "v": "And where we find our people.",
+     "g": 20,
+     "sect": "wrap",
+     "near": "What defines us."
+    },
+    {
+     "t": "We hire from",
+     "v": "We hire from",
+     "g": 22,
+     "sect": "wrap",
+     "near": "What defines us."
+    },
+    {
+     "t": "Where the work sits.",
+     "v": "Where the work sits.",
+     "g": 26,
+     "sect": "ab-work",
+     "near": "Where the work sits."
+    },
+    {
+     "t": "Large buckets hold smaller ones. Pick a way to cut the work, then choose a bubble or a row.",
+     "v": "Large buckets hold smaller ones. Pick a way to cut the work, then choose a bubble or a row.",
+     "g": 27,
+     "sect": "wrap",
+     "near": "Where the work sits."
+    },
+    {
+     "t": "Bonded",
+     "v": "Bonded",
+     "g": 36,
+     "sect": "",
+     "near": "Where the work sits."
+    }
+   ],
+   "work": [
+    {
+     "t": "The work.",
+     "v": "The work.",
+     "g": 4,
+     "sect": "page-head",
+     "near": "The work."
+    },
+    {
+     "t": "1,000+ projects shipped. Here are the ones we can talk about.",
+     "v": "1,000+ projects shipped. Here are the ones we can talk about.",
+     "g": 5,
+     "sect": "page-head",
+     "near": "The work."
+    },
+    {
+     "t": "Proven",
+     "v": "Proven",
+     "g": 9,
+     "sect": "",
+     "near": "The work."
+    }
+   ],
+   "case": [],
+   "service": [
+    {
+     "t": "The service catalogue.",
+     "v": "The service catalogue.",
+     "g": 4,
+     "sect": "page-head",
+     "near": "The service catalogue."
+    },
+    {
+     "t": "Six pillars, from the first idea to the service that runs. Each one says what we do, what you get and the work behind it.",
+     "v": "Six pillars, from the first idea to the service that runs. Each one says what we do, what you get and the work behind it.",
+     "g": 5,
+     "sect": "page-head",
+     "near": "The service catalogue."
+    },
+    {
+     "t": "01 Uncover value through human insight",
+     "v": "01 Uncover value through human insight",
+     "g": 10,
+     "sect": "pcRail",
+     "near": "The service catalogue."
+    },
+    {
+     "t": "02 Make the future tangible",
+     "v": "02 Make the future tangible",
+     "g": 13,
+     "sect": "pcRail",
+     "near": "The service catalogue."
+    },
+    {
+     "t": "03 Connect the experience across the enterprise",
+     "v": "03 Connect the experience across the enterprise",
+     "g": 16,
+     "sect": "pcRail",
+     "near": "The service catalogue."
+    },
+    {
+     "t": "04 Design the human role in AI",
+     "v": "04 Design the human role in AI",
+     "g": 19,
+     "sect": "pcRail",
+     "near": "The service catalogue."
+    },
+    {
+     "t": "05 Make experience quality measurable",
+     "v": "05 Make experience quality measurable",
+     "g": 22,
+     "sect": "pcRail",
+     "near": "The service catalogue."
+    },
+    {
+     "t": "06 Scale the experience advantage",
+     "v": "06 Scale the experience advantage",
+     "g": 25,
+     "sect": "pcRail",
+     "near": "The service catalogue."
+    },
+    {
+     "t": "01",
+     "v": "01",
+     "g": 29,
+     "sect": "p1",
+     "near": "The service catalogue."
+    },
+    {
+     "t": "/ 06 · Service catalogue",
+     "v": "/ 06 · Service catalogue",
+     "g": 29,
+     "sect": "p1",
+     "near": "The service catalogue."
+    },
+    {
+     "t": "Uncover value through human insight",
+     "v": "Uncover value through human insight",
+     "g": 32,
+     "sect": "t1",
+     "near": "Uncover value through human insight"
+    },
+    {
+     "t": "“Are we committing money and effort to the right problem?”",
+     "v": "“Are we committing money and effort to the right problem?”",
+     "g": 33,
+     "sect": "p1",
+     "near": "“Are we committing money and effort to the right problem?”"
+    },
+    {
+     "t": "Improve the investment decision.",
+     "v": "Improve the investment decision.",
+     "g": 34,
+     "sect": "p1",
+     "near": "“Are we committing money and effort to the right problem?”"
+    },
+    {
+     "t": "Reveal needs and operational friction hidden by the initial brief. Help the team redirect scope, prioritise a more valuable problem or challenge unnecessary work.",
+     "v": "Reveal needs and operational friction hidden by the initial brief. Help the team redirect scope, prioritise a more valuable problem or challenge unnecessary work.",
+     "g": 34,
+     "sect": "p1",
+     "near": "“Are we committing money and effort to the right problem?”"
+    },
+    {
+     "t": "How we engage",
+     "v": "How we engage",
+     "g": 36,
+     "sect": "p1",
+     "near": "“Are we committing money and effort to the right problem?”"
+    },
+    {
+     "t": "Research and discovery",
+     "v": "Research and discovery",
+     "g": 38,
+     "sect": "p1",
+     "near": "“Are we committing money and effort to the right problem?”"
+    },
+    {
+     "t": "We work at the strategy stage to define customer needs and pain points across user journeys through generative research, prototype improved experiences for key moments and validate early concepts.",
+     "v": "We work at the strategy stage to define customer needs and pain points across user journeys through generative research, prototype improved experiences for key moments and validate early concepts.",
+     "g": 41,
+     "sect": "p1",
+     "near": "“Are we committing money and effort to the right problem?”"
+    },
+    {
+     "t": "Projects",
+     "v": "Projects",
+     "g": 43,
+     "sect": "pc-cases",
+     "near": "“Are we committing money and effort to the right problem?”"
+    },
+    {
+     "t": "ARES",
+     "v": "ARES",
+     "g": 44,
+     "sect": "pc-cases",
+     "near": "“Are we committing money and effort to the right problem?”"
+    },
+    {
+     "t": "Project to be added",
+     "v": "Project to be added",
+     "g": 48,
+     "sect": "pc-cases",
+     "near": "“Are we committing money and effort to the right problem?”"
+    },
+    {
+     "t": "Details to come",
+     "v": "Details to come",
+     "g": 48,
+     "sect": "pc-cases",
+     "near": "“Are we committing money and effort to the right problem?”"
+    },
+    {
+     "t": "02",
+     "v": "02",
+     "g": 55,
+     "sect": "p2",
+     "near": "“Are we committing money and effort to the right problem?”"
+    },
+    {
+     "t": "Make the future tangible",
+     "v": "Make the future tangible",
+     "g": 58,
+     "sect": "t2",
+     "near": "Make the future tangible"
+    },
+    {
+     "t": "“How do I open a conversation beyond the work we already do?”",
+     "v": "“How do I open a conversation beyond the work we already do?”",
+     "g": 59,
+     "sect": "p2",
+     "near": "“How do I open a conversation beyond the work we already do?”"
+    },
+    {
+     "t": "Create a broader opportunity.",
+     "v": "Create a broader opportunity.",
+     "g": 60,
+     "sect": "p2",
+     "near": "“How do I open a conversation beyond the work we already do?”"
+    },
+    {
+     "t": "Make a new product, service or way of working tangible enough for a client to explore. Give account leaders a reason to discuss a broader ambition.",
+     "v": "Make a new product, service or way of working tangible enough for a client to explore. Give account leaders a reason to discuss a broader ambition.",
+     "g": 60,
+     "sect": "p2",
+     "near": "“How do I open a conversation beyond the work we already do?”"
+    },
+    {
+     "t": "Art of the possible and proposals",
+     "v": "Art of the possible and proposals",
+     "g": 64,
+     "sect": "p2",
+     "near": "“How do I open a conversation beyond the work we already do?”"
+    },
+    {
+     "t": "We create and present the art of the possible, which can turn a project before the SOW. We also estimate our own effort for future design projects.",
+     "v": "We create and present the art of the possible, which can turn a project before the SOW. We also estimate our own effort for future design projects.",
+     "g": 67,
+     "sect": "p2",
+     "near": "“How do I open a conversation beyond the work we already do?”"
+    },
+    {
+     "t": "Concept prototypes",
+     "v": "Concept prototypes",
+     "g": 68,
+     "sect": "p2",
+     "near": "“How do I open a conversation beyond the work we already do?”"
+    },
+    {
+     "t": "We collaborate on ongoing projects wherever a proof-of-concept opportunity could lead to design work.",
+     "v": "We collaborate on ongoing projects wherever a proof-of-concept opportunity could lead to design work.",
+     "g": 71,
+     "sect": "p2",
+     "near": "“How do I open a conversation beyond the work we already do?”"
+    },
+    {
+     "t": "Projects · 3",
+     "v": "Projects · 3",
+     "g": 73,
+     "sect": "pc-cases",
+     "near": "“How do I open a conversation beyond the work we already do?”"
+    },
+    {
+     "t": "CA CARES: AI Intake Assistant",
+     "v": "CA CARES: AI Intake Assistant",
+     "g": 74,
+     "sect": "pc-cases",
+     "near": "“How do I open a conversation beyond the work we already do?”"
+    },
+    {
+     "t": "FS Imagine",
+     "v": "FS Imagine",
+     "g": 78,
+     "sect": "pc-cases",
+     "near": "“How do I open a conversation beyond the work we already do?”"
+    },
+    {
+     "t": "03",
+     "v": "03",
+     "g": 85,
+     "sect": "p3",
+     "near": "“How do I open a conversation beyond the work we already do?”"
+    },
+    {
+     "t": "Connect the experience across the enterprise",
+     "v": "Connect the experience across the enterprise",
+     "g": 88,
+     "sect": "t3",
+     "near": "Connect the experience across the enterprise"
+    },
+    {
+     "t": "“We have a platform plan. What will each phase change for the business?”",
+     "v": "“We have a platform plan. What will each phase change for the business?”",
+     "g": 89,
+     "sect": "p3",
+     "near": "“We have a platform plan. What will each phase change for the business?”"
+    },
+    {
+     "t": "Prioritise the transformation.",
+     "v": "Prioritise the transformation.",
+     "g": 90,
+     "sect": "p3",
+     "near": "“We have a platform plan. What will each phase change for the business?”"
+    },
+    {
+     "t": "Connect the desired experience to people, process, data and platform changes. Help leaders choose release scope and sequence around outcomes and dependencies.",
+     "v": "Connect the desired experience to people, process, data and platform changes. Help leaders choose release scope and sequence around outcomes and dependencies.",
+     "g": 90,
+     "sect": "p3",
+     "near": "“We have a platform plan. What will each phase change for the business?”"
+    },
+    {
+     "t": "PCS Retirement",
+     "v": "PCS Retirement",
+     "g": 94,
+     "sect": "pc-cases",
+     "near": "“We have a platform plan. What will each phase change for the business?”"
+    },
+    {
+     "t": "04",
+     "v": "04",
+     "g": 105,
+     "sect": "p4",
+     "near": "“We have a platform plan. What will each phase change for the business?”"
+    },
+    {
+     "t": "Design the human role in AI",
+     "v": "Design the human role in AI",
+     "g": 108,
+     "sect": "t4",
+     "near": "Design the human role in AI"
+    },
+    {
+     "t": "“How do we improve service without continually adding effort and cost?”",
+     "v": "“How do we improve service without continually adding effort and cost?”",
+     "g": 109,
+     "sect": "p4",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "Improve service economics.",
+     "v": "Improve service economics.",
+     "g": 110,
+     "sect": "p4",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "Reconsider how needs are met: prevent avoidable demand, support proactive resolution and redesign roles. Explore capacity and growth opportunities beyond the initial implementation.",
+     "v": "Reconsider how needs are met: prevent avoidable demand, support proactive resolution and redesign roles. Explore capacity and growth opportunities beyond the initial implementation.",
+     "g": 110,
+     "sect": "p4",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "How we apply AI-first principles",
+     "v": "How we apply AI-first principles",
+     "g": 112,
+     "sect": "p4",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "Start with intelligence, not interfaces.",
+     "v": "Start with intelligence, not interfaces.",
+     "g": 114,
+     "sect": "p4",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "Instead of designing screens and flows first, ask what the system can understand, predict and do without being asked.",
+     "v": "Instead of designing screens and flows first, ask what the system can understand, predict and do without being asked.",
+     "g": 117,
+     "sect": "p4",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "Design for outcomes, not tasks.",
+     "v": "Design for outcomes, not tasks.",
+     "g": 118,
+     "sect": "p4",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "If the user wants a result, how can AI deliver it directly or in fewer steps?",
+     "v": "If the user wants a result, how can AI deliver it directly or in fewer steps?",
+     "g": 121,
+     "sect": "p4",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "Make personalisation the default.",
+     "v": "Make personalisation the default.",
+     "g": 122,
+     "sect": "p4",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "AI-first systems adapt in real time. Design with dynamic user states, contexts and preferences in mind.",
+     "v": "AI-first systems adapt in real time. Design with dynamic user states, contexts and preferences in mind.",
+     "g": 125,
+     "sect": "p4",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "Prioritise relevance over structure.",
+     "v": "Prioritise relevance over structure.",
+     "g": 126,
+     "sect": "p4",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "Design for what is useful, not just what is next.",
+     "v": "Design for what is useful, not just what is next.",
+     "g": 129,
+     "sect": "p4",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "05",
+     "v": "05",
+     "g": 130,
+     "sect": "p4",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "Think in systems, not screens.",
+     "v": "Think in systems, not screens.",
+     "g": 130,
+     "sect": "p4",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "AI does not live in silos. It connects across channels, devices and moments.",
+     "v": "AI does not live in silos. It connects across channels, devices and moments.",
+     "g": 133,
+     "sect": "p4",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "Projects · 4",
+     "v": "Projects · 4",
+     "g": 135,
+     "sect": "pc-cases",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "ARFocus: Interview Assistant",
+     "v": "ARFocus: Interview Assistant",
+     "g": 136,
+     "sect": "pc-cases",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "Design Support Agent",
+     "v": "Design Support Agent",
+     "g": 140,
+     "sect": "pc-cases",
+     "near": "“How do we improve service without continually adding effort and cost?”"
+    },
+    {
+     "t": "Make experience quality measurable",
+     "v": "Make experience quality measurable",
+     "g": 150,
+     "sect": "t5",
+     "near": "Make experience quality measurable"
+    },
+    {
+     "t": "“The demo looks good. Where will people struggle when it is used?”",
+     "v": "“The demo looks good. Where will people struggle when it is used?”",
+     "g": 151,
+     "sect": "p5",
+     "near": "“The demo looks good. Where will people struggle when it is used?”"
+    },
+    {
+     "t": "Find and prioritise gaps in use.",
+     "v": "Find and prioritise gaps in use.",
+     "g": 152,
+     "sect": "p5",
+     "near": "“The demo looks good. Where will people struggle when it is used?”"
+    },
+    {
+     "t": "Assess whether people can complete critical tasks, understand decisions and recover from problems. Explain which weaknesses threaten intended outcomes and what to address first.",
+     "v": "Assess whether people can complete critical tasks, understand decisions and recover from problems. Explain which weaknesses threaten intended outcomes and what to address first.",
+     "g": 152,
+     "sect": "p5",
+     "near": "“The demo looks good. Where will people struggle when it is used?”"
+    },
+    {
+     "t": "Usability assessment (HUES)",
+     "v": "Usability assessment (HUES)",
+     "g": 156,
+     "sect": "p5",
+     "near": "“The demo looks good. Where will people struggle when it is used?”"
+    },
+    {
+     "t": "HUES is our usability testing offering. We evaluate how well a digital application addresses real user needs, so it can be optimised.",
+     "v": "HUES is our usability testing offering. We evaluate how well a digital application addresses real user needs, so it can be optimised.",
+     "g": 159,
+     "sect": "p5",
+     "near": "“The demo looks good. Where will people struggle when it is used?”"
+    },
+    {
+     "t": "06",
+     "v": "06",
+     "g": 173,
+     "sect": "p6",
+     "near": "“The demo looks good. Where will people struggle when it is used?”"
+    },
+    {
+     "t": "Scale the experience advantage",
+     "v": "Scale the experience advantage",
+     "g": 176,
+     "sect": "t6",
+     "near": "Scale the experience advantage"
+    },
+    {
+     "t": "“Will the solution work in practice without costly changes later?”",
+     "v": "“Will the solution work in practice without costly changes later?”",
+     "g": 177,
+     "sect": "p6",
+     "near": "“Will the solution work in practice without costly changes later?”"
+    },
+    {
+     "t": "Protect delivery margin and value.",
+     "v": "Protect delivery margin and value.",
+     "g": 178,
+     "sect": "p6",
+     "near": "“Will the solution work in practice without costly changes later?”"
+    },
+    {
+     "t": "Resolve tasks, handoffs and exceptions before they become expensive changes. Carry the intended experience through delivery so the solution supports real work.",
+     "v": "Resolve tasks, handoffs and exceptions before they become expensive changes. Carry the intended experience through delivery so the solution supports real work.",
+     "g": 178,
+     "sect": "p6",
+     "near": "“Will the solution work in practice without costly changes later?”"
+    },
+    {
+     "t": "Large-scale design to dev",
+     "v": "Large-scale design to dev",
+     "g": 182,
+     "sect": "p6",
+     "near": "“Will the solution work in practice without costly changes later?”"
+    },
+    {
+     "t": "We collaborate from discovery through implementation, following a full cycle of discover, define, design and validate.",
+     "v": "We collaborate from discovery through implementation, following a full cycle of discover, define, design and validate.",
+     "g": 185,
+     "sect": "p6",
+     "near": "“Will the solution work in practice without costly changes later?”"
+    },
+    {
+     "t": "Manulife John Hancock",
+     "v": "Manulife John Hancock",
+     "g": 188,
+     "sect": "pc-cases",
+     "near": "“Will the solution work in practice without costly changes later?”"
+    },
+    {
+     "t": "CA CARES",
+     "v": "CA CARES",
+     "g": 192,
+     "sect": "pc-cases",
+     "near": "“Will the solution work in practice without costly changes later?”"
+    },
+    {
+     "t": "See the work",
+     "v": "See the work",
+     "g": 198,
+     "sect": "section",
+     "near": "“Will the solution work in practice without costly changes later?”"
+    },
+    {
+     "t": "Shaped",
+     "v": "Shaped",
+     "g": 201,
+     "sect": "",
+     "near": "“Will the solution work in practice without costly changes later?”"
+    }
+   ],
+   "skills": [
+    {
+     "t": "Crafts.",
+     "v": "Crafts.",
+     "g": 4,
+     "sect": "page-head",
+     "near": "Crafts."
+    },
+    {
+     "t": "Six design skills.",
+     "v": "Six design skills.",
+     "g": 8,
+     "sect": "sk-six",
+     "near": "Six design skills."
+    },
+    {
+     "t": "And what each one means. Pick one to see how it grows.",
+     "v": "And what each one means. Pick one to see how it grows.",
+     "g": 9,
+     "sect": "wrap",
+     "near": "Six design skills."
+    },
+    {
+     "t": "How a skill grows.",
+     "v": "How a skill grows.",
+     "g": 13,
+     "sect": "sk-grow",
+     "near": "How a skill grows."
+    },
+    {
+     "t": "The same skill looks different as a designer grows. Move along the steps.",
+     "v": "The same skill looks different as a designer grows. Move along the steps.",
+     "g": 14,
+     "sect": "wrap",
+     "near": "How a skill grows."
+    },
+    {
+     "t": "Starting out",
+     "v": "Starting out",
+     "g": 21,
+     "sect": "skGrow",
+     "near": "How a skill grows."
+    },
+    {
+     "t": "Leading the practice",
+     "v": "Leading the practice",
+     "g": 22,
+     "sect": "skGrow",
+     "near": "How a skill grows."
+    },
+    {
+     "t": "Who is in the room.",
+     "v": "Who is in the room.",
+     "g": 25,
+     "sect": "sk-crafts",
+     "near": "Who is in the room."
+    },
+    {
+     "t": "The crafts you will find in the studio. Turn a card to see what each one does.",
+     "v": "The crafts you will find in the studio. Turn a card to see what each one does.",
+     "g": 26,
+     "sect": "wrap",
+     "near": "Who is in the room."
+    },
+    {
+     "t": "Skilled",
+     "v": "Skilled",
+     "g": 29,
+     "sect": "",
+     "near": "Who is in the room."
+    }
+   ],
+   "news": [
+    {
+     "t": "What’s happening in the studio.",
+     "v": "What’s happening in the studio.",
+     "g": 4,
+     "sect": "page-head",
+     "near": "What’s happening in the studio."
+    },
+    {
+     "t": "News, events, articles and recognition. The Summit is the first event, not the only one.",
+     "v": "News, events, articles and recognition. The Summit is the first event, not the only one.",
+     "g": 5,
+     "sect": "page-head",
+     "near": "What’s happening in the studio."
+    },
+    {
+     "t": "Caught up",
+     "v": "Caught up",
+     "g": 10,
+     "sect": "",
+     "near": "What’s happening in the studio."
+    }
+   ],
+   "article": [
+    {
+     "t": "Caught up",
+     "v": "Caught up",
+     "g": 5,
+     "sect": "",
+     "near": ""
+    }
+   ],
+   "event": [
+    {
+     "t": "Every designer. One floor.",
+     "v": "Every designer. One floor.",
+     "g": 9,
+     "sect": "case-hero",
+     "near": "Every designer. One floor."
+    },
+    {
+     "t": "Hyderabad · 29 and 30 January",
+     "v": "Hyderabad · 29 and 30 January",
+     "g": 10,
+     "sect": "case-hero",
+     "near": "Every designer. One floor."
+    },
+    {
+     "t": "Preview the page at each stage (draft only)",
+     "v": "Preview the page at each stage (draft only)",
+     "g": 13,
+     "sect": "main",
+     "near": "Every designer. One floor."
+    },
+    {
+     "t": "Before",
+     "v": "Before",
+     "g": 15,
+     "sect": "main",
+     "near": "Every designer. One floor."
+    },
+    {
+     "t": "During",
+     "v": "During",
+     "g": 16,
+     "sect": "main",
+     "near": "Every designer. One floor."
+    },
+    {
+     "t": "After",
+     "v": "After",
+     "g": 17,
+     "sect": "main",
+     "near": "Every designer. One floor."
+    },
+    {
+     "t": "Agenda.",
+     "v": "Agenda.",
+     "g": 21,
+     "sect": "section",
+     "near": "Agenda."
+    },
+    {
+     "t": "Day 1 · 9:30 am",
+     "v": "Day 1 · 9:30 am",
+     "g": 24,
+     "sect": "section",
+     "near": "Agenda."
+    },
+    {
+     "t": "Opening, every designer on one floor",
+     "v": "Opening, every designer on one floor",
+     "g": 25,
+     "sect": "section",
+     "near": "Opening, every designer on one floor"
+    },
+    {
+     "t": "Studio leads",
+     "v": "Studio leads",
+     "g": 26,
+     "sect": "section",
+     "near": "Opening, every designer on one floor"
+    },
+    {
+     "t": "Day 1 · 11:00 am",
+     "v": "Day 1 · 11:00 am",
+     "g": 28,
+     "sect": "section",
+     "near": "Opening, every designer on one floor"
+    },
+    {
+     "t": "Talks: how the work moved a number",
+     "v": "Talks: how the work moved a number",
+     "g": 29,
+     "sect": "section",
+     "near": "Talks: how the work moved a number"
+    },
+    {
+     "t": "Design leads from every studio",
+     "v": "Design leads from every studio",
+     "g": 30,
+     "sect": "section",
+     "near": "Talks: how the work moved a number"
+    },
+    {
+     "t": "Day 2 · 10:00 am",
+     "v": "Day 2 · 10:00 am",
+     "g": 32,
+     "sect": "section",
+     "near": "Talks: how the work moved a number"
+    },
+    {
+     "t": "Crits: work on the wall",
+     "v": "Crits: work on the wall",
+     "g": 33,
+     "sect": "section",
+     "near": "Crits: work on the wall"
+    },
+    {
+     "t": "Day 2 · 4:30 pm",
+     "v": "Day 2 · 4:30 pm",
+     "g": 36,
+     "sect": "section",
+     "near": "Crits: work on the wall"
+    },
+    {
+     "t": "Closing and the long table",
+     "v": "Closing and the long table",
+     "g": 37,
+     "sect": "section",
+     "near": "Closing and the long table"
+    },
+    {
+     "t": "Speakers",
+     "v": "Speakers",
+     "g": 42,
+     "sect": "section",
+     "near": "Closing and the long table"
+    },
+    {
+     "t": "Studio leads and design directors from every studio, plus guests from client teams.",
+     "v": "Studio leads and design directors from every studio, plus guests from client teams.",
+     "g": 44,
+     "sect": "section",
+     "near": "Closing and the long table"
+    },
+    {
+     "t": "Venue",
+     "v": "Venue",
+     "g": 46,
+     "sect": "section",
+     "near": "Closing and the long table"
+    },
+    {
+     "t": "The studio floor, HITEC City, Hyderabad",
+     "v": "The studio floor, HITEC City, Hyderabad",
+     "g": 48,
+     "sect": "section",
+     "near": "Closing and the long table"
+    },
+    {
+     "t": "What to bring",
+     "v": "What to bring",
+     "g": 50,
+     "sect": "section",
+     "near": "Closing and the long table"
+    },
+    {
+     "t": "Curiosity, work you're proud of, comfortable shoes.",
+     "v": "Curiosity, work you're proud of, comfortable shoes.",
+     "g": 52,
+     "sect": "section",
+     "near": "Closing and the long table"
+    },
+    {
+     "t": "Add to calendar",
+     "v": "Add to calendar",
+     "g": 54,
+     "sect": "section",
+     "near": "Closing and the long table"
+    },
+    {
+     "t": "Live gallery.",
+     "v": "Live gallery.",
+     "g": 59,
+     "sect": "section",
+     "near": "Live gallery."
+    },
+    {
+     "t": "Today's sessions, and moments as they happen.",
+     "v": "Today's sessions, and moments as they happen.",
+     "g": 60,
+     "sect": "section",
+     "near": "Live gallery."
+    },
+    {
+     "t": "What 250 designers made in two days.",
+     "v": "What 250 designers made in two days.",
+     "g": 73,
+     "sect": "section",
+     "near": "What 250 designers made in two days."
+    },
+    {
+     "t": "The film (2–3 min). The vertical reel (30 s) and gallery sit below.",
+     "v": "The film (2–3 min). The vertical reel (30 s) and gallery sit below.",
+     "g": 77,
+     "sect": "section",
+     "near": "What 250 designers made in two days."
+    },
+    {
+     "t": "Recap.",
+     "v": "Recap.",
+     "g": 83,
+     "sect": "section",
+     "near": "Recap."
+    },
+    {
+     "t": "Two days, every studio on one floor: talks on how the work moved a number, crits on the wall, and one long table to finish. The sessions and slides are being shared with every studio, and the next event is already being planned.",
+     "v": "Two days, every studio on one floor: talks on how the work moved a number, crits on the wall, and one long table to finish. The sessions and slides are being shared with every studio, and the next event is already being planned.",
+     "g": 84,
+     "sect": "section",
+     "near": "Recap."
+    },
+    {
+     "t": "Work shown at the Summit",
+     "v": "Work shown at the Summit",
+     "g": 85,
+     "sect": "section",
+     "near": "Recap."
+    },
+    {
+     "t": "Seen",
+     "v": "Seen",
+     "g": 98,
+     "sect": "",
+     "near": "Recap."
+    }
+   ]
+  }
+ }
+};

@@ -1188,6 +1188,11 @@
     $("#ns").addEventListener("change", draw); draw(); dsSelect($("#ns"));
   };
 
+  /* Article body, edited at /admin: one paragraph per item. "## " starts a heading, "> " a pull quote. */
+  const articleBody = p => (p.body && p.body.length ? p.body : [p.dek]).map(t => {
+    t = String(t); if (t.startsWith("## ")) return `<h3>${esc(t.slice(3))}</h3>`;
+    if (t.startsWith("> ")) return `<blockquote data-reveal>${esc(t.slice(2))}</blockquote>`;
+    return `<p data-reveal>${esc(t)}</p>`; }).join("");
   /* Article page */
   R.article = el => {
     const p = SF.posts.find(x => x.slug === qs.get("a")) || SF.posts[0], s = studioBy(p.studio);
@@ -1198,14 +1203,7 @@
       <p class="lede" style="margin-top:28px;color:#fff;max-width:36ch" data-reveal>${esc(p.dek)}</p>
       <div class="row" style="margin-top:32px" data-reveal><span class="date" style="color:var(--lime);font-weight:500">${esc(p.date)}</span>${p.author ? `<span class="tag">${esc(p.author)}</span>` : ""}${p.read ? `<span class="tag">${p.read}</span>` : ""}<a class="tag" href="${studioHref(s)}">${esc(s.name)} studio</a></div></section>
     <div class="wrap" style="margin-block:24px 60px"><div class="panel" style="aspect-ratio:21/9;margin:0">${art(p.slug, ["#151513", "#c6f31e", "#2a2a26", "#f3f2ea"], false)}</div></div>
-    <article class="article-body">
-      <p data-reveal>${esc(p.dek)} Here is the short version: the work that moves a number is rarely the work that looks biggest on day one.</p>
-      <p data-reveal>We start with a person and a decision. Everything else, the screens, the system, the dashboard, follows from getting that right. When we skip that step, we ship things that are tidy and unused.</p>
-      <blockquote data-reveal>“Good design looks obvious. Getting there isn't.”</blockquote>
-      <h3>What we do differently</h3>
-      <p data-reveal>We write the number down in week two, before anyone opens a design tool. Then we make, measure, and keep going until it moves. The next project starts from what we wrote down.</p>
-      <p class="small">Sample copy. ${p.type === "News" ? "News posts run 150–300 words with one image." : "Articles carry a point of view, an author role, a read time and pull quotes."}</p>
-    </article>
+    <article class="article-body">${articleBody(p)}</article>
     <div class="wrap section tight">${btn("news.html", "All news & events", "ghost")}</div>`;
   };
 
