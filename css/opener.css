@@ -46,3 +46,22 @@ body.has-opener .reel-ui > img { visibility: hidden; }
 @media (max-width: 860px) { #opener.strip { height: 60px; } #opener.strip.top { height: 48px; } .op-bar nav { display: none; } .op-word { font-size: 17vw; } }
 @media (prefers-reduced-motion: reduce) { #opener, #opener * { transition: none !important; animation: none !important; } }
 html.op-pre body::after { content: ""; position: fixed; inset: 0; z-index: 299; background: var(--lime); }
+
+/* the &more tag: mark, then the summit name over date and city */
+.op-col.op-am { flex-direction: row; align-items: center; gap: 12px; }
+.op-am .op-amp { height: 30px; }
+.op-sumt { display: flex; flex-direction: column; }
+.op-sfl .op-sf { height: 20px; }
+/* hover: the strip is touchable; words roll up and the marks tip */
+#opener.strip:not(.top) { pointer-events: auto; }
+.op-roll { display: inline-grid; overflow: hidden; vertical-align: top; line-height: inherit; }
+.op-roll > span { grid-area: 1 / 1; display: block; transition: transform 520ms cubic-bezier(0.76, 0, 0.24, 1); }
+.op-roll > span + span { transform: translateY(105%); }
+.op-unit:hover .op-roll > span:first-child { transform: translateY(-105%); }
+.op-unit:hover .op-roll > span + span { transform: translateY(0); }
+.op-col b .op-roll > span + span, .op-col span .op-roll > span + span { transition-delay: 0ms; }
+.op-team b .op-roll > span { transition-delay: 60ms; }
+.op-amp { transition: transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.op-unit:hover .op-amp { transform: rotate(-8deg) scale(1.12); }
+@media (prefers-reduced-motion: reduce) { .op-roll > span, .op-amp { transition: none; } }
+.op-col .op-roll, .op-col .op-roll > span { font-weight: inherit; font-size: inherit; line-height: inherit; }

@@ -111,7 +111,7 @@
   document.body.insertAdjacentHTML("afterbegin", `
     <a class="skip" href="#main">Skip to content</a>
     <header class="header ${page === "home" ? "hide" : ""}" id="hdr"><div class="bar">
-      <nav class="nav" aria-label="Main"><a class="nav-logo" href="index.html" aria-label="Studiofy, home"><img src="assets/logo-word-white.png" alt="Studiofy" width="76" height="20"></a><a href="index.html"${cur("home")}>Home</a>${links.map(l => `<a href="${l[0]}"${cur(l[2])}>${l[1]}</a>`).join("")}</nav>
+      <nav class="nav" aria-label="Main"><a class="nav-logo" href="index.html" aria-label="Studiofy, home"><img src="assets/logo-word-white.png?v=4" alt="Studiofy" width="79" height="20"></a><a href="index.html"${cur("home")}>Home</a>${links.map(l => `<a href="${l[0]}"${cur(l[2])}>${l[1]}</a>`).join("")}</nav>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu">Menu</button>
     </div></header>
     <div class="mobile-menu" id="mmenu" aria-hidden="true">
@@ -173,7 +173,7 @@
   if (slot) slot.outerHTML = `
     <footer class="footer">
       <div class="footer-panel">
-        <div class="stack" style="--gap:1.6rem"><img class="foot-logo" src="assets/logo-word-black.png" alt="Studiofy" width="189" height="50"><p class="fine">The design studio inside Deloitte India. 250+ designers, doing it every day.</p></div>
+        <div class="stack" style="--gap:1.6rem"><img class="foot-logo" src="assets/logo-word-black.png?v=4" alt="Studiofy" width="197" height="50"><p class="fine">The design studio inside Deloitte India. 250+ designers, doing it every day.</p></div>
         <nav aria-label="Footer">${links.map(l => `<a href="${l[0]}">${l[1]}.</a>`).join("")}</nav>
         
       </div>
@@ -358,16 +358,16 @@
     const stats = [...SF.stats].map(x => ({ raw: x, ...parse(x[0]) })), n = stats.length;   // shown in the order set at /admin, ending on the studios before "1 connected studio"
     /* the closing stop: after the last metric the circles become one circle, and the answer is one connected studio (the number of cities comes from the studios list) */
     const cityWord = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][SF.studios.length] || String(SF.studios.length);
-    const FIN = { num: "1", label: "connected studio", note: `Across ${cityWord} cities` }, U = n + 1;
+    const FIN = { num: "1", label: "connected studio", note: "" }, U = n + 1;   // the seven studios were just counted, so no city line here
     /* the second design ("List"): every number stays in one fixed column; the one being read turns dark and its label slides in beside it */
-    const rowsL = [...stats.map(s => ({ num: s.raw[0], lab: s.raw[1] })), { num: FIN.num, lab: `${FIN.label}, ${FIN.note.charAt(0).toLowerCase() + FIN.note.slice(1)}` }];
+    const rowsL = [...stats.map(s => ({ num: s.raw[0], lab: s.raw[1] })), { num: FIN.num, lab: FIN.note ? `${FIN.label}, ${FIN.note.charAt(0).toLowerCase() + FIN.note.slice(1)}` : FIN.label }];
     el.innerHTML = `
     <div class="stat-story" id="statStory" style="--n:${U}" data-view="dots">
       <div class="stat-sticky">
-        <div class="stat-head"><p class="stat-chip" aria-hidden="true"><i></i>The studio, counted</p><h2 class="stat-title split" aria-hidden="true">The studio, counted.</h2><p class="stat-sub" aria-hidden="true">Big enough to take on anything. Small enough to know who's on your project.</p>${SF.statsNote ? `<p class="stat-when" style="margin-top:10px;font-size:0.9rem;opacity:.6">${esc(SF.statsNote)}</p>` : ""}</div>
+        <div class="stat-head"><p class="stat-chip" aria-hidden="true"><i></i>The studio, counted</p><h2 class="stat-title split" aria-hidden="true">The studio, counted.</h2><p class="stat-sub" aria-hidden="true">Big enough to take on anything. Small enough to know who's on your project.</p></div>
         <div class="stat-readout" aria-hidden="true"><div class="stat-num" id="statNum">${esc(stats[0].raw[0])}</div><p class="stat-label" id="statLabel">${esc(stats[0].raw[1])}</p><p class="stat-note" id="statNote"></p></div>
         <div class="stat-ticks" aria-hidden="true">${stats.map((s, i) => `<button type="button" tabindex="-1" data-i="${i}" aria-label="Show: ${esc(s.raw[1])}"></button>`).join("")}<button type="button" tabindex="-1" data-i="${n}" aria-label="Show: ${esc(FIN.label)}"></button></div>
-        <div class="stat-field"><canvas id="statCanvas" aria-hidden="true"></canvas></div>
+        ${SF.statsNote ? `<p class="stat-when">${esc(SF.statsNote)}</p>` : ""}<div class="stat-field"><canvas id="statCanvas" aria-hidden="true"></canvas></div>
         <div class="stat-list" aria-hidden="true">
           <div class="sl-wrap">
             <div class="sl-nums">${rowsL.map((r, i) => `<div class="sl-row" data-i="${i}"><span>${esc(r.num)}</span></div>`).join("")}</div>
@@ -386,7 +386,7 @@
     <div class="stat-static">
       <h2 class="display" style="font-size:clamp(3rem,9vw,9.6rem)">The studio, counted.</h2>
       <p class="lede" style="color:var(--ink);margin:18px 0 36px">Big enough to take on anything. Small enough to know who's on your project.</p>${SF.statsNote ? `<p class="stat-when" style="margin-top:10px;font-size:0.9rem;opacity:.6">${esc(SF.statsNote)}</p>` : ""}
-      <div class="numgrid">${stats.map(s => `<div><div class="num">${esc(s.raw[0])}</div><p class="label">${esc(s.raw[1])}</p></div>`).join("")}<div><div class="num">${FIN.num}</div><p class="label">${esc(FIN.label)}. ${esc(FIN.note)}.</p></div></div>
+      <div class="numgrid">${stats.map(s => `<div><div class="num">${esc(s.raw[0])}</div><p class="label">${esc(s.raw[1])}</p></div>`).join("")}<div><div class="num">${FIN.num}</div><p class="label">${esc(FIN.label)}${FIN.note ? ". " + esc(FIN.note) : ""}.</p></div></div>
     </div>`;
     if (reduce) return;
     const root = $("#statStory", el), cv = $("#statCanvas", el), ctx = cv.getContext("2d"), numEl = $("#statNum", el), labEl = $("#statLabel", el), noteEl = $("#statNote", el), ticks = $$(".stat-ticks button", el);
@@ -407,7 +407,7 @@
       Ni[n - 1] = SF.studios.length + 1;                                         // the last count is the empty green circle and one black circle for each studio
     };
 
-    const logo = new Image(); logo.src = "assets/logo-word-black.png?v=3"; logo.onload = () => render(cur);
+    const logo = new Image(); logo.src = "assets/logo-word-black.png?v=4"; logo.onload = () => render(cur);
     const INKc = [11, 11, 10], LIME = [198, 243, 30];
     /* When the count reaches the last stop, the green circle in the middle stays empty and each of the seven black circles round it holds one studio's logo. The logos are black artwork,
        so a white copy (made here once) goes on the dark circles. A studio with no logo yet holds the Studiofy mark. */
@@ -482,7 +482,7 @@
       const ra = lerp(rd, R + 1.5, fe);
       ctx.fillStyle = `rgb(${LIME[0]},${LIME[1]},${LIME[2]})`; ctx.beginPath(); ctx.arc(cx, cy, Math.max(0.6, ra), 0, TAU); ctx.fill();
       /* the studios' logos, once the count has settled on seven, gone again as the circles begin to join */
-      const lw = Nc < NR ? Math.max(0, Math.min(1, 1 - (Nc - SF.studios.length - 1) / 0.5)) * (1 - Math.min(1, merge / 0.3)) : 0;
+      const lw = Nc < NR ? Math.max(0, Math.min(1, 1 - Math.abs(Nc - SF.studios.length - 1) / 0.5)) * (1 - Math.min(1, merge / 0.3)) : 0;   // only on the seven studios, never on the counts before
       if (lw > 0.01 && spots.length >= SF.studios.length) {
         const a = soft(lw);                                                       // one logo on each black circle; the green one in the middle stays empty
         if (lgHover >= 0 && spots[lgHover]) { ctx.strokeStyle = `rgb(${LIME[0]},${LIME[1]},${LIME[2]})`; ctx.lineWidth = Math.max(3, rd * 0.045); ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(spots[lgHover][0], spots[lgHover][1], rd - ctx.lineWidth / 2, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1; }
@@ -786,6 +786,7 @@
     new ResizeObserver(() => { sizeUp(); cur = tgt = readP(); render(cur); }).observe(cv.parentElement);
     sizeUp(); cur = tgt = readP(); render(cur);
     addEventListener("scroll", kick, { passive: true }); addEventListener("resize", kick);
+    window.__sfStat = { sec: el.closest("section"), stops() { const cvv = root.dataset.view === "canvas", r = root.getBoundingClientRect(), top = r.top + scrollY, span = r.height - innerHeight, D = cvv ? U + EX : U; const out = []; for (let i = 0; i <= n; i++) { const sp = i >= n ? (cvv ? n + EX - 1 : n) + 0.3 : i + HOLD * 0.5; out.push(Math.round(top + (sp / D) * span)); } return out; } };
     ticks.forEach(b => b.addEventListener("click", () => { const i = +b.dataset.i, cvv = root.dataset.view === "canvas", r = root.getBoundingClientRect(), sp = i >= n ? (cvv ? n + EX - 1 : n) + 0.3 : i + HOLD * 0.5, y = r.top + scrollY + (sp / (cvv ? U + EX : U)) * (r.height - innerHeight); scrollTo({ top: y, behavior: "smooth" }); }));
   };
 
@@ -975,7 +976,7 @@
   R.summitCard = el => { el.innerHTML = summitCard(SF.summit); };
   R.homeNews = el => {
     const sm = SF.summit;
-    el.innerHTML = `
+    el.innerHTML = `${sm ? summitCard(sm) : ""}
       <div style="margin-top:clamp(28px,4vw,56px)">${SF.posts.filter(p => p.type !== "Event").slice(0, 3).map(postHTML).join("")}</div>`;
   };
 

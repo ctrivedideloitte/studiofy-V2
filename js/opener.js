@@ -10,7 +10,7 @@
   if (body.dataset.page !== "home") return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const SF = window.SF || {}, summit = SF.summit || { city: "Hyderabad", when: "End of January" };
-  const LOGO = "assets/logo-word-black.png?v=3";
+  const LOGO = "assets/logo-word-black.png?v=4";
 
   const el = document.createElement("div");
   el.id = "opener"; el.setAttribute("aria-hidden", "true");
@@ -27,18 +27,33 @@
   /* as in the Figma frame (14:27): the summit leads, set larger (20px bold over the city), then "One team. / One creative practice." with the second line bold.
      The summit is what sits dead centre once the word has shrunk into it. */
   /* the &more band: its mark, the summit name in spaced capitals, a rule, the dates and the city; then the team line */
-  const unitHTML = () => `<div class="op-unit"><div class="op-col op-in op-logo op-sum"><img class="op-amp op-sf" src="assets/logo-word-black.png" alt="Studiofy"></div><div class="op-col op-in op-team"><span>One team.</span><b>One creative practice.</b></div></div>`;
+  /* the strip mixes the three marks at random: the &more summit tag, the Studiofy wordmark, each followed by the team line */
+  const roll = t => `<span class="op-roll"><span>${t}</span><span aria-hidden="true">${t}</span></span>`;
+  const BRANDS = [
+    () => `<div class="op-col op-in op-logo op-sum op-am"><img class="op-amp" src="assets/andmore/logo-black.png" alt="&amp;more"><span class="op-sumt"><b>${roll("Experience Summit")}</b><span>${roll(`${summit.when} · ${summit.city}`)}</span></span></div>`,
+    () => `<div class="op-col op-in op-logo op-sum op-sfl"><img class="op-amp op-sf" src="${LOGO}" alt="Studiofy"></div>`
+  ];
+  const TEAM = `<div class="op-col op-in op-team"><span>${roll("One team.")}</span><b>${roll("One creative practice.")}</b></div>`;
+  let seq = [];
+  const unitHTML = i => `<div class="op-unit">${BRANDS[seq[i % seq.length]]()}${TEAM}</div>`;
 
-  /* lay the line out: enough units to cover the screen twice, so it can loop */
-  let introOn = false, groupW = 0, x = 0, speed = 0, running = false, last = 0;
+  /* lay the line out: a random run of units that covers the screen, laid twice so it can loop */
+  let introOn = false, groupW = 0, x = 0, speed = 0, running = false, last = 0, want = 78;
   function build() {
-    track.innerHTML = unitHTML();
-    const uw = track.firstElementChild.getBoundingClientRect().width || 600;
-    const k = Math.max(3, Math.ceil(innerWidth / uw) + 2);
-    track.innerHTML = unitHTML().repeat(k * 2);
-    groupW = uw * k;
+    seq = [0, 1];
+    track.innerHTML = unitHTML(0) + unitHTML(1);
+    const uw = (track.scrollWidth / 2) || 600;
+    const k = Math.max(4, Math.ceil(innerWidth / uw) + 2);
+    seq = []; for (let i = 0; i < k; i++) seq.push(i % 2 ? (Math.random() < 0.5 ? 1 : 0) : (seq[i - 1] === 1 ? 0 : Math.random() < 0.5 ? 0 : 1));
+    if (!seq.includes(0)) seq[0] = 0; if (!seq.includes(1)) seq[1] = 1;
+    let html = ""; for (let i = 0; i < k * 2; i++) html += unitHTML(i);
+    track.innerHTML = html;
+    groupW = track.children[k].offsetLeft - track.children[0].offsetLeft;
     return k;
   }
+  /* hover: the line eases to a stop, and the words under the pointer roll over (after boc.studio) */
+  el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") want = 0; });
+  el.addEventListener("pointerleave", () => { want = 78; });
   function centerOn(unitIndex) {                                      // put this unit's first line dead centre (the strip carries no wordmark)
     const logo = track.children[unitIndex].querySelector(".op-logo");
     const lx = logo.offsetLeft + track.children[unitIndex].offsetLeft + logo.offsetWidth / 2;
@@ -50,7 +65,7 @@
   function loop(t) {
     if (!running) return;
     const dt = last ? Math.min(64, t - last) : 16; last = t;
-    speed += (78 - speed) * 0.04;                                    // eases up to ~78px a second
+    speed += (want - speed) * 0.05;                                   // eases up to ~78px a second, or down to a stop on hover
     x -= speed * dt / 1000; place();
     requestAnimationFrame(loop);
   }

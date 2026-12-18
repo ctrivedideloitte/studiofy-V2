@@ -77,10 +77,14 @@
     }
     const i = F.indexOf(f);
     /* the work fold: once its own scroll is done, the wheel turns the deck of case studies, card by card, before the page moves on */
-    const fan = window.__sfFan;
-    if (fan && fan.sec && Math.abs(fan.sec.getBoundingClientRect().top + scrollY - f.top) < 4 && y >= f.end - 1) {
-      if (dir > 0 && fan.pos() < fan.n - 1 - 0.02) { fan.turn(dy); edgeKey = ""; return; }
-      if (dir < 0 && fan.pos() > 0.02 && fan.pos() <= fan.n - 1 + 0.02) { fan.turn(dy); edgeKey = ""; return; }
+    /* the work fold no longer takes the wheel: its cards run on their own and the page scrolls on */
+    /* the numbers fold: every fresh swipe moves exactly one number on (or back); the swipe's tail does nothing */
+    const st = window.__sfStat;
+    if (st && st.sec && Math.abs(st.sec.getBoundingClientRect().top + scrollY - f.top) < 4) {
+      const S = st.stops(); let k = 0; S.forEach((v, j) => { if (Math.abs(v - y) < Math.abs(S[k] - y)) k = j; });
+      const nk = k + (dir > 0 ? 1 : -1);
+      if (nk >= 0 && nk < S.length) { if (fresh) { edgeKey = ""; jump(S[nk]); } return; }
+      if (y < S[0] - 2 && dir > 0) { if (fresh) jump(S[0]); return; }
     }
     const atEnd = dir > 0 && y >= f.end - 1, atStart = dir < 0 && y <= f.top + 1;
     if (atEnd || atStart) {

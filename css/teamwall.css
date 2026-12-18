@@ -99,3 +99,8 @@
 .tw-sticky.is-explore .tw-card:hover .tw-back, .tw-card.flip .tw-back { transform: perspective(900px) rotateY(0deg); }
 .tw-sticky.is-explore .tw-card:hover .tw-lab, .tw-card.flip .tw-lab { opacity: 0 !important; }
 @media (prefers-reduced-motion: reduce) { .tw-ph, .tw-back { transition: none; } }
+
+/* the back takes its studio's colour; on a light colour the text goes dark */
+.tw-back { box-shadow: none; }
+.tw-back.is-light p { color: #0b0b0a; }
+.tw-back.is-light p span { opacity: 0.7; }

@@ -130,7 +130,12 @@
     addEventListener("resize", () => { unit(); if (el.offsetParent !== null) paint(cur); });
     /* the wheel only turns the deck while the pointer is on a card; anywhere else it is left alone, so the page scrolls on down */
     const stage = $(".fan-stage", el);
+    /* the cards run on their own, round and round, while the section is on screen; the wheel always scrolls the page */
+    { let on = false, lt = 0; const SPEED = 0.28;   // cards a second
+      new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) { lt = 0; requestAnimationFrame(drift); } }).observe(el);
+      function drift(t) { if (!on) return; const dt = lt ? Math.min(0.05, (t - lt) / 1000) : 0; lt = t; if (!reduce) { tgt += SPEED * dt; cur = tgt; paint(cur); } requestAnimationFrame(drift); } }
     stage.addEventListener("wheel", e => {
+      return;
       if (!e.target.closest(".fan-card") || !live() || e.ctrlKey) return;
       const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY, k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
       e.preventDefault();

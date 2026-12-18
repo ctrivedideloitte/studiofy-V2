@@ -1239,7 +1239,7 @@ html.embed .header, html.embed .mobile-menu, html.embed .skip, html.embed .reel-
 .sc-glogo { position: absolute; left: 50%; top: 32%; width: 62%; height: auto; transform: translate(-50%, -50%); pointer-events: none; user-select: none; }
 
 /* the wordmark is centred in the closing frame and takes the brand green (the white PNG is used as a mask) */
-.sc-glogo { top: 50%; width: 62%; aspect-ratio: 1249 / 331; background: var(--lime); -webkit-mask: url(../assets/logo-word-white.png?v=3) center / contain no-repeat; mask: url(../assets/logo-word-white.png?v=3) center / contain no-repeat; }
+.sc-glogo { top: 50%; width: 62%; aspect-ratio: 505 / 128; background: var(--lime); -webkit-mask: url(../assets/logo-word-white.png?v=4) center / contain no-repeat; mask: url(../assets/logo-word-white.png?v=4) center / contain no-repeat; }
 .sc-glab { bottom: 16%; } .sc-gnote { bottom: 8%; }
 
 /* the studios at work: the card being edited takes the colour and name of the studio that is on it */
@@ -1308,3 +1308,7 @@ html.embed .header, html.embed .mobile-menu, html.embed .skip, html.embed .reel-
 .astc.pinned .astc-track { overflow: hidden; scroll-snap-type: none; flex: none; }
 .astc.pinned .ast-photos { height: min(calc(100svh - 210px), 760px); min-height: 0; }
 .astc.pinned .astc-bar { margin-bottom: 18px; }
+
+/* numbers: "The studio," on one line, "counted." under it; the year note small in the bottom-right corner */
+.stat-title { max-width: 12ch; }
+.stat-when { position: absolute; right: clamp(20px, 3vw, 44px); bottom: clamp(16px, 2.4vh, 28px); margin: 0; font-size: 12px; letter-spacing: 0.01em; color: rgba(11, 11, 10, 0.55); z-index: 3; pointer-events: none; }

@@ -123,10 +123,12 @@
   }
   /* Pune's people wear the Wada pattern */
   /* the back of every card: hover (or tap) turns the photo over to show the person's studio */
+  /* one colour per studio on the back (Pune is the Wada green); [colour, 1 = light colour so the logo and text go black] */
+  const TONES = { pune: ["#1f6b45", 0], mumbai: ["#d9482b", 0], hyderabad: ["#5b3a9e", 0], bengaluru: ["#e8b923", 1], chennai: ["#0f5e9c", 0], kolkata: ["#a51d36", 0], gurugram: ["#127a73", 0] };
   { const LGB = (window.SF && SF.logos) || {};
     cards.forEach(c => {
-      const st = studios[c.city] || {}, logo = LGB[st.slug] ? LGB[st.slug].replace("-k.png", ".png") : "";
-      c.el.insertAdjacentHTML("beforeend", `<div class="tw-back" aria-hidden="true">${logo ? `<img src="${logo}" alt="" loading="lazy" decoding="async">` : ""}<p><b>${nameOf(c.i)}</b><span>${st.name || ""}</span></p></div>`);
+      const st = studios[c.city] || {}, tone = TONES[st.slug] || ["#1c1c1a", 0], logo = LGB[st.slug] ? (tone[1] ? LGB[st.slug] : LGB[st.slug].replace("-k.png", ".png")) : "";
+      c.el.insertAdjacentHTML("beforeend", `<div class="tw-back${tone[1] ? " is-light" : ""}" style="background:${tone[0]}" aria-hidden="true">${logo ? `<img src="${logo}" alt="" loading="lazy" decoding="async">` : ""}<p><b>${nameOf(c.i)}</b><span>${st.name || ""}</span></p></div>`);
       if (coarse) c.el.addEventListener("click", () => { const on = !c.el.classList.contains("flip"); cards.forEach(o => o.el.classList.remove("flip")); c.el.classList.toggle("flip", on); });
     }); }
   /* Mix / Sort. Sorted, every card flies to its studio's column; the wall stops drifting and cannot be dragged until it is mixed again. */
