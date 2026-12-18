@@ -10,12 +10,15 @@
   if (body.dataset.page !== "home") return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const SF = window.SF || {}, summit = SF.summit || { city: "Hyderabad", when: "End of January" };
-  const LOGO = "assets/logo-word-black.png?v=4";
+  const LOGO = "assets/logo-word-black.svg?v=1";
 
   const el = document.createElement("div");
   el.id = "opener"; el.setAttribute("aria-hidden", "true");
   const word = document.createElement("div"); word.className = "op-word";
-  word.innerHTML = [...((window.SF_CONTENT && SF_CONTENT.hero && SF_CONTENT.hero.word) || "Studiofy")].map(ch => `<span>${ch === " " ? "&nbsp;" : ch}</span>`).join("");
+  /* the Studiofy logo itself types in, letter by letter (after boc.studio): one copy of the logo per letter, each clipped to its letter */
+  const CUTS = [0, 13, 24.75, 39.3, 54.2, 59.2, 74, 85.54, 100];
+  word.innerHTML = CUTS.slice(1).map((c, i) => `<span style="clip-path:inset(-10% ${(100 - c).toFixed(2)}% -10% ${CUTS[i]}%)"><img src="assets/logo-word-black.svg?v=1" alt=""></span>`).join("");
+  word.setAttribute("aria-label", "Studiofy");
   const track = document.createElement("div"); track.className = "op-track";
   const links = [["about.html", "About"], ["work.html", "Work"], ["service-catalogue.html", "Service catalogue"], ["skills.html", "Crafts"], ["news.html", "News & events"]];
   const bar = document.createElement("div"); bar.className = "op-bar";
@@ -30,8 +33,8 @@
   /* the strip mixes the three marks at random: the &more summit tag, the Studiofy wordmark, each followed by the team line */
   const roll = t => `<span class="op-roll"><span>${t}</span><span aria-hidden="true">${t}</span></span>`;
   const BRANDS = [
-    () => `<div class="op-col op-in op-logo op-sum op-am"><img class="op-amp" src="assets/andmore/logo-black.png" alt="&amp;more"><span class="op-sumt"><b>${roll("Experience Summit")}</b><span>${roll(`${summit.when} · ${summit.city}`)}</span></span></div>`,
-    () => `<div class="op-col op-in op-logo op-sum op-sfl"><img class="op-amp op-sf" src="${LOGO}" alt="Studiofy"></div>`
+    () => `<div class="op-col op-in op-logo op-sum op-am"><img class="op-amp" src="assets/andmore/logo-black.png" alt="&amp;more" width="21" height="30"><span class="op-sumt"><b>${roll("Experience Summit")}</b><span>${roll(`${summit.when} · ${summit.city}`)}</span></span></div>`,
+    () => `<div class="op-col op-in op-logo op-sum op-sfl"><img class="op-amp op-sf" src="${LOGO}" alt="Studiofy" width="79" height="20"></div>`
   ];
   const TEAM = `<div class="op-col op-in op-team"><span>${roll("One team.")}</span><b>${roll("One creative practice.")}</b></div>`;
   let seq = [];
@@ -45,18 +48,15 @@
     const uw = (track.scrollWidth / 2) || 600;
     const k = Math.max(4, Math.ceil(innerWidth / uw) + 2);
     seq = []; for (let i = 0; i < k; i++) seq.push(i % 2 ? (Math.random() < 0.5 ? 1 : 0) : (seq[i - 1] === 1 ? 0 : Math.random() < 0.5 ? 0 : 1));
-    if (!seq.includes(0)) seq[0] = 0; if (!seq.includes(1)) seq[1] = 1;
+    if (!seq.includes(0)) seq[0] = 0; seq[Math.floor(k / 2)] = 1; if (Math.floor(k / 2) + 1 < k) seq[Math.floor(k / 2) + 1] = 0;   // the middle unit is Studiofy: the big logo lands on it
     let html = ""; for (let i = 0; i < k * 2; i++) html += unitHTML(i);
     track.innerHTML = html;
     groupW = track.children[k].offsetLeft - track.children[0].offsetLeft;
     return k;
   }
-  /* hover: the line eases to a stop, and the words under the pointer roll over (after boc.studio) */
-  el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") want = 0; });
-  el.addEventListener("pointerleave", () => { want = 78; });
-  function centerOn(unitIndex) {                                      // put this unit's first line dead centre (the strip carries no wordmark)
+    function centerOn(unitIndex) {                                      // put this unit's first line dead centre (the strip carries no wordmark)
     const logo = track.children[unitIndex].querySelector(".op-logo");
-    const lx = logo.offsetLeft + track.children[unitIndex].offsetLeft + logo.offsetWidth / 2;
+    const lx = logo.offsetLeft + logo.offsetWidth / 2;   // offsetLeft is already measured from the track
     x = innerWidth / 2 - lx;
     place();
     return logo;
@@ -113,14 +113,16 @@
     const k = build(), center = centerOn(Math.floor(k / 2));
     const letters = [...word.children];
     const at = (ms, fn) => setTimeout(fn, ms);
-    /* 1. type in */
-    letters.forEach((im, i) => at(300 + i * 60, () => im.classList.add("on")));
+    /* 1. the logo types in, one letter after another */
+    letters.forEach((im, i) => at(300 + i * 95, () => im.classList.add("on")));
     /* 2. shrink into the summit tag */
     at(1500, () => {
+      /* 2. the big logo shrinks onto the small Studiofy logo in the middle of the strip, and becomes it */
+      const tg = center.querySelector("img"), tr = tg.getBoundingClientRect(), wr = word.getBoundingClientRect();
+      const sc = tr.width / wr.width, dx = tr.left + tr.width / 2 - (wr.left + wr.width / 2), dy = tr.top + tr.height / 2 - (wr.top + wr.height / 2);
       word.classList.add("shrink");
-      word.style.transition = "transform 650ms cubic-bezier(0.76,0,0.24,1), opacity 450ms linear 200ms";
-      word.style.transform = "translate(-50%,-50%) scale(0.12)";
-      word.style.opacity = "0";
+      word.style.transition = "transform 650ms cubic-bezier(0.76,0,0.24,1)";
+      word.style.transform = `translate(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px)) scale(${sc.toFixed(4)})`;
     });
     /* 3. the line fills in, outward from the summit tag */
     at(2150, () => {
