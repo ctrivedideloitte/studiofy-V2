@@ -1,9 +1,9 @@
 /* Studiofy content. Written by the editor at /admin (and by cms/scan.js). Every page reads its words from here.
    Hand edits are fine: what follows the equals sign must stay valid JSON. */
 window.SF_CONTENT = {
- "version": 3,
- "updated": "2026-12-18T15:59:10.469Z",
- "by": "Chitransh Trivedi",
+ "version": 4,
+ "updated": "2026-12-18T20:20:11.003Z",
+ "by": "DesignerList_2026_12.xlsx import",
  "hero": {
   "word": "Studiofy"
  },
@@ -2115,362 +2115,1227 @@ window.SF_CONTENT = {
  ],
  "team": [
   {
-   "name": "Aarav Kulkarni",
-   "studio": "mumbai",
-   "photo": ""
-  },
-  {
-   "name": "Diya Banerjee",
-   "studio": "pune",
-   "photo": ""
-  },
-  {
-   "name": "Kabir Kapoor",
-   "studio": "hyderabad",
-   "photo": ""
-  },
-  {
-   "name": "Meera Deshmukh",
+   "name": "Aashna Walia",
    "studio": "bengaluru",
    "photo": ""
   },
   {
-   "name": "Rohan Joshi",
+   "name": "Aayar Krishna",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Abhilash Mahapatra",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Adithya Nair",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Adithyanand MS",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Aditya Ramvarzi",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Akanksha Satpathy",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Akash Hirosh",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Amani Gangisetty",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Anant Kaur",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Anjali Goel",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Anwesha Mukherjee",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Archit Dhupia",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Atish Ray",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Ayushi Sihorkar",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Bharat Manoj",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Chetan Hiremath",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Chethna Sreenivasan",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Deepankar Gupta",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Devesh Verma",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Devika Varma",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Esha Bhanawat",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Falguni Chandrashekhar",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Gourab Mondal",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Harish Joshi",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Harshita Gulia",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Hema V",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Ipsita Roy",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Keith Nelthropp",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Kritik Shivanshu",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Maanas Singh",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Malavika Mohan",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Mano SG",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Medhika",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Meghana Kumar",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Mehak Mandhana",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Parishmita Ghosh",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Prahlad Reddy",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Pratham Charlu",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Priyal Gupta",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Raj Kiran",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Reba Parel",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Rehana Naziruddin",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Sabarish",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Sachin Rex",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Sahana Ramprasad",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Saurav Maitra",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Sayanee Halder",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Sehej Pahujaa",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Shahabas Poozhithara",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Sharmila Malladi",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Shirin Binesh",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Shreya Shree",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Shreya Solleti",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Shreyanvitha Shashidhar",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Shweta Rashinkar",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Shyam Prasanth",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Sri KN",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Vignesh V",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Yuvika Rathore",
+   "studio": "bengaluru",
+   "photo": ""
+  },
+  {
+   "name": "Aashika K",
    "studio": "chennai",
    "photo": ""
   },
   {
-   "name": "Ananya Sharma",
-   "studio": "kolkata",
+   "name": "Anbunila",
+   "studio": "chennai",
    "photo": ""
   },
   {
-   "name": "Vikram Nair",
+   "name": "Ashwin Kumarasamy",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Dhanalakshmi Selvam",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Heera SV",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Jayavarshaa SV",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Kavin",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Manoj Subramanian",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Michael Barath",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Rachita Khatavkar",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Ashwin S",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Vimal Kishore",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Vishal NS",
+   "studio": "chennai",
+   "photo": ""
+  },
+  {
+   "name": "Aashna Gupta",
    "studio": "gurugram",
    "photo": ""
   },
   {
-   "name": "Ishita Pillai",
-   "studio": "mumbai",
-   "photo": ""
-  },
-  {
-   "name": "Arjun Reddy",
-   "studio": "pune",
-   "photo": ""
-  },
-  {
-   "name": "Sneha Rao",
-   "studio": "hyderabad",
-   "photo": ""
-  },
-  {
-   "name": "Nikhil Iyer",
-   "studio": "bengaluru",
-   "photo": ""
-  },
-  {
-   "name": "Pooja Mehta",
-   "studio": "chennai",
-   "photo": ""
-  },
-  {
-   "name": "Rahul Kulkarni",
-   "studio": "kolkata",
-   "photo": ""
-  },
-  {
-   "name": "Tanvi Banerjee",
+   "name": "Adarsh Kumar",
    "studio": "gurugram",
    "photo": ""
   },
   {
-   "name": "Siddharth Kapoor",
-   "studio": "mumbai",
-   "photo": ""
-  },
-  {
-   "name": "Kavya Deshmukh",
-   "studio": "pune",
-   "photo": ""
-  },
-  {
-   "name": "Aditya Joshi",
-   "studio": "hyderabad",
-   "photo": ""
-  },
-  {
-   "name": "Neha Sharma",
-   "studio": "bengaluru",
-   "photo": ""
-  },
-  {
-   "name": "Karan Nair",
-   "studio": "chennai",
-   "photo": ""
-  },
-  {
-   "name": "Riya Pillai",
-   "studio": "kolkata",
-   "photo": ""
-  },
-  {
-   "name": "Manish Reddy",
+   "name": "Aditya Singh",
    "studio": "gurugram",
    "photo": ""
   },
   {
-   "name": "Shreya Rao",
-   "studio": "mumbai",
-   "photo": ""
-  },
-  {
-   "name": "Varun Iyer",
-   "studio": "pune",
-   "photo": ""
-  },
-  {
-   "name": "Aisha Mehta",
-   "studio": "hyderabad",
-   "photo": ""
-  },
-  {
-   "name": "Aarav Deshmukh",
-   "studio": "bengaluru",
-   "photo": ""
-  },
-  {
-   "name": "Diya Joshi",
-   "studio": "chennai",
-   "photo": ""
-  },
-  {
-   "name": "Kabir Sharma",
-   "studio": "kolkata",
-   "photo": ""
-  },
-  {
-   "name": "Meera Nair",
+   "name": "Adya Saha",
    "studio": "gurugram",
    "photo": ""
   },
   {
-   "name": "Rohan Pillai",
-   "studio": "mumbai",
+   "name": "Amrita Singh",
+   "studio": "gurugram",
    "photo": ""
   },
   {
-   "name": "Ananya Reddy",
-   "studio": "pune",
+   "name": "Anisha Gupta",
+   "studio": "gurugram",
    "photo": ""
   },
   {
-   "name": "Vikram Rao",
+   "name": "Anmol Ratan",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Aryan Yadav",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Ashveen Kaur",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Deepanshi Wahal",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Hemant Singh",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Ishita Karwal",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Ishtpreet Sodhi",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Khyati Jain",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Kshitij Rajpal",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Lakshay Jain",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Lalit Arya",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Lavanya Bhatt",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Mallika Johari",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Manish Tomar",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Mohammad Asif",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Naman Malik",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Neha Bharti",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Niharika Sharma",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Nishtha Batra",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Parul Gupta",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Prachi Goel",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Prakhar Agrawal",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Rashmi Singh",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Rohan Vyas",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Saachi Merwah",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Sachin Kumaar",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Sambhav Jain",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Sarthak Sharma",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Shivangi Singh",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Shubho Bose",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Sid Reddy",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Smruti Raushan",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Srishti Deou",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Tanvi Bhushan",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Veda Pandya",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Vidhu Saxena",
+   "studio": "gurugram",
+   "photo": ""
+  },
+  {
+   "name": "Amit Sharma",
    "studio": "hyderabad",
    "photo": ""
   },
   {
-   "name": "Ishita Iyer",
-   "studio": "bengaluru",
+   "name": "Anshika Gupta",
+   "studio": "hyderabad",
    "photo": ""
   },
   {
-   "name": "Arjun Mehta",
-   "studio": "chennai",
+   "name": "Anukriti Srivastava",
+   "studio": "hyderabad",
    "photo": ""
   },
   {
-   "name": "Sneha Kulkarni",
+   "name": "Bhagyashree Khinnavar",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Bhumika",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Dakshaini",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Danthuluri Raju",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Debdatta Maitra",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Eapen George",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Jetin Reddy",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Karthik Thota",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Manish Kumar",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Manisha Mandal",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Mayaank Sah",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Mihika Relekar",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Karthik",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Nandini Haria",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Niharika Handa",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Pradhiksha",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Pravanth Kumar",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Riddhima Sharma",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Sanika Awati",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Saransh Chauhan",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Shreyas",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Sneha Iyer",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Srismrithi Nampally",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Surya Meduri",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Teesha Madan",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Tushita Bhatia",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Zahra Munshi",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Zoya Faisal",
+   "studio": "hyderabad",
+   "photo": ""
+  },
+  {
+   "name": "Arup Karmakar",
    "studio": "kolkata",
    "photo": ""
   },
   {
-   "name": "Nikhil Banerjee",
+   "name": "Ayushman Chowdhury",
+   "studio": "kolkata",
+   "photo": ""
+  },
+  {
+   "name": "Aachal Khetan",
    "studio": "mumbai",
    "photo": ""
   },
   {
-   "name": "Pooja Kapoor",
-   "studio": "pune",
-   "photo": ""
-  },
-  {
-   "name": "Rahul Deshmukh",
-   "studio": "hyderabad",
-   "photo": ""
-  },
-  {
-   "name": "Tanvi Joshi",
-   "studio": "bengaluru",
-   "photo": ""
-  },
-  {
-   "name": "Siddharth Sharma",
-   "studio": "chennai",
-   "photo": ""
-  },
-  {
-   "name": "Kavya Nair",
+   "name": "Abhijeet Rege",
    "studio": "mumbai",
    "photo": ""
   },
   {
-   "name": "Aditya Pillai",
-   "studio": "pune",
-   "photo": ""
-  },
-  {
-   "name": "Neha Reddy",
-   "studio": "hyderabad",
-   "photo": ""
-  },
-  {
-   "name": "Karan Rao",
-   "studio": "bengaluru",
-   "photo": ""
-  },
-  {
-   "name": "Riya Iyer",
-   "studio": "chennai",
-   "photo": ""
-  },
-  {
-   "name": "Manish Mehta",
+   "name": "Adwait Gharat",
    "studio": "mumbai",
    "photo": ""
   },
   {
-   "name": "Shreya Kulkarni",
-   "studio": "pune",
-   "photo": ""
-  },
-  {
-   "name": "Varun Banerjee",
-   "studio": "hyderabad",
-   "photo": ""
-  },
-  {
-   "name": "Aisha Kapoor",
-   "studio": "bengaluru",
-   "photo": ""
-  },
-  {
-   "name": "Aarav Nair",
-   "studio": "chennai",
-   "photo": ""
-  },
-  {
-   "name": "Diya Pillai",
+   "name": "Amit Jangid",
    "studio": "mumbai",
    "photo": ""
   },
   {
-   "name": "Kabir Reddy",
-   "studio": "pune",
-   "photo": ""
-  },
-  {
-   "name": "Meera Rao",
-   "studio": "hyderabad",
-   "photo": ""
-  },
-  {
-   "name": "Rohan Iyer",
-   "studio": "bengaluru",
-   "photo": ""
-  },
-  {
-   "name": "Ananya Mehta",
+   "name": "Anjali Bhati",
    "studio": "mumbai",
    "photo": ""
   },
   {
-   "name": "Vikram Kulkarni",
-   "studio": "pune",
-   "photo": ""
-  },
-  {
-   "name": "Ishita Banerjee",
-   "studio": "hyderabad",
-   "photo": ""
-  },
-  {
-   "name": "Arjun Kapoor",
-   "studio": "bengaluru",
-   "photo": ""
-  },
-  {
-   "name": "Sneha Deshmukh",
+   "name": "Ankita Soumya",
    "studio": "mumbai",
    "photo": ""
   },
   {
-   "name": "Nikhil Joshi",
-   "studio": "pune",
-   "photo": ""
-  },
-  {
-   "name": "Pooja Sharma",
-   "studio": "hyderabad",
-   "photo": ""
-  },
-  {
-   "name": "Rahul Nair",
-   "studio": "bengaluru",
-   "photo": ""
-  },
-  {
-   "name": "Tanvi Pillai",
+   "name": "Anuradha Bhosale",
    "studio": "mumbai",
    "photo": ""
   },
   {
-   "name": "Siddharth Reddy",
+   "name": "Daniel Cardoz",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Daryil Lobo",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Dhvani Timbadia",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Diya Bhandari",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Hasika Tejwani",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Janhavi Parab",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Jash Mehta",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Kajal Saglani",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Koshy Oommen",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Kriti Arora",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Maithili Mankar",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Mihir Mehta",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Mrudul Saitavdekar",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Nikita Gupta",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Nimay Ingale",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Niti Shah",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Nirmalkumar Patel",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Prajna Raghuveer",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Prashita Gupta",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Pratik Raul",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Prerna Ambasta",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Priyanka Rajwade",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Purbayan Roy",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Raji Keluskar",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Ramya Bhaiya",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Rati Ghosh",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Ravikant Joshi",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Rhea Barretto",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Rhea Joseph",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Sanjana Banerjee",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Shambhavi Budholiya",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Shraddha Vassa",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Shristi Poddar",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Simran Kejriwal",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Snehal Agare",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Tanaya Kadam",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Tanya Papneja",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Tanya Singh",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Tanya Swaminathan",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Vaishnavi Rajhans",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Vidhi Vora",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Viplav Mane",
+   "studio": "mumbai",
+   "photo": ""
+  },
+  {
+   "name": "Abhijeet Bhalgat",
    "studio": "pune",
    "photo": ""
   },
   {
-   "name": "Kavya Rao",
-   "studio": "bengaluru",
-   "photo": ""
-  },
-  {
-   "name": "Aditya Iyer",
+   "name": "Ananya Agarwal",
    "studio": "pune",
    "photo": ""
   },
   {
-   "name": "Neha Mehta",
-   "studio": "bengaluru",
-   "photo": ""
-  },
-  {
-   "name": "Karan Kulkarni",
+   "name": "Aniket Kakade",
    "studio": "pune",
    "photo": ""
   },
   {
-   "name": "Riya Banerjee",
-   "studio": "bengaluru",
-   "photo": ""
-  },
-  {
-   "name": "Manish Kapoor",
+   "name": "Anjali Lalwani",
    "studio": "pune",
    "photo": ""
   },
   {
-   "name": "Shreya Deshmukh",
-   "studio": "bengaluru",
-   "photo": ""
-  },
-  {
-   "name": "Varun Joshi",
+   "name": "Anjali Bhagwani",
    "studio": "pune",
    "photo": ""
   },
   {
-   "name": "Aisha Sharma",
+   "name": "Anurag Chakraborty",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Anwesha Das",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Arushi Patni",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Atharva Bengeri",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Chitransh Trivedi",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Diksha Khetan",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Dipsy Kamdar",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Geetanjali Singh",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Harshal Vavale",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Hozefa Matiwala",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Kunal Jagtap",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Kushal Asbe",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Manthana Nichani",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Mihir Shah",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Nandini Chaudhary",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Nav Rajpurohit",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Nayan Nayak",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Palak Jhaveri",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Parikshit Punekar",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Payal Rathod",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Rachana Parhe",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Rishi Potdar",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Rugwed Jadhav",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Rutuja Bhansali",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Sahil Bagade",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Sakina Kathawala",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Savni Mahatme",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Shailesh Chaudhari",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Shobhana Ujjwal",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Shreyas Kulkarni",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Shubhangi Metkar",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Siddhant Bhatnagar",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Siddhi Thakur",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Soham Fadnavis",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Srishti Kaushal",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Swetash Naik",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Tanisha Waykar",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Tara Nair",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Tejal Firodiya",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Varnit Dhodi",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Vidisha Tripathi",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Vivek Majumdar",
+   "studio": "pune",
+   "photo": ""
+  },
+  {
+   "name": "Zakiya Shaikh",
    "studio": "pune",
    "photo": ""
   }
