@@ -20,6 +20,7 @@
       blocks: [
         ["hero", "Opening word", "The word that types itself on the lime screen when the site first opens."],
         ["data.stats", "The studio, counted", "The big numbers on the home page."],
+        ["data.statsNote", "Numbers note", "One line under the numbers, e.g. which year they are for."],
         ["data.moves", "The four moves", "Listen, Frame, Make, Prove: the steps along the bottom of the second fold."],
         ["data.capabilities", "Capabilities", "The tiles in the capabilities grid."],
         ["data.capSpecs", "Capability details", "What you get and how long, for each capability (same order as above)."],

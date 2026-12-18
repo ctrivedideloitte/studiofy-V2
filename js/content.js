@@ -1,43 +1,38 @@
 /* Studiofy content. Written by the editor at /admin (and by cms/scan.js). Every page reads its words from here.
    Hand edits are fine: what follows the equals sign must stay valid JSON. */
 window.SF_CONTENT = {
- "version": 4,
- "updated": "2026-12-18T20:20:11.003Z",
- "by": "DesignerList_2026_12.xlsx import",
+ "version": 5,
+ "updated": "2026-12-18T20:59:28.839Z",
+ "by": "2026 numbers update",
  "hero": {
   "word": "Studiofy"
  },
  "data": {
   "glance": [
    [
-    "250+",
-    "designers",
+    "416K",
+    "design hours in 2026",
     "lime"
+   ],
+   [
+    "247",
+    "designers",
+    "cyan"
    ],
    [
     "160",
-    "clients in 2026",
-    "cyan"
-   ],
-   [
-    "200+",
-    "active engagements",
+    "unique clients served in 2026",
     "ink"
    ],
    [
-    "416,219",
-    "hours billed by designers in 2026",
+    "324",
+    "unique projects in 2026",
     "line"
    ],
    [
-    "14",
-    "industries",
+    "6",
+    "industries served",
     "cyan"
-   ],
-   [
-    "268",
-    "client proposals",
-    "lime"
    ],
    [
     "7",
@@ -1350,36 +1345,28 @@ window.SF_CONTENT = {
   ],
   "stats": [
    [
-    "250+",
+    "416K",
+    "design hours"
+   ],
+   [
+    "324",
+    "unique projects"
+   ],
+   [
+    "247",
     "designers"
    ],
    [
-    "416,219",
-    "hours billed by designers in 2026"
-   ],
-   [
-    "268",
-    "client proposals"
-   ],
-   [
-    "200+",
-    "active engagements"
-   ],
-   [
     "160",
-    "clients in 2026"
-   ],
-   [
-    "14",
-    "industries"
-   ],
-   [
-    "7",
-    "studios, one team"
+    "unique clients served"
    ],
    [
     "6",
-    "design skills"
+    "industries served"
+   ],
+   [
+    "7",
+    "studios"
    ]
   ],
   "summit": {
@@ -1409,7 +1396,8 @@ window.SF_CONTENT = {
     "One design system shared by fourteen product teams",
     "Mumbai studio"
    ]
-  ]
+  ],
+  "statsNote": "All figures are for 2026."
  },
  "about": {
   "story": [
@@ -3364,7 +3352,7 @@ window.SF_CONTENT = {
    },
    {
     "t": "The design studio inside Deloitte India. 250+ designers, doing it every day.",
-    "v": "The design studio inside Deloitte India. 250+ designers, doing it every day.",
+    "v": "The design studio inside Deloitte India. 247 designers, doing it every day.",
     "src": "app.js"
    },
    {
@@ -3724,7 +3712,7 @@ window.SF_CONTENT = {
    },
    {
     "t": "250+ designers",
-    "v": "250+ designers",
+    "v": "247 designers",
     "src": "teamwall.js"
    },
    {
@@ -3744,7 +3732,7 @@ window.SF_CONTENT = {
    },
    {
     "t": "250+ designers. A wall of portraits you can explore.",
-    "v": "250+ designers. A wall of portraits you can explore.",
+    "v": "247 designers. A wall of portraits you can explore.",
     "src": "teamwall.js"
    },
    {

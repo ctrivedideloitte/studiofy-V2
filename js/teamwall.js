@@ -66,6 +66,8 @@
   const FIRST = ["Aarav", "Diya", "Kabir", "Meera", "Rohan", "Ananya", "Vikram", "Ishita", "Arjun", "Sneha", "Nikhil", "Pooja", "Rahul", "Tanvi", "Siddharth", "Kavya", "Aditya", "Neha", "Karan", "Riya", "Manish", "Shreya", "Varun", "Aisha"];
   const LAST = ["Kulkarni", "Sharma", "Iyer", "Deshmukh", "Reddy", "Banerjee", "Nair", "Mehta", "Joshi", "Rao", "Kapoor", "Pillai"];
   const standIn = i => FIRST[i % FIRST.length] + " " + LAST[(i * 5 + Math.floor(i / FIRST.length) * 3) % LAST.length];
+  /* the designer count comes from the numbers edited at /admin ("247", or "250+") */
+  const DES = (() => { const st = ((window.SF && SF.stats) || []).find(x => /designer/i.test(x[1])); const v = st ? String(st[0]) : "250+"; return { n: parseInt(v.replace(/\D/g, ""), 10) || 250, plus: v.includes("+") }; })();
   /* the real roster, edited at /admin ("Designers"): [{ name, studio, photo }]. The wall has 72 seats; with a longer roster each visit shows a different 72. */
   const ROSTER = ((window.SF_CONTENT && SF_CONTENT.team) || []).filter(p => p && p.name && p.name.trim());
   const PICK = (() => { const ix = ROSTER.map((_, i) => i); if (ix.length > N) for (let i = ix.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ix[i], ix[j]] = [ix[j], ix[i]]; } return ix; })();
@@ -81,7 +83,7 @@
   host.innerHTML = `
     <div class="tw-field" aria-hidden="true"></div>
     <h2 class="tw-title"><span>People<i class="tw-dot">.</i></span></h2>
-    <div class="tw-num" aria-hidden="true"><div class="tw-n"><b>0</b><b>0</b><b>0</b><i>+</i></div><div class="tw-d">designers<i class="tw-dot">.</i></div></div>
+    <div class="tw-num" aria-hidden="true"><div class="tw-n"><b>0</b><b>0</b><b>0</b>${DES.plus ? "<i>+</i>" : ""}</div><div class="tw-d">designers<i class="tw-dot">.</i></div></div>
     <h2 class="tw-head" aria-hidden="true">250+ designers<i class="tw-dot">.</i></h2>
     <div class="tw-grps" aria-hidden="true"></div>
     <div class="tw-bar"><div class="tw-switch" role="group" aria-label="How the wall is arranged"><i class="tw-thumb" aria-hidden="true"></i><button type="button" data-m="mix" aria-pressed="true">Mix</button><button type="button" data-m="sort" aria-pressed="false">Sort</button></div></div>
@@ -270,7 +272,7 @@
 
     /* the number: counts up, holds, then the camera dives into its 0 */
     const nIn = ss(T.n0, T.n1, m), zk = ss(T.z0, T.z1, m), Z = Math.exp(Math.log(26) * zk * zk);
-    const count = Math.round(250 * ss(T.n0 - 0.02, T.n1 + 0.04, m)), s3 = String(count).padStart(3, "0");
+    const count = Math.round(DES.n * ss(T.n0 - 0.02, T.n1 + 0.04, m)), s3 = String(count).padStart(3, "0");
     digits.forEach((d, i) => { const ch = s3[i]; if (d.textContent !== ch) d.textContent = ch; });
     const nAlpha = nIn * (1 - ss(0.80, 0.92, m));
     num.style.opacity = nAlpha.toFixed(3);

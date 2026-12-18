@@ -354,8 +354,8 @@
   /* ---------- Numbers: a pinned scroll story. 240 dots (one per designer) regroup for each statistic ---------- */
   R.statStory = el => {
     /* the metrics come from SF.stats, shown from the largest number to the smallest; nothing about them is typed in here */
-    const parse = v => { const m = String(v).match(/^([\d,.]+)(.*)$/); const num = m ? parseFloat(m[1].replace(/,/g, "")) : 0; return { v: num, suf: m ? m[2] : "", comma: !!(m && m[1].includes(",")) }; };
-    const stats = [...SF.stats].map(x => ({ raw: x, ...parse(x[0]) })).sort((x, y) => y.v - x.v), n = stats.length;
+    const parse = v => { const m = String(v).match(/^([\d,.]+)\s*(.*)$/); const k = m && /^k/i.test(m[2]) ? 1e3 : m && /^m/i.test(m[2]) ? 1e6 : 1; const num = m ? parseFloat(m[1].replace(/,/g, "")) * k : 0; return { v: num, suf: m ? m[2] : "", comma: !!(m && m[1].includes(",")) }; };
+    const stats = [...SF.stats].map(x => ({ raw: x, ...parse(x[0]) })), n = stats.length;   // shown in the order set at /admin, ending on the studios before "1 connected studio"
     /* the closing stop: after the last metric the circles become one circle, and the answer is one connected studio (the number of cities comes from the studios list) */
     const cityWord = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][SF.studios.length] || String(SF.studios.length);
     const FIN = { num: "1", label: "connected studio", note: `Across ${cityWord} cities` }, U = n + 1;
@@ -364,7 +364,7 @@
     el.innerHTML = `
     <div class="stat-story" id="statStory" style="--n:${U}" data-view="dots">
       <div class="stat-sticky">
-        <div class="stat-head"><p class="stat-chip" aria-hidden="true"><i></i>The studio, counted</p><h2 class="stat-title split" aria-hidden="true">The studio, counted.</h2><p class="stat-sub" aria-hidden="true">Big enough to take on anything. Small enough to know who's on your project.</p></div>
+        <div class="stat-head"><p class="stat-chip" aria-hidden="true"><i></i>The studio, counted</p><h2 class="stat-title split" aria-hidden="true">The studio, counted.</h2><p class="stat-sub" aria-hidden="true">Big enough to take on anything. Small enough to know who's on your project.</p>${SF.statsNote ? `<p class="stat-when" style="margin-top:10px;font-size:0.9rem;opacity:.6">${esc(SF.statsNote)}</p>` : ""}</div>
         <div class="stat-readout" aria-hidden="true"><div class="stat-num" id="statNum">${esc(stats[0].raw[0])}</div><p class="stat-label" id="statLabel">${esc(stats[0].raw[1])}</p><p class="stat-note" id="statNote"></p></div>
         <div class="stat-ticks" aria-hidden="true">${stats.map((s, i) => `<button type="button" tabindex="-1" data-i="${i}" aria-label="Show: ${esc(s.raw[1])}"></button>`).join("")}<button type="button" tabindex="-1" data-i="${n}" aria-label="Show: ${esc(FIN.label)}"></button></div>
         <div class="stat-field"><canvas id="statCanvas" aria-hidden="true"></canvas></div>
@@ -385,7 +385,7 @@
     </div>
     <div class="stat-static">
       <h2 class="display" style="font-size:clamp(3rem,9vw,9.6rem)">The studio, counted.</h2>
-      <p class="lede" style="color:var(--ink);margin:18px 0 36px">Big enough to take on anything. Small enough to know who's on your project.</p>
+      <p class="lede" style="color:var(--ink);margin:18px 0 36px">Big enough to take on anything. Small enough to know who's on your project.</p>${SF.statsNote ? `<p class="stat-when" style="margin-top:10px;font-size:0.9rem;opacity:.6">${esc(SF.statsNote)}</p>` : ""}
       <div class="numgrid">${stats.map(s => `<div><div class="num">${esc(s.raw[0])}</div><p class="label">${esc(s.raw[1])}</p></div>`).join("")}<div><div class="num">${FIN.num}</div><p class="label">${esc(FIN.label)}. ${esc(FIN.note)}.</p></div></div>
     </div>`;
     if (reduce) return;
@@ -1340,7 +1340,7 @@
   const REEL_FRAMES = ["Every brief arrives messy.", ...SF.cases.map(c => c.title), "It leaves simple."];
   const REEL_PAL = [["#0b0b0a", "#c6f31e", "#2a2a26", "#f3f2ea"], ...SF.cases.map(c => c.pal), ["#c6f31e", "#0b0b0a", "#a8d312", "#f3f2ea"]];
   function makeReel(host, controls) {
-    host.innerHTML = `<video playsinline preload="auto" ${controls ? "controls" : "muted loop"} hidden></video><div class="reel-fallback"><div class="reel-art"></div><p class="reel-word"></p><p class="reel-note">Placeholder reel. Add <b>assets/showreel.mp4</b> and it plays here instead.</p><div class="reel-bar"><i></i></div></div>`;
+    host.innerHTML = `<video playsinline preload="${controls ? "none" : "metadata"}" ${controls ? "controls" : "muted loop"} hidden></video><div class="reel-fallback"><div class="reel-art"></div><p class="reel-word"></p><p class="reel-note">Placeholder reel. Add <b>assets/showreel.mp4</b> and it plays here instead.</p><div class="reel-bar"><i></i></div></div>`;
     const video = $("video", host), fb = $(".reel-fallback", host), artEl = $(".reel-art", host), word = $(".reel-word", host), bar = $(".reel-bar i", host);
     let timer = 0, idx = 0, live = false, wanted = false;
     video.muted = !controls; video.poster = "assets/showreel-poster.jpg";
@@ -1357,7 +1357,7 @@
   /* pinned chip + modal */
   document.body.insertAdjacentHTML("beforeend", `
     <button class="reel-chip ${page === "home" && !reduce ? "pre" : ""}" id="reelChip" aria-haspopup="dialog" aria-label="Play showreel">
-      <span class="reel-thumb" aria-hidden="true">${art("reelthumb", ["#151513", "#c6f31e", "#2a2a26", "#f3f2ea"], false)}<video class="reel-thumb-video" muted loop playsinline preload="auto" poster="assets/showreel-poster.jpg" hidden></video></span>
+      <span class="reel-thumb" aria-hidden="true">${art("reelthumb", ["#151513", "#c6f31e", "#2a2a26", "#f3f2ea"], false)}<video class="reel-thumb-video" muted loop playsinline preload="none" poster="assets/showreel-poster.jpg" hidden></video></span>
       <span class="reel-label"><span>Play showreel</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1h5v5M13 1 7.5 6.5M6 3H2a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8"/></svg></span>
     </button>
     <div class="reel-modal" id="reelModal" role="dialog" aria-modal="true" aria-label="Showreel" aria-hidden="true">
@@ -1370,7 +1370,7 @@
   window.__sfChipVideo = chipVideo;
   reelProbe.then(ok => {
     if (!ok) return;
-    chipVideo.muted = true; chipVideo.src = "assets/showreel-sm.mp4";   /* the corner chip is small, so it plays a small copy of the reel */
+    chipVideo.muted = true; chipVideo.src = "assets/showreel-thumb.mp4";   /* the corner chip is small, so it plays a small copy of the reel */
     chipVideo.addEventListener("loadeddata", () => { chipVideo.hidden = false; chip.classList.add("has-video"); if (!reduce) chipVideo.play().catch(() => {}); }, { once: true });
     chipVideo.load();
   });
