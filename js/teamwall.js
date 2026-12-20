@@ -61,7 +61,7 @@
     const c2 = sameNear(); if (c2 <= c) c = c2; else [seatOrder[i], seatOrder[j]] = [seatOrder[j], seatOrder[i]];
   }
 
-  const hintText = coarse ? "Drag sideways to explore." : "Drag to explore. Hover anyone to see them in colour.";
+  const hintText = "";   // 20 Dec: no hint lines on the wall
   /* stand-in names: replace from SF.team ([{ name, studio, photo }]) when the roster arrives */
   const FIRST = ["Aarav", "Diya", "Kabir", "Meera", "Rohan", "Ananya", "Vikram", "Ishita", "Arjun", "Sneha", "Nikhil", "Pooja", "Rahul", "Tanvi", "Siddharth", "Kavya", "Aditya", "Neha", "Karan", "Riya", "Manish", "Shreya", "Varun", "Aisha"];
   const LAST = ["Kulkarni", "Sharma", "Iyer", "Deshmukh", "Reddy", "Banerjee", "Nair", "Mehta", "Joshi", "Rao", "Kapoor", "Pillai"];
@@ -88,6 +88,7 @@
     <div class="tw-num" aria-hidden="true"><div class="tw-n"><b>0</b><b>0</b><b>0</b>${DES.plus ? "<i>+</i>" : ""}</div><div class="tw-d">designers<i class="tw-dot">.</i></div></div>
     <h2 class="tw-head" aria-hidden="true">250+ designers<i class="tw-dot">.</i></h2>
     <div class="tw-grps" aria-hidden="true"></div>
+    <div class="tw-rows" aria-label="Everyone, studio by studio"></div>
     <div class="tw-bar"><div class="tw-switch" role="group" aria-label="How the wall is arranged"><i class="tw-thumb" aria-hidden="true"></i><button type="button" data-m="mix" aria-pressed="true">Mix</button><button type="button" data-m="sort" aria-pressed="false">Sort</button></div></div>
     <p class="tw-cue" aria-hidden="true">Scroll to meet them</p>
     <p class="tw-hint" aria-hidden="true">${hintText}</p>
@@ -111,7 +112,7 @@
   });
 
   /* the studios: every card is dealt a city, in proportion to each studio's headcount (placeholder) */
-  const studios = ((window.SF && SF.studios) || []).map(s => ({ name: s.name, slug: s.slug, count: s.count || 1 }));
+  const studios = ((window.SF && SF.studios) || []).map(s => ({ name: s.name, slug: s.slug, city: s.city, count: s.count || 1 }));
   if (!studios.length) ["Mumbai", "Pune", "Hyderabad", "Bengaluru"].forEach(n => studios.push({ name: n, count: 1 }));
   {
     const tot = studios.reduce((a, c) => a + c.count, 0), q = studios.map(c => c.count / tot * N), n0 = q.map(Math.floor);
@@ -145,11 +146,33 @@
   sbtns.forEach(b => b.addEventListener("click", () => {
     const v = b.dataset.m === "sort"; if (v === sorted) return;
     sorted = v; sbtns.forEach(x => x.setAttribute("aria-pressed", String(x === b))); sw.classList.toggle("is-sort", v);
-    hint.textContent = v ? "Sorted by studio. Hover anyone to see them." : hintText;
+    host.classList.toggle("is-rows", v); if (v) rowsIn();
     vx = vy = 0; if (window.sfSound && sfSound.flip) sfSound.flip();
     if (reduce) sm = v ? 1 : 0;
     kick();
   }));
+  /* Sort (after andreas.vision/play): everyone with a photo, in one line per studio, studio by studio. Each line scrolls sideways
+     (drag it, or swipe the trackpad). Built from the roster, so it grows by itself with more people or more studios. */
+  const rowsBox = host.querySelector(".tw-rows");
+  { const LGR = (window.SF && SF.logos) || {}, esc = t => String(t).replace(/[<>&"]/g, "");
+    const byStudio = studios.map(st => ({ st, ppl: WITH.filter(p => p.studio === st.slug || p.studio === st.name) }));
+    const extra = WITH.filter(p => !studios.some(st => p.studio === st.slug || p.studio === st.name));
+    if (extra.length) byStudio.push({ st: { name: "More", slug: "" }, ppl: extra });
+    rowsBox.innerHTML = byStudio.filter(r => r.ppl.length).map(r => {
+      const tone = TONES[r.st.slug] || ["#1c1c1a", 0], lg = LGR[r.st.slug] ? LGR[r.st.slug].replace("-k.png", ".png") : "";
+      return `<section class="tw-row"><div class="tw-row-h"><span class="tw-row-sw" style="background:${tone[0]}"></span><span class="tw-row-t">${lg ? `<img src="${lg}" alt="" loading="lazy">` : ""}<span><b>${esc(r.st.city || r.st.name)}</b> <i>${r.ppl.length}</i></span></span></div>
+        <div class="tw-row-s">${r.ppl.map(pp => { const ph = pp.photo.includes("/") ? pp.photo : "assets/team/" + pp.photo; return `<figure class="tw-rc"><img src="${esc(ph)}" alt="" loading="lazy" decoding="async"><figcaption>${esc(pp.name)}</figcaption></figure>`; }).join("")}</div></section>`;
+    }).join("");
+    rowsBox.querySelectorAll(".tw-row-s").forEach(rw => {   // drag a line sideways
+      let sx = 0, sl = 0, on = false;
+      rw.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; on = true; sx = e.clientX; sl = rw.scrollLeft; rw.setPointerCapture(e.pointerId); rw.classList.add("drag"); });
+      rw.addEventListener("pointermove", e => { if (on) rw.scrollLeft = sl - (e.clientX - sx); });
+      const up = () => { on = false; rw.classList.remove("drag"); }; rw.addEventListener("pointerup", up); rw.addEventListener("pointercancel", up);
+    });
+  }
+  function rowsIn() {   // each line slides in from the right, one after another, its photos settling in sequence
+    rowsBox.querySelectorAll(".tw-row").forEach((r, ri) => r.querySelectorAll(".tw-rc").forEach((c, j) => { c.style.transitionDelay = `${ri * 70 + Math.min(j, 24) * 16}ms`; }));
+  }
   cards.forEach(c => { c.el.style.zIndex = String(10 + c.z); });
 
   /* sizes, recomputed on resize */
@@ -265,7 +288,8 @@
     host.classList.toggle("is-explore", explore);
     host.classList.toggle("is-drag", !!drag && dragged);
 
-    if (!reduce) { const to = sorted && explore ? 1 : 0; sm += clamp(to - sm, -dt / 1.5, dt / 1.5); }
+    if (!reduce) { const to = 0;   // Sort now lays everyone out in rows (below); the canvas just steps back
+      sm += clamp(to - sm, -dt / 1.5, dt / 1.5); }
     host.classList.toggle("is-sorted", sm > 0.5 && explore); grpBox.style.opacity = explore ? ss(0.55, 1, sm).toFixed(3) : "0";
     if (explore && !drag && !reduce && sm === 0) {
       vx *= Math.exp(-dt * 2.4); vy *= Math.exp(-dt * 2.4);
