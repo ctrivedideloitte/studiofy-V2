@@ -171,13 +171,22 @@
     });
   }
 
+  /* the footer's toy: little ink shapes (and the fy mark) roll and hop along the bottom of the green box, forever */
+  const fStat = (re, dflt) => { const r = ((window.SF && SF.stats) || []).find(x => re.test(x[1])); return r ? r[0] : dflt; };
+  const FOOT_TOYS = [
+    '<i class="fp c"></i>', '<i class="fp q"></i>', '<i class="fp t"></i>',
+    '<i class="fp fy"><svg viewBox="18 28 78 62"><path d="M36.1738 30C47.3597 30 52.1885 36.287 52.1885 43.3174V52.7812H42.4512V44.1279C42.4511 40.0046 40.5195 37.6387 36.335 37.6387C32.07 37.6388 30.2998 40.0726 30.2998 44.2637V57.9189H58.3496V38.9902H68.8115V59.2705C68.8115 63.3939 71.0645 65.4891 75.4902 65.4893C80.2382 65.4893 83.5381 62.8533 83.5381 59.2705V38.9902H94V73.1279C94 82.5242 85.9522 88 75.8125 88C64.2245 88 58.3498 82.66 58.3496 74.0752H68.0869C68.0871 77.9956 70.8232 80.4286 76.2949 80.4287C80.0771 80.4287 83.538 77.6576 83.5381 73.2637V67.8555C82.0896 70.8298 77.7439 72.5879 72.835 72.5879C65.9957 72.5879 60.5811 69.3658 58.8965 64.1377H30.2998V73.1289H19.999V43.3848C19.999 36.2193 24.5859 30.0001 36.1738 30Z"/></svg></i>',
+    '<i class="fp c s"></i>', '<i class="fp q s"></i>', '<i class="fp am">&amp;</i>'
+  ].map((h, i, a) => h.replace('<i class="fp', `<i style="--i:${i};--n:${a.length}" class="fp`)).join("");
   const slot = $("#site-footer");
   if (slot) slot.outerHTML = `
     <footer class="footer">
       <div class="footer-panel">
-        <div class="stack" style="--gap:1.6rem"><img class="foot-logo" src="assets/logo-word-black.png?v=4" alt="Studiofy" width="197" height="50"><p class="fine">The design studio inside Deloitte India. 250+ designers, doing it every day.</p></div>
+        <div class="stack foot-about" style="--gap:1.2rem"><img class="foot-logo" src="assets/logo-word-black.png?v=4" alt="Studiofy" width="197" height="50">
+          <p class="fine">Studiofy is the design studio inside Deloitte India: ${fStat(/designer/, "247")} designers in ${fStat(/studio/, "7")} studios, working as one team, from the first interview to the last pixel.</p>
+          <div class="foot-more"><a href="about.html">What is Studiofy <span aria-hidden="true">→</span></a><a href="service-catalogue.html">What we do <span aria-hidden="true">→</span></a></div></div>
         <nav aria-label="Footer">${links.map(l => `<a href="${l[0]}">${l[1]}.</a>`).join("")}</nav>
-        
+        <div class="foot-play" aria-hidden="true">${FOOT_TOYS}</div>
       </div>
       <div class="footer-bottom"><span>© Studiofy · Deloitte India. Draft.</span><span>A studio inside Deloitte India.</span></div>
     </footer>`;

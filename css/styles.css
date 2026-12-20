@@ -1312,3 +1312,26 @@ html.embed .header, html.embed .mobile-menu, html.embed .skip, html.embed .reel-
 /* numbers: "The studio," on one line, "counted." under it; the year note small in the bottom-right corner */
 .stat-title { max-width: 12ch; }
 .stat-when { position: absolute; right: clamp(20px, 3vw, 44px); bottom: clamp(16px, 2.4vh, 28px); margin: 0; font-size: 12px; letter-spacing: 0.01em; color: rgba(11, 11, 10, 0.55); z-index: 3; pointer-events: none; }
+
+/* 20 Dec footer: smaller, a short what-is with two links, and a toy strip along the bottom of the green box */
+.footer-panel { padding: clamp(22px, 3vw, 44px) clamp(22px, 3.2vw, 48px) 0; grid-template-columns: 1.4fr 1fr; row-gap: clamp(18px, 2.4vw, 32px); }
+.footer-panel nav a { font-size: clamp(1.25rem, 1.9vw, 1.9rem); line-height: 1.12; }
+.footer-panel .fine { max-width: 42ch; font-size: 0.98rem; line-height: 1.45; color: rgba(11, 11, 10, 0.78); }
+.foot-more { display: flex; flex-wrap: wrap; gap: 8px; }
+.foot-more a { display: inline-flex; gap: 6px; align-items: center; padding: 9px 14px; border-radius: 99px; background: #0b0b0a; color: var(--lime); font: 600 0.88rem/1 var(--font); transition: transform 200ms var(--ease); }
+.foot-more a:hover { transform: translateY(-2px); }
+.foot-play { grid-column: 1 / -1; position: relative; height: 64px; margin: 0 calc(-1 * clamp(22px, 3.2vw, 48px)); overflow: hidden; border-top: 1.5px dashed rgba(11, 11, 10, 0.28); }
+.fp { position: absolute; bottom: 10px; left: 0; width: 26px; height: 26px; display: grid; place-items: center; animation: fp-roll 16s linear infinite; animation-delay: calc(-16s * var(--i) / var(--n)); }
+.fp::before { content: ""; position: absolute; inset: 0; background: #0b0b0a; animation: fp-hop 1.6s cubic-bezier(0.3, 0, 0.5, 1) infinite; animation-delay: calc(-0.37s * var(--i)); }
+.fp.c::before { border-radius: 50%; }
+.fp.q::before { border-radius: 6px; }
+.fp.t::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.fp.s { width: 18px; height: 18px; }
+.fp.s::before { background: transparent; box-shadow: inset 0 0 0 3px #0b0b0a; }
+.fp.fy::before, .fp.am::before { display: none; }
+.fp.fy svg { width: 34px; height: 28px; fill: #0b0b0a; animation: fp-hop 1.6s cubic-bezier(0.3, 0, 0.5, 1) infinite; animation-delay: calc(-0.37s * var(--i)); }
+.fp.am { font: 800 30px/1 var(--font); color: #0b0b0a; animation-name: fp-roll; }
+@keyframes fp-roll { from { transform: translateX(-60px); } to { transform: translateX(calc(100vw + 60px)); } }
+@keyframes fp-hop { 0%, 100% { transform: translateY(0) rotate(0deg) scale(1.08, 0.9); } 12% { transform: translateY(0) rotate(0deg) scale(1, 1); } 50% { transform: translateY(-26px) rotate(180deg) scale(0.96, 1.06); } 88% { transform: translateY(0) rotate(360deg) scale(1, 1); } }
+@media (max-width: 860px) { .footer-panel { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .fp, .fp::before, .fp.fy svg { animation: none; } .fp { left: calc(8% + var(--i) * 12%); } }
