@@ -12,3 +12,5 @@
 .scard { filter: none !important; }
 .scard::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: var(--dim, 0); pointer-events: none; z-index: 5; }
 .scard .art.photo img { filter: none !important; }
+/* 20 Dec: looping animations in a fold that is off screen are paused (js/perf.js marks the fold) */
+.is-off, .is-off *, .is-off *::before, .is-off *::after { animation-play-state: paused !important; }

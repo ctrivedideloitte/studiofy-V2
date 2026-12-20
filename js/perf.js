@@ -28,3 +28,12 @@
     else if (v.__sfHeld && !document.body.classList.contains("lock") && !document.hidden) { v.__sfHeld = false; v.play().catch(() => {}); }
   }).observe(root, { attributes: true, attributeFilter: ["class"] });
 })();
+
+/* 20 Dec: a fold that is off screen stops its looping CSS animations (they still cost style work every frame even when unseen) */
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("is-off", !e.isIntersecting)), { rootMargin: "200px 0px" });
+  const watch = () => document.querySelectorAll("main > section, main > div, footer.footer").forEach(s => io.observe(s));
+  if (document.readyState === "loading") addEventListener("DOMContentLoaded", watch); else watch();
+  setTimeout(watch, 1500);   // the footer is written in a moment after load
+})();

@@ -62,12 +62,15 @@
   function place() { if (x > 0) x -= groupW; if (x < -groupW) x += groupW; track.style.transform = `translate3d(${x}px,0,0)`; }
   function loop(t) {
     if (!running) return;
+    if (el.classList.contains("gone") && !introOn) { last = 0; parked = true; return; }   // the strip has left the screen: stop moving it (saves the page work)
     const dt = last ? Math.min(64, t - last) : 16; last = t;
     speed += (want - speed) * 0.05;                                   // eases up to ~78px a second, or down to a stop on hover
     x -= speed * dt / 1000; place();
     requestAnimationFrame(loop);
   }
+  let parked = false;
   function run() { if (reduce || running) return; running = true; last = 0; requestAnimationFrame(loop); }
+  const wake = () => { if (parked && running && !el.classList.contains("gone")) { parked = false; last = 0; requestAnimationFrame(loop); } };
 
   function setMid() { el.style.setProperty("--op-mid", ((innerHeight - (innerWidth <= 860 ? 60 : 61)) / 2) + "px"); }
 
@@ -95,6 +98,7 @@
     el.classList.toggle("back", !atTop);
     el.classList.toggle("top", atTop);
     el.classList.toggle("gone", gone);   /* home: no bar over the folds, the strip just leaves */
+    wake();
   }
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", () => { setMid(); if (running || el.classList.contains("strip")) { const k = build(); centerOn(Math.floor(k / 2)); track.querySelectorAll(".op-in").forEach(n => n.classList.add("on")); } }, { passive: true });
