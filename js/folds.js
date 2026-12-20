@@ -77,7 +77,9 @@
     }
     const i = F.indexOf(f);
     /* the work fold: once its own scroll is done, the wheel turns the deck of case studies, card by card, before the page moves on */
-    /* the work fold no longer takes the wheel: its cards run on their own and the page scrolls on */
+    /* the work fold: with the pointer on a card the wheel turns the cards sideways (round and round); anywhere else the page moves on */
+    const fan = window.__sfFan;
+    if (fan && fan.sec && fan.over && fan.over() && fan.sec.contains(document.elementFromPoint(innerWidth / 2, innerHeight / 2))) { fan.turn(dy); edgeKey = ""; return; }
     /* the numbers fold: every fresh swipe moves exactly one number on (or back); the swipe's tail does nothing */
     const st = window.__sfStat;
     if (st && st.sec && Math.abs(st.sec.getBoundingClientRect().top + scrollY - f.top) < 4) {

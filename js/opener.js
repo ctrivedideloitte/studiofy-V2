@@ -30,31 +30,29 @@
   /* as in the Figma frame (14:27): the summit leads, set larger (20px bold over the city), then "One team. / One creative practice." with the second line bold.
      The summit is what sits dead centre once the word has shrunk into it. */
   /* the &more band: its mark, the summit name in spaced capitals, a rule, the dates and the city; then the team line */
-  /* the strip mixes the three marks at random: the &more summit tag, the Studiofy wordmark, each followed by the team line */
-  const roll = t => `<span class="op-roll"><span>${t}</span><span aria-hidden="true">${t}</span></span>`;
-  const BRANDS = [
-    () => `<div class="op-col op-in op-logo op-sum op-am"><img class="op-amp" src="assets/andmore/logo-black.png" alt="&amp;more" width="21" height="30"><span class="op-sumt"><b>${roll("Experience Summit")}</b><span>${roll(`${summit.when} · ${summit.city}`)}</span></span></div>`,
-    () => `<div class="op-col op-in op-logo op-sum op-sfl"><img class="op-amp op-sf" src="${LOGO}" alt="Studiofy" width="79" height="20"></div>`
+  /* the strip repeats four parts in a fixed order: Studiofy, the team line, the &more summit tag, the studio in numbers */
+  const roll = t => `<span class="op-roll"><span>${t}</span></span>`;
+  const stat = re => { const r = ((window.SF && SF.stats) || []).find(x => re.test(x[1])); return r ? r[0] : ""; };
+  const nStudios = stat(/studio/) || "7", nDesigners = stat(/designer/) || "247";
+  const PARTS = [
+    `<div class="op-col op-in op-logo op-sum op-sfl"><img class="op-amp op-sf" src="${LOGO}" alt="Studiofy" width="79" height="20"></div>`,
+    `<div class="op-col op-in op-team"><span>${roll("One team.")}</span><b>${roll("One creative practice.")}</b></div>`,
+    `<div class="op-col op-in op-sum op-am"><img class="op-amp" src="assets/andmore/logo-black.png" alt="&amp;more" width="21" height="30"><span class="op-sumt"><b>${roll("Experience Summit")}</b><span>${roll(`${summit.when} · ${summit.city}`)}</span></span></div>`,
+    `<div class="op-col op-in op-team"><span>${roll(`${nStudios} studios.`)}</span><b>${roll(`${nDesigners} designers.`)}</b></div>`
   ];
-  const TEAM = `<div class="op-col op-in op-team"><span>${roll("One team.")}</span><b>${roll("One creative practice.")}</b></div>`;
-  let seq = [];
-  const unitHTML = i => `<div class="op-unit">${BRANDS[seq[i % seq.length]]()}${TEAM}</div>`;
+  const unitHTML = () => `<div class="op-unit">${PARTS.join("")}</div>`;
 
-  /* lay the line out: a random run of units that covers the screen, laid twice so it can loop */
+  /* lay the line out: enough units to cover the screen, laid twice so it can loop */
   let introOn = false, groupW = 0, x = 0, speed = 0, running = false, last = 0, want = 78;
   function build() {
-    seq = [0, 1];
-    track.innerHTML = unitHTML(0) + unitHTML(1);
-    const uw = (track.scrollWidth / 2) || 600;
-    const k = Math.max(4, Math.ceil(innerWidth / uw) + 2);
-    seq = []; for (let i = 0; i < k; i++) seq.push(i % 2 ? (Math.random() < 0.5 ? 1 : 0) : (seq[i - 1] === 1 ? 0 : Math.random() < 0.5 ? 0 : 1));
-    if (!seq.includes(0)) seq[0] = 0; seq[Math.floor(k / 2)] = 1; if (Math.floor(k / 2) + 1 < k) seq[Math.floor(k / 2) + 1] = 0;   // the middle unit is Studiofy: the big logo lands on it
-    let html = ""; for (let i = 0; i < k * 2; i++) html += unitHTML(i);
-    track.innerHTML = html;
+    track.innerHTML = unitHTML();
+    const uw = track.scrollWidth || 900;
+    const k = Math.max(3, Math.ceil(innerWidth / uw) + 2);
+    track.innerHTML = unitHTML().repeat(k * 2);
     groupW = track.children[k].offsetLeft - track.children[0].offsetLeft;
     return k;
   }
-    function centerOn(unitIndex) {                                      // put this unit's first line dead centre (the strip carries no wordmark)
+  function centerOn(unitIndex) {                                      // put this unit's first line dead centre (the strip carries no wordmark)
     const logo = track.children[unitIndex].querySelector(".op-logo");
     const lx = logo.offsetLeft + logo.offsetWidth / 2;   // offsetLeft is already measured from the track
     x = innerWidth / 2 - lx;

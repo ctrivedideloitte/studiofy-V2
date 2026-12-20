@@ -75,3 +75,31 @@
 .bar .nav .nav-logo:active { transform: scale(0.96); }
 .foot-logo { height: clamp(34px, 3.6vw, 50px); width: auto; display: block; }
 #opener .op-col.op-sum .op-amp.op-sf { height: 24px; }
+
+/* the menu pill breathes a little more on both sides (~30%) */
+.bar .nav a { padding: 10px 23px; }
+.bar .nav .nav-logo { padding: 0 20px 0 22px; }
+.header .bar { padding-left: 12px !important; padding-right: 12px !important; }
+
+/* the drawing: the Studiofy logo or a stepped 3D pyramid, picked with the small toggle (they are trials, to compare) */
+.bd-art { position: relative; grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+.bd-v { width: 100%; height: auto; display: block; overflow: visible; }
+.bd-art[data-v="logo"] .bd-v-pyr, .bd-art[data-v="pyr"] .bd-v-logo { display: none; }
+.bd-fill { fill: var(--lime); fill-opacity: calc(var(--t) * 0.92); }
+.bd-face { opacity: var(--t); }
+.bd-v-pyr .bd-out { stroke: var(--lime); }
+.bd-tog { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.bd-tog button { appearance: none; border: 0; cursor: pointer; padding: 7px 14px; border-radius: 99px; font: 500 12px/1 var(--font); color: rgba(255, 255, 255, 0.7); background: none; }
+.bd-tog button[aria-pressed="true"] { background: var(--lime); color: #0b0b0a; }
+/* the four moves sit under the words on the left (clear of the reel button), and wear the same icon tiles as the capabilities */
+.bd-pin { grid-template-rows: auto auto; align-content: center; row-gap: 5vh; padding-bottom: 6vh; }
+.bd-copy { grid-row: 1; grid-column: 1; align-self: end; }
+.bd-steps { grid-column: 1; grid-row: 2; grid-template-columns: 1fr 1fr; gap: 3vh 2vw; padding: 3.4vh 0 0; align-self: start; }
+.bd-steps li, .bd-steps li:first-child { border-left: 0; padding: 0; gap: 14px; }
+.bd-ic { width: 44px; height: 44px; aspect-ratio: auto; border-radius: 14px; background: rgba(255, 255, 255, 0.14); box-shadow: none; color: #fff; }
+.bd-steps li:last-child .bd-ic { color: #fff; }
+.bd-ic svg { width: 26px; height: 26px; }
+.bd-steps b { font-size: clamp(1rem, 1.3vw, 1.35rem); }
+.bd-steps div span { font-size: clamp(0.8rem, 0.92vw, 0.98rem); }
+@media (max-width: 860px) { .bd-art { grid-row: auto; grid-column: 1; } .bd-steps { grid-column: 1; grid-row: auto; } }
+.bd-v-logo .bd-a { opacity: clamp(0, calc((0.7 - var(--p)) / 0.08), 1); }

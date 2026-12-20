@@ -111,7 +111,7 @@
   document.body.insertAdjacentHTML("afterbegin", `
     <a class="skip" href="#main">Skip to content</a>
     <header class="header ${page === "home" ? "hide" : ""}" id="hdr"><div class="bar">
-      <nav class="nav" aria-label="Main"><a class="nav-logo" href="index.html" aria-label="Studiofy, home"><img src="assets/logo-word-white.png?v=4" alt="Studiofy" width="79" height="20"></a><a href="index.html"${cur("home")}>Home</a>${links.map(l => `<a href="${l[0]}"${cur(l[2])}>${l[1]}</a>`).join("")}</nav>
+      <nav class="nav" aria-label="Main"><a class="nav-logo" href="index.html" aria-label="Studiofy, home"><img src="assets/logo-word-${page === "home" ? "lime.svg?v=1" : "white.png?v=4"}" alt="Studiofy" width="79" height="20"></a>${links.map(l => `<a href="${l[0]}"${cur(l[2])}>${l[1]}</a>`).join("")}</nav>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu">Menu</button>
     </div></header>
     <div class="mobile-menu" id="mmenu" aria-hidden="true">
@@ -134,6 +134,8 @@
     }, true);
   } else if (page !== "case") {
     let modal = null, opener = null, prevOverflow = "";
+    /* on Home the logo takes you back to the top (no reload, so the page never sticks halfway) */
+    if (page === "home") document.addEventListener("click", e => { const a = e.target.closest(".nav-logo, .footer a[href='index.html']"); if (!a) return; e.preventDefault(); scrollTo({ top: 0, behavior: Math.abs(scrollY) > innerHeight * 6 ? "auto" : "smooth" }); });
     const inertSel = ["#main", "#hdr", ".footer", ".reel-chip", "#mmenu"];
     const setInert = on => inertSel.forEach(q => $$(q).forEach(n => { if (on) n.setAttribute("inert", ""); else n.removeAttribute("inert"); }));
     const finish = () => {
@@ -358,6 +360,7 @@
     const stats = [...SF.stats].map(x => ({ raw: x, ...parse(x[0]) })), n = stats.length;   // shown in the order set at /admin, ending on the studios before "1 connected studio"
     /* the closing stop: after the last metric the circles become one circle, and the answer is one connected studio (the number of cities comes from the studios list) */
     const cityWord = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][SF.studios.length] || String(SF.studios.length);
+    const FY_MARK = new Path2D("M36.1738 30C47.3597 30 52.1885 36.287 52.1885 43.3174V52.7812H42.4512V44.1279C42.4511 40.0046 40.5195 37.6387 36.335 37.6387C32.07 37.6388 30.2998 40.0726 30.2998 44.2637V57.9189H58.3496V38.9902H68.8115V59.2705C68.8115 63.3939 71.0645 65.4891 75.4902 65.4893C80.2382 65.4893 83.5381 62.8533 83.5381 59.2705V38.9902H94V73.1279C94 82.5242 85.9522 88 75.8125 88C64.2245 88 58.3498 82.66 58.3496 74.0752H68.0869C68.0871 77.9956 70.8232 80.4286 76.2949 80.4287C80.0771 80.4287 83.538 77.6576 83.5381 73.2637V67.8555C82.0896 70.8298 77.7439 72.5879 72.835 72.5879C65.9957 72.5879 60.5811 69.3658 58.8965 64.1377H30.2998V73.1289H19.999V43.3848C19.999 36.2193 24.5859 30.0001 36.1738 30Z");
     const FIN = { num: "1", label: "connected studio", note: "" }, U = n + 1;   // the seven studios were just counted, so no city line here
     /* the second design ("List"): every number stays in one fixed column; the one being read turns dark and its label slides in beside it */
     const rowsL = [...stats.map(s => ({ num: s.raw[0], lab: s.raw[1] })), { num: FIN.num, lab: FIN.note ? `${FIN.label}, ${FIN.note.charAt(0).toLowerCase() + FIN.note.slice(1)}` : FIN.label }];
@@ -489,13 +492,12 @@
         STUDIO_LOGOS.forEach((L, j) => placeLogo(L, spots[j][0], spots[j][1], rd, a, false));
       }
       setLinks(spots, rd, lw > 0.85 && spots.length >= SF.studios.length);
-      { /* the Deloitte "D." comes out in the green circle as the studios' logos arrive, and grows with the circle at the end */
+      { /* the Studiofy "fy" mark comes out in the green circle as the studios' logos arrive, and grows with the circle at the end */
         const da = Math.max(soft(lw), fe);
         if (da > 0.003) {
-          const fs = Math.max(0.6, ra) * 1.05 * (0.6 + 0.4 * da);
-          ctx.save(); ctx.globalAlpha = da; ctx.fillStyle = "#0b0b0a"; ctx.font = `700 ${fs.toFixed(1)}px "Helvetica Neue", Helvetica, Arial, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-          const w = ctx.measureText("D").width, dx = cx - fs * 0.1, by = cy + fs * 0.36;
-          ctx.fillText("D", dx, by); ctx.beginPath(); ctx.arc(dx + w / 2 + fs * 0.13, by - fs * 0.085, fs * 0.085, 0, 6.2832); ctx.fill(); ctx.restore();
+          const fs = Math.max(0.6, ra) * 1.05 * (0.6 + 0.4 * da), k = fs * 0.95 / 74;   // the mark is 74 units wide in its 110 box, centred on (57, 59)
+          ctx.save(); ctx.globalAlpha = da; ctx.fillStyle = "#0b0b0a"; ctx.translate(cx - 57 * k, cy - 59 * k); ctx.scale(k, k);
+          ctx.fill(FY_MARK); ctx.restore();
         }
       }
     }
