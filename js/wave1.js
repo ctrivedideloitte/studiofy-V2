@@ -199,7 +199,7 @@
     const conn = navigator.connection || {};
     if (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "")) return flatDiscs(bk);
     let done = false;
-    const go = () => { if (done) return; done = true; loadBalls().then(ok => (ok && window.SFBalls.ok() ? (document.body.dataset.page === "home" && window.SFBalls.mountSky ? window.SFBalls.mountSky(bk, { reduce, fine }) : window.SFBalls.mount(bk, { reduce, fine })) : flatDiscs(bk))); };
+    const go = () => { if (done) return; done = true; loadBalls().then(ok => (ok && window.SFBalls.ok() ? (window.SFBalls.mountSky ? window.SFBalls.mountSky(bk, { reduce, fine }) : window.SFBalls.mount(bk, { reduce, fine })) : flatDiscs(bk))); };
     if (reduce || !("IntersectionObserver" in window)) return go();
     new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); go(); } }, { rootMargin: "1400px 0px" }).observe(bk);
   });
