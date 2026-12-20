@@ -31,7 +31,7 @@
     const t = e.target.closest && e.target.closest(".felt-b, .felt-t, .felt-flat"); if (!t) return;
     const r = t.getBoundingClientRect(); t.style.setProperty("--fx", (e.clientX - r.left) + "px"); t.style.setProperty("--fy", (e.clientY - r.top) + "px");
   }, { passive: true });
-  document.addEventListener("pointerout", e => { const t = e.target.closest && e.target.closest(".felt-b, .felt-t, .felt-flat"); if (t && !(e.relatedTarget && t.contains(e.relatedTarget))) { t.style.setProperty("--fx", "-300px"); t.style.setProperty("--fy", "-300px"); } });
+  document.addEventListener("pointerout", e => { const t = e.target.closest && e.target.closest(".felt-b, .felt-t, .felt-flat"); if (t && !(e.relatedTarget && t.contains(e.relatedTarget))) { t.style.setProperty("--fx", "-900px"); t.style.setProperty("--fy", "-900px"); } });
   const idle = f => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 200));
   const go = () => { idle(run); setTimeout(() => idle(run), 1600); setTimeout(() => idle(run), 4500); };
   if (document.readyState === "complete") go(); else addEventListener("load", go);
