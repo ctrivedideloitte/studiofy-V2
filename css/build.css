@@ -114,3 +114,14 @@
 .bd-pin { grid-template-rows: 1fr; padding-bottom: 0; }
 .bd-copy { grid-row: 1; align-self: center; }
 .bd-art { grid-row: 1; }
+
+/* 20 Dec: the same drawing behind the numbers fold, built by holding the pointer on the green ball at "1 connected studio" (js/statarch.js); ink lines on the grey stage */
+.stat-arch { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; --p: 0; opacity: clamp(0, calc(var(--p) * 12), 1); }
+.stat-arch [style*="--a"] { --t: clamp(0, calc((var(--p) - var(--a)) / var(--b, 0.12)), 1); }
+.stat-arch svg { position: absolute; left: var(--ax, 50%); top: var(--ay, 50%); width: var(--as, 100vh); height: var(--as, 100vh); transform: translate(-50%, -50%); overflow: visible; display: block; }
+.stat-arch .bd-g { stroke: rgba(11, 11, 10, 0.34); }
+.stat-arch .bd-gd { stroke: rgba(11, 11, 10, 0.3); }
+.stat-arch .bd-gd.solid { stroke: rgba(11, 11, 10, 0.42); }
+.stat-arch .bd-out, .stat-arch.stat-arch .bd-v-pyr .bd-out { stroke: #0b0b0a; stroke-width: 2.5; }
+.stat-arch .bd-a { fill: var(--stat-bg); stroke: #0b0b0a; }
+.stat-arch .bd-dim { fill: rgba(11, 11, 10, 0.6); }
