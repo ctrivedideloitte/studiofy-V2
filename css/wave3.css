@@ -12,10 +12,10 @@
 .cj-pin .pp { opacity: 0; }
 .cj-pin .mk { transform-origin: 0 0; transition: transform 350ms var(--ease); }
 .cj-pin .body { fill: var(--ink); stroke: #fff; stroke-width: 1.8; paint-order: stroke; transition: fill 250ms ease; }
-.cj-pin .num { font: 700 15px var(--font, "Inter Tight", system-ui, sans-serif); fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.cj-pin .num { font: 700 15px var(--font, "Helvetica Neue", Helvetica, Arial, sans-serif); fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .cj-pin .base { fill: var(--ink); stroke: #fff; stroke-width: 1.4; }
 .cj-pin .pulse { fill: none; stroke: #fff; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.cj-pin .lbl { display: none; font: 600 15px var(--font, "Inter Tight", system-ui, sans-serif); fill: #fff; text-anchor: middle; paint-order: stroke; stroke: var(--cjbg); stroke-width: 4px; pointer-events: none; }
+.cj-pin .lbl { display: none; font: 600 15px var(--font, "Helvetica Neue", Helvetica, Arial, sans-serif); fill: #fff; text-anchor: middle; paint-order: stroke; stroke: var(--cjbg); stroke-width: 4px; pointer-events: none; }
 .cj-pin.on .mk, .cj-pin.hl .mk { transform: scale(1.25); }
 .cj-pin.on .pulse, .cj-pin.hl .pulse { animation: cjPulse 1.8s var(--ease) infinite; }
 .cj-pin:hover .body, .cj-pin:focus-visible .body, .cj-pin.hl .body { fill: var(--c, var(--lime)); } .cj-pin:hover .num, .cj-pin.hl .num { fill: var(--ink); }

@@ -28,7 +28,7 @@
   --gutter: clamp(20px, 3vw, 44px);
   --radius: 32px;
   --radius-sm: 20px;
-  --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;   /* 20 Dec: Helvetica on every page */
 }
 
 *, *::before, *::after { box-sizing: border-box; }

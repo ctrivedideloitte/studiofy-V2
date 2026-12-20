@@ -12,7 +12,7 @@
 
   /* ---------- the button ---------- */
   const css = document.createElement("style");
-  css.textContent = `.snd{position:fixed;z-index:101;left:var(--gutter,24px);top:20px;height:44px;padding:0 16px 0 14px;display:inline-flex;align-items:center;gap:10px;border-radius:99px;color:#fff;background:rgba(11,11,10,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);font:600 .82rem var(--font,"Inter Tight",system-ui,sans-serif);letter-spacing:.01em;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s,transform .4s cubic-bezier(.2,.8,.2,1),opacity .4s}
+  css.textContent = `.snd{position:fixed;z-index:101;left:var(--gutter,24px);top:20px;height:44px;padding:0 16px 0 14px;display:inline-flex;align-items:center;gap:10px;border-radius:99px;color:#fff;background:rgba(11,11,10,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);font:600 .82rem var(--font,system-ui,sans-serif);letter-spacing:.01em;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s,transform .4s cubic-bezier(.2,.8,.2,1),opacity .4s}
 .snd:hover{background:var(--lime,#c6f31e);color:#0b0b0a;box-shadow:none}.snd:active{transform:scale(.96)}
 .snd i{display:flex;align-items:flex-end;gap:2.5px;width:16px;height:14px}.snd i b{flex:1;height:100%;background:currentColor;border-radius:2px;transform-origin:50% 100%;transform:scaleY(.2);transition:transform .4s}
 .snd.on i b{transform:scaleY(.55)}.snd.on i b:nth-child(2){transform:scaleY(.95)}.snd.on i b:nth-child(3){transform:scaleY(.7)}.snd.on i b:nth-child(4){transform:scaleY(.4)}
