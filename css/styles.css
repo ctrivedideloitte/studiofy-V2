@@ -1366,15 +1366,16 @@ html.embed .header, html.embed .mobile-menu, html.embed .skip, html.embed .reel-
 .devnav b { font-weight: 600; opacity: 0.6; padding: 0 2px; }
 
 /* 21 Dec menu (Figma 235:19, selected state 239:961): one 46px pill holding the wordmark, the six links as plain text 24px apart, and the sound bars at the right end.
-   The page you are on is a 30px capsule in the many-coloured felt of the ball (assets/felt-mesh.webp), its name in ink. */
+   The page you are on is a 30px capsule (4px 12px) in the green felt (assets/felt-lime.webp), its name in ink. Paddings as in Figma 239:962: pill 8px 24px, 40px between logo, links and sound bars. */
 @media (min-width: 861px) {
-  .header .bar { height: 46px !important; padding: 0 24px !important; gap: 40px !important; }
+  .header .bar { height: 46px !important; padding: 8px 24px !important; gap: 40px !important; box-sizing: border-box; }
   .header .bar .nav { gap: 24px !important; align-items: center; overflow: visible; }
-  .header .bar .nav a { padding: 0 !important; font-size: 14.4px !important; line-height: 22px; font-weight: 500; letter-spacing: -0.072px !important; color: rgba(255, 255, 255, 0.78); background: none !important; border-radius: 99px; }
+  .header .bar .nav a { padding: 0 !important; font-size: 14.4px !important; line-height: 21.6px; height: 22px; display: inline-flex; align-items: center; box-sizing: border-box; font-weight: 500; letter-spacing: -0.072px !important; color: rgba(255, 255, 255, 0.78); background: none !important; border-radius: 99px; }
   .header .bar .nav a:hover { color: #fff; background: none !important; }
   .header .bar .nav .nav-logo { padding: 0 !important; margin-right: 16px; }
-  .header .bar .nav .nav-logo img { height: 17px; width: auto; }
-  .header .bar .nav a[aria-current="page"] { padding: 4px 12px !important; font-weight: 600; color: #0b0b0a !important; background: #c6f31e url(../assets/felt-mesh.webp?v=1) 50% 42% / 150px auto !important; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); }
+  .header .bar .nav .nav-logo { height: 17px; }
+  .header .bar .nav .nav-logo img { height: 17px; width: 67.1px; }
+  .header .bar .nav a[aria-current="page"] { height: 30px; padding: 4px 12px !important; font-weight: 600; color: #0b0b0a !important; background: url(../assets/felt-lime.webp?v=2) 0 0 / 160px auto !important; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); }
   .snd.in-bar { position: static !important; height: 22px !important; padding: 0 !important; gap: 0 !important; border-radius: 4px; color: #fff !important; background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; opacity: 1 !important; pointer-events: auto !important; transform: none; flex: none; }
   .snd.in-bar span { display: none; }
   .snd.in-bar i { width: 16px; height: 13.3px; gap: 2.5px; }
