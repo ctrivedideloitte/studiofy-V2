@@ -1343,6 +1343,15 @@ html.embed .header, html.embed .mobile-menu, html.embed .skip, html.embed .reel-
    roughens them into fuzz and lights them like the rim of the ball (lit top-left, shaded bottom-right). */
 .felt-t { display: inline-block; padding: 0.12em 0.08em 0.24em; margin: -0.12em -0.08em -0.24em; background: radial-gradient(circle 90px at var(--fx, -300px) var(--fy, -300px), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 100%), #c6f31e url(../assets/felt-lime.webp?v=2) 0 0 / 240px; -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; filter: url(#feltEdgeT); }
 .felt-b { background: none !important; isolation: isolate; }
-.felt-b::before { content: ""; position: absolute; inset: 4px; z-index: -1; border-radius: inherit; pointer-events: none; filter: url(#feltEdge);
-  background: radial-gradient(circle 120px at var(--fx, -300px) var(--fy, -300px), rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.1) 55%, rgba(255, 255, 255, 0) 100%), url(../assets/felt-lime.webp?v=2) 0 0 / 300px; }
+.felt-rel { position: relative; }
+.felt-b::before { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+/* small pieces (buttons, chips): live filter */
+.felt-s::before { inset: 3px; border-radius: inherit; filter: url(#feltEdge);
+  background: radial-gradient(circle 90px at var(--fx, -300px) var(--fy, -300px), rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0) 100%), url(../assets/felt-lime.webp?v=2) 0 0 / 240px; }
+/* large boxes: baked fuzzy, bevelled edge (no live filter) */
+.felt-l::before { inset: 0; border: 13px solid transparent; border-image: url(../assets/felt-edge.png?v=1) 40 / 13px round;
+  background: radial-gradient(circle 120px at var(--fx, -300px) var(--fy, -300px), rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.1) 55%, rgba(255, 255, 255, 0) 100%) border-box, url(../assets/felt-lime.webp?v=2) 0 0 / 300px padding-box; background-clip: padding-box, padding-box; }
+.felt-flat { background-image: radial-gradient(circle 140px at var(--fx, -300px) var(--fy, -300px), rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 100%), url(../assets/felt-lime.webp?v=2) !important; background-size: auto, 300px !important; }
 .bd-band { fill: url(#bdFelt); filter: url(#feltEdge); }
+/* each filtered felt piece is its own cached layer, so things moving around it don't make the filter run again */
+.felt-s::before, .felt-t { will-change: transform; }

@@ -193,7 +193,7 @@
   let ballsLoad = null;
   const loadBalls = () => ballsLoad || (ballsLoad = new Promise(res => {
     if (window.SFBalls) return res(true);
-    const sc = document.createElement("script"); sc.src = "js/balls3d.js?v=1797766187"; sc.onload = () => res(!!window.SFBalls); sc.onerror = () => res(false); document.head.appendChild(sc);
+    const sc = document.createElement("script"); sc.src = "js/balls3d.js?v=1797774259"; sc.onload = () => res(!!window.SFBalls); sc.onerror = () => res(false); document.head.appendChild(sc);
   }));
   $$(".bookend").forEach(bk => {
     const conn = navigator.connection || {};
@@ -202,6 +202,9 @@
     const go = () => { if (done) return; done = true; loadBalls().then(ok => (ok && window.SFBalls.ok() ? (window.SFBalls.mountSky ? window.SFBalls.mountSky(bk, { reduce, fine }) : window.SFBalls.mount(bk, { reduce, fine })) : flatDiscs(bk))); };
     if (reduce || !("IntersectionObserver" in window)) return go();
     new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); go(); } }, { rootMargin: "1400px 0px" }).observe(bk);
+    /* 20 Dec: also get the balls ready a few seconds after the page has loaded, while nothing else is happening, so they fall the moment the footer arrives */
+    const early = () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 3000 }) : go()), 3500);
+    if (document.readyState === "complete") early(); else addEventListener("load", early);
   });
 
   /* ---------- 6. buttons: pulled towards the cursor, filled from where it enters ---------- */
