@@ -88,6 +88,7 @@
     <div class="tw-num" aria-hidden="true"><div class="tw-n"><b>0</b><b>0</b><b>0</b>${DES.plus ? "<i>+</i>" : ""}</div><div class="tw-d">designers<i class="tw-dot">.</i></div></div>
     <h2 class="tw-head" aria-hidden="true">250+ designers<i class="tw-dot">.</i></h2>
     <div class="tw-grps" aria-hidden="true"></div>
+    <div class="tw-list" aria-label="Everyone, by location"></div>
     <div class="tw-bar"><div class="tw-switch" role="group" aria-label="How the wall is arranged"><i class="tw-thumb" aria-hidden="true"></i><button type="button" data-m="mix" aria-pressed="true">Mix</button><button type="button" data-m="sort" aria-pressed="false">Sort</button></div></div>
     <p class="tw-cue" aria-hidden="true">Scroll to meet them</p>
     <p class="tw-hint" aria-hidden="true">${hintText}</p>
@@ -145,10 +146,28 @@
     const v = b.dataset.m === "sort"; if (v === sorted) return;
     sorted = v; sbtns.forEach(x => x.setAttribute("aria-pressed", String(x === b))); sw.classList.toggle("is-sort", v);
 
+    host.classList.toggle("is-list", v); if (v) { list.scrollTop = 0; listIn(); }
     vx = vy = 0; if (window.sfSound && sfSound.flip) sfSound.flip();
     if (reduce) sm = v ? 1 : 0;
     kick();
   }));
+  /* Sort (after andreas.vision/play): every designer on the roster, grouped by location, all on one long list that scrolls up and down
+     with the page's own scroll (no sideways scrolling). Names always shown; anyone without a photo yet gets their initials.
+     It is read from the roster, so more people or more studios simply make the list longer. */
+  const list = host.querySelector(".tw-list");
+  { const esc = t => String(t).replace(/[<>&"]/g, "");
+    const ini = n => n.split(/\s+/).map(w => w[0] || "").join("").slice(0, 2).toUpperCase();
+    const LGL = (window.SF && SF.logos) || {};
+    const groupsL = studios.map(st => ({ st, ppl: ALL.filter(p => p.studio === st.slug || p.studio === st.name) })).filter(g => g.ppl.length);
+    const rest = ALL.filter(p => !studios.some(st => p.studio === st.slug || p.studio === st.name)); if (rest.length) groupsL.push({ st: { name: "More" }, ppl: rest });
+    list.innerHTML = groupsL.map(g => `<section class="tw-lg"><h3><b>${esc(g.st.city || g.st.name)}</b><span>${g.ppl.length}</span></h3><div class="tw-lgrid">${g.ppl.map(pp => {
+      const tone = TONES[g.st.slug] || ["#1c1c1a", 0], lg = LGL[g.st.slug] ? (tone[1] ? LGL[g.st.slug] : LGL[g.st.slug].replace("-k.png", ".png")) : "";
+      const ph = pp.photo && pp.photo.trim() ? (pp.photo.includes("/") ? pp.photo : "assets/team/" + pp.photo) : "";
+      return `<figure class="tw-li${ph ? "" : " no-ph"}"><div class="tw-li-f">${ph ? `<img src="${esc(ph)}" alt="" loading="lazy" decoding="async">` : `<span class="tw-ini">${esc(ini(pp.name))}</span>`}<figcaption>${esc(pp.name)}</figcaption></div><div class="tw-li-b${tone[1] ? " is-light" : ""}" style="background:${tone[0]}">${lg ? `<img src="${lg}" alt="" loading="lazy">` : ""}</div></figure>`; }).join("")}</div></section>`).join("");
+  }
+  function listIn() {   // the photos settle in one after another, top to bottom
+    list.querySelectorAll(".tw-li").forEach((c, j) => { c.style.transitionDelay = `${Math.min(j, 60) * 12}ms`; });
+  }
   cards.forEach(c => { c.el.style.zIndex = String(10 + c.z); });
 
   /* sizes, recomputed on resize */
@@ -261,7 +280,7 @@
     host.classList.toggle("is-explore", explore);
     host.classList.toggle("is-drag", !!drag && dragged);
 
-    if (!reduce) { const to = sorted && explore ? 1 : 0; sm += clamp(to - sm, -dt / 1.1, dt / 1.1); }
+    if (!reduce) { const to = 0; sm += clamp(to - sm, -dt / 1.1, dt / 1.1); }   // Sort shows the full list (below); the canvas itself stays put
     host.classList.toggle("is-sorted", sm > 0.5 && explore); grpBox.style.opacity = explore ? ss(0.55, 1, sm).toFixed(3) : "0";
     if (explore && !drag && !reduce && sm === 0) {
       vx *= Math.exp(-dt * 2.4); vy *= Math.exp(-dt * 2.4);

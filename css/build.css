@@ -104,3 +104,13 @@
 @media (max-width: 860px) { .bd-art { grid-row: auto; grid-column: 1; } .bd-steps { grid-column: 1; grid-row: auto; } }
 .bd-v-logo .bd-a { opacity: clamp(0, calc((0.7 - var(--p)) / 0.08), 1); }
 .bd-lab { fill: var(--lime); font-family: var(--font); font-weight: 700; letter-spacing: -0.01em; opacity: var(--t); }
+
+/* 20 Dec pyramid: architectural drawing (broken guide lines, dashed hidden edges, dimensions); only the name band of each tier is filled, the name in black */
+.bd-gd { stroke: rgba(255, 255, 255, 0.22); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 3 4; opacity: var(--t); }
+.bd-gd.solid { stroke-dasharray: none; stroke: rgba(255, 255, 255, 0.32); }
+.bd-dim { fill: rgba(255, 255, 255, 0.5); font: 500 11px/1 var(--font); letter-spacing: 0.04em; opacity: var(--t); }
+.bd-band { fill: var(--lime); opacity: var(--t); }
+.bd-lab { fill: #0b0b0a; }
+.bd-pin { grid-template-rows: 1fr; padding-bottom: 0; }
+.bd-copy { grid-row: 1; align-self: center; }
+.bd-art { grid-row: 1; }

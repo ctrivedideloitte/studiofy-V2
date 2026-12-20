@@ -797,7 +797,7 @@
     sizeUp(); cur = tgt = readP(); render(cur);
     addEventListener("scroll", kick, { passive: true }); addEventListener("resize", kick);
     window.__sfStat = { sec: el.closest("section"), stops() { const cvv = root.dataset.view === "canvas", r = root.getBoundingClientRect(), top = r.top + scrollY, span = r.height - innerHeight, D = cvv ? U + EX : U; const out = []; for (let i = 0; i <= n; i++) { const sp = i >= n ? (cvv ? n + EX - 1 : n) + 0.3 : i + HOLD * 0.5; out.push(Math.round(top + (sp / D) * span)); } return out; } };
-    ticks.forEach(b => b.addEventListener("click", () => { const i = +b.dataset.i, cvv = root.dataset.view === "canvas", r = root.getBoundingClientRect(), sp = i >= n ? (cvv ? n + EX - 1 : n) + 0.3 : i + HOLD * 0.5, y = r.top + scrollY + (sp / (cvv ? U + EX : U)) * (r.height - innerHeight); scrollTo({ top: y, behavior: "smooth" }); }));
+    ticks.forEach(b => b.addEventListener("click", () => { const i = +b.dataset.i, cvv = root.dataset.view === "canvas", r = root.getBoundingClientRect(), sp = i >= n ? (cvv ? n + EX - 1 : n) + 0.3 : i + HOLD * 0.5, y = r.top + scrollY + (sp / (cvv ? U + EX : U)) * (r.height - innerHeight); scrollTo({ top: y, behavior: "instant" }); }));   // a click lands on that number at once
   };
 
   /* ---------- The four moves: one dark panel, four columns split by thin rules, steps stepping down; a photo follows the cursor ---------- */

@@ -111,3 +111,27 @@
 .tw-grp b { font: 600 0.95rem/1 var(--font); color: #fff; }
 .tw-grp span { margin-left: 0; color: rgba(255, 255, 255, 0.5); }
 .tw-sticky.is-sorted .tw-num, .tw-sticky.is-sorted .tw-title { opacity: 0 !important; visibility: hidden !important; }
+
+/* 20 Dec, Sort = the full list (after andreas.vision/play): grouped by location, scrolls up and down, names always on */
+.tw-list { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 8; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: clamp(96px, 13vh, 130px) var(--gutter, 2.986vw) clamp(110px, 16vh, 150px); visibility: hidden; opacity: 0; transition: opacity 350ms ease, visibility 0s 350ms;
+  -webkit-mask-image: linear-gradient(transparent, #000 90px, #000 calc(100% - 110px), transparent); mask-image: linear-gradient(transparent, #000 90px, #000 calc(100% - 110px), transparent); }
+.tw-list::-webkit-scrollbar { display: none; }
+.tw-sticky.is-list .tw-list { visibility: visible; opacity: 1; transition: opacity 350ms ease; }
+.tw-sticky.is-list .tw-field { opacity: 0; transform: scale(0.94); pointer-events: none; transition: opacity 400ms ease, transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+.tw-field { transition: opacity 400ms ease, transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+.tw-sticky.is-list .tw-head, .tw-sticky.is-list .tw-num, .tw-sticky.is-list .tw-title { opacity: 0 !important; visibility: hidden !important; }
+.tw-lg { margin: 0 0 clamp(28px, 4vh, 44px); }
+.tw-lg h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; font: 700 clamp(1.2rem, 1.6vw, 1.6rem)/1 var(--font); letter-spacing: -0.02em; color: #fff; }
+.tw-lg h3 span { font-size: 0.9rem; font-weight: 500; color: rgba(255, 255, 255, 0.5); }
+.tw-lgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(92px, 8.4vw, 132px), 1fr)); gap: 8px; }
+.tw-li { margin: 0; position: relative; aspect-ratio: 4 / 5; perspective: 900px; opacity: 0; transform: translateY(26px); transition: opacity 420ms ease, transform 640ms cubic-bezier(0.22, 1, 0.36, 1); }
+.tw-sticky.is-list .tw-li { opacity: 1; transform: none; }
+.tw-sticky:not(.is-list) .tw-li { transition-delay: 0ms !important; }
+.tw-li-f, .tw-li-b { position: absolute; inset: 0; border-radius: 6px; overflow: hidden; backface-visibility: hidden; transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+.tw-li-f { background: #1c1c1a; }
+.tw-li-f img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.06); }
+.tw-li-f figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 7px 6px; font: 600 11px/1.15 var(--font); color: #fff; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.78)); }
+.tw-ini { position: absolute; inset: 0 0 26px; display: grid; place-items: center; font: 700 clamp(1.4rem, 2vw, 2rem)/1 var(--font); color: rgba(255, 255, 255, 0.35); letter-spacing: -0.02em; }
+.tw-li-b { display: grid; place-items: center; transform: rotateY(180deg); }
+.tw-li-b img { width: 62%; height: auto; max-height: 40%; object-fit: contain; }
+@media (hover: hover) { .tw-li:hover .tw-li-f { transform: rotateY(-180deg); } .tw-li:hover .tw-li-b { transform: rotateY(0deg); } }
