@@ -500,9 +500,12 @@
         ctx.fillStyle = FELT.lime || `rgb(${LIME[0]},${LIME[1]},${LIME[2]})`; ctx.fillRect(cx - rr, cy - rr, rr * 2, rr * 2);
         const ga = soft(prog || 0);
         if (ga > 0.01) {
-          const g = ctx.createLinearGradient(cx - rr, cy - rr * 0.6, cx + rr, cy + rr * 0.6);
-          g.addColorStop(0, "rgba(195,238,20,0)"); g.addColorStop(0.3, "rgba(34,220,236,0.95)"); g.addColorStop(0.55, "rgba(255,170,225,0.95)"); g.addColorStop(0.78, "rgba(239,234,219,0.95)"); g.addColorStop(1, "rgba(195,238,20,0)");
-          ctx.globalAlpha = ga * 0.9; ctx.fillStyle = g; ctx.fillRect(cx - rr, cy - rr, rr * 2, rr * 2);
+          /* a mesh gradient, not a straight one: soft pools of each colour at their own spots, melting into each other and into the lime */
+          [[-0.42, -0.38, 0.95, "34,220,236"], [0.46, -0.30, 0.85, "255,170,225"], [0.30, 0.50, 0.90, "239,234,219"], [-0.50, 0.42, 0.80, "198,243,30"], [0.02, 0.02, 0.60, "120,235,200"], [0.62, 0.12, 0.50, "255,205,235"]].forEach(([ox, oy, sz, col], bi) => {
+            const bx = cx + ox * rr, by = cy + oy * rr, g = ctx.createRadialGradient(bx, by, 0, bx, by, sz * rr);
+            g.addColorStop(0, `rgba(${col},0.95)`); g.addColorStop(0.45, `rgba(${col},0.55)`); g.addColorStop(1, `rgba(${col},0)`);
+            ctx.globalAlpha = Math.max(0, Math.min(1, ga * 1.6 - bi * 0.1)) * 0.92; ctx.fillStyle = g; ctx.fillRect(cx - rr, cy - rr, rr * 2, rr * 2);   // the pools arrive one after another
+          });
           if (FELT.fur) { ctx.globalAlpha = ga * (0.55 + 0.45 * fe); ctx.globalCompositeOperation = "overlay"; ctx.fillStyle = FELT.fur; ctx.fillRect(cx - rr, cy - rr, rr * 2, rr * 2); if (fe > 0.05) { ctx.globalAlpha = fe * 0.7; ctx.fillRect(cx - rr, cy - rr, rr * 2, rr * 2); } }
         }
         ctx.restore();
