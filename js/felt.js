@@ -26,12 +26,7 @@
       } else if (cs.color === LIME && !e.children.length && e.textContent.trim() && cs.webkitTextFillColor !== "rgba(0, 0, 0, 0)" && !e.closest("#opener, .felt-b, .felt-flat")) { e.__felt = 1; e.classList.add("felt-t"); }
     });
   }
-  /* hover: a brushed, lighter patch follows the pointer across the felt, and goes when it leaves */
-  addEventListener("pointermove", e => {
-    const t = e.target.closest && e.target.closest(".felt-b, .felt-t, .felt-flat"); if (!t) return;
-    const r = t.getBoundingClientRect(); t.style.setProperty("--fx", (e.clientX - r.left) + "px"); t.style.setProperty("--fy", (e.clientY - r.top) + "px");
-  }, { passive: true });
-  document.addEventListener("pointerout", e => { const t = e.target.closest && e.target.closest(".felt-b, .felt-t, .felt-flat"); if (t && !(e.relatedTarget && t.contains(e.relatedTarget))) { t.style.setProperty("--fx", "-900px"); t.style.setProperty("--fy", "-900px"); } });
+  /* 21 Dec: no hover effect on felt any more (the pointer is not tracked) */
   const idle = f => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 200));
   const go = () => { idle(run); setTimeout(() => idle(run), 1600); setTimeout(() => idle(run), 4500); };
   if (document.readyState === "complete") go(); else addEventListener("load", go);

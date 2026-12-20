@@ -10,12 +10,10 @@
     const L = (x1, y1, x2, y2, c) => `<line class="${c}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`, C = (r, c) => `<circle class="${c}" r="${r}"/>`;
     const draw = F => { let g = "";   // F: how far the lines run, in units (set from the size of the fold, so nothing is drawn far beyond it)
     g += L(-F, 0, F, 0, "sa-ax") + L(0, -F, 0, F, "sa-ax");                                             // the two centre lines
-    g += L(-F, -F, F, F, "sa-d") + L(-F, F, F, -F, "sa-d");                                             // diagonals
-    for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6, x = Math.cos(a) * 102, y = Math.sin(a) * 102, tx = -Math.sin(a), ty = Math.cos(a); g += L(x - tx * F, y - ty * F, x + tx * F, y + ty * F, k % 3 ? "sa-d" : "sa-s"); }   // twelve tangents: the "o" is what they leave in the middle
-    [102, 144.2, 204].forEach((r, i) => g += C(r, i ? "sa-d" : "sa-o"));                                // the "o", the ring through the square's corners, the double ring
+    [102, 204].forEach(d => { g += L(-F, -d, F, -d, "sa-s") + L(-F, d, F, d, "sa-s") + L(-d, -F, -d, F, "sa-s") + L(d, -F, d, F, "sa-s"); });   // the lines the "o" sits between, and the square round it, run out to the edges (21 Dec: nothing radiating, no ring drawn on the ball itself)
+    g += `<polygon class="sa-d" points="0,-144.2 144.2,0 0,144.2 -144.2,0"/>`;
+    [144.2, 204].forEach(r => g += C(r, "sa-d"));                                // the "o", the ring through the square's corners, the double ring
     for (let r = 306, k = 0; r < F; r *= k++ % 2 ? 1.5 : 4 / 3) g += C(Math.round(r), "sa-f");   // rings going on outward (306, 408, 612, 816 …), far enough to fill the fold when the ball is small
-    g += `<rect class="sa-s" x="-204" y="-204" width="408" height="408"/>`;
-    for (let k = 0; k < 72; k++) { const a = k * Math.PI / 36, c = Math.cos(a), s = Math.sin(a), r2 = k % 6 ? 112 : 122; g += L(c * 106, s * 106, c * r2, s * r2, "sa-t"); }   // a protractor round the "o"
     for (let x = 51; x <= Math.min(1224, F); x += 51) { const h = x % 204 ? 4 : 9; g += L(x, -h, x, h, "sa-t") + L(-x, -h, -x, h, "sa-t") + L(-h, x, h, x, "sa-t") + L(-h, -x, h, -x, "sa-t"); }   // a scale along both centre lines
     [[102, 102], [204, 204], [144.2, 0], [204, 0], [306, 0], [408, 0]].forEach(([x, y]) => { const pts = y ? [[x, y], [-x, y], [x, -y], [-x, -y]] : [[x, 0], [-x, 0], [0, x], [0, -x]]; pts.forEach(([a, b]) => g += `<rect class="sa-n" x="${a - 3.5}" y="${b - 3.5}" width="7" height="7"/>`); });   // small open squares where lines meet
     return g; };

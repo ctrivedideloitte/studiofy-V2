@@ -27,6 +27,8 @@
   btn.type = "button"; btn.className = "snd"; btn.innerHTML = `<i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span></span>`;
   const label = btn.querySelector("span");
   document.body.appendChild(btn);
+  /* 21 Dec menu: on desktop the sound bars sit at the right end of the menu pill (the header is written by js/app.js, which may run after this) */
+  if (matchMedia("(min-width: 861px)").matches) { let n = 0; const dock = () => { const bar = document.querySelector(".header .bar"); if (bar) { bar.appendChild(btn); btn.classList.add("in-bar"); } else if (++n < 60) setTimeout(dock, 100); }; dock(); }
   function paint() { btn.classList.toggle("on", want); btn.classList.toggle("off", !want); btn.setAttribute("aria-pressed", String(want)); btn.setAttribute("aria-label", want ? "Background music is on. Turn it off" : "Background music is off. Turn it on"); label.textContent = want ? "Sound on" : "Sound off"; }
   let pulseT = 0;
   const pulse = () => { btn.classList.add("pulse"); clearTimeout(pulseT); pulseT = setTimeout(() => btn.classList.remove("pulse"), 4000); };
