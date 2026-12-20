@@ -7,7 +7,7 @@
 <meta name="description" content="Studiofy: to take a hard problem and leave it simple, useful and beautiful. 240 designers, one creative practice.">
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/styles.css?v=1797765790">
+<link rel="stylesheet" href="css/styles.css?v=1797769549">
 <link rel="stylesheet" href="css/wave1.css?v=1810502200">
 <link rel="stylesheet" href="css/wave2.css?v=1810502202">
 <link rel="stylesheet" href="css/wave4.css?v=1810502200">
@@ -30,6 +30,20 @@
 </head>
 <body data-page="home">
 
+<!-- 20 Dec: the felt's edge: roughened into fuzz and lit like the rim of a tennis ball -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="feltEdge" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="2.4" result="b"/>
+  <feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1.22" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="55"/></feDiffuseLighting>
+  <feComposite in="d" in2="l" operator="arithmetic" k1="1" k2="0" k3="0" k4="0"/>
+</filter><filter id="feltEdgeT" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="1.1" result="b"/>
+  <feDiffuseLighting in="b" surfaceScale="1.6" diffuseConstant="1.22" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="55"/></feDiffuseLighting>
+  <feComposite in="d" in2="l" operator="arithmetic" k1="1" k2="0" k3="0" k4="0"/>
+</filter></svg>
 <main id="main">
 
   <!-- F1 · Showreel behind the opener strip. On scroll it shrinks into the corner chip and the statement fold slides up under it.
@@ -119,7 +133,7 @@
 <script src="js/teamwall.js?v=1797759183"></script>
 <script src="js/folds.js?v=1797758552"></script>
 <script src="js/perf.js?v=1797757684"></script>
-<script src="js/app.js?v=1797767850"></script>
+<script src="js/app.js?v=1797769518"></script>
 <script src="js/wave1.js?v=1797766187"></script>
 <script src="js/grass.js?v=1797764994"></script>
 <script src="js/felt.js?v=1797765790"></script>

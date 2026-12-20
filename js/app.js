@@ -498,7 +498,7 @@
       const ra = lerp(rd, R + 1.5, fe);
       { /* 20 Dec: the circle is the gradient tennis ball (photographs, assets/balls). Small and far away it is plain lime felt;
            number by number the real ball comes through */
-        const rr = Math.max(0.6, ra), ga = soft(prog || 0), limeA = FELT.ballA ? 1 - soft(Math.max(0, Math.min(1, (ga - 0.6) / 0.4))) : 1, D = rr * 2.06;
+        const rr = Math.max(0.6, ra), ga = 1, limeA = FELT.ballA ? 0 : 1, D = rr * 2.2;   // the same ball from the first number to the last; drawn a touch larger than the circle so nothing dark shows round it
         if (limeA > 0.01) { ctx.save(); ctx.globalAlpha = limeA; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, TAU); ctx.clip(); ctx.fillStyle = FELT.lime || `rgb(${LIME[0]},${LIME[1]},${LIME[2]})`; ctx.fillRect(cx - rr, cy - rr, rr * 2, rr * 2); ctx.restore(); }
         if (FELT.ballA && ga > 0.01) { ctx.save(); ctx.globalAlpha = ga; ctx.drawImage(FELT.ballA, cx - D / 2, cy - D / 2, D, D); ctx.restore(); }
       }
@@ -511,7 +511,7 @@
       }
       setLinks(spots, rd, lw > 0.85 && spots.length >= SF.studios.length);
       { /* from the seven studios on, the same ball with the Studiofy wordmark pressed into it takes over (a photograph, like the ball under it) */
-        const da = Math.max(soft(lw), fe), D = Math.max(0.6, ra) * 2.06;
+        const da = Math.max(soft(lw), fe), D = Math.max(0.6, ra) * 2.2;
         if (FELT.ballB && da > 0.01) { ctx.save(); ctx.globalAlpha = da; ctx.drawImage(FELT.ballB, cx - D / 2, cy - D / 2, D, D); ctx.restore(); }
       }
     }
