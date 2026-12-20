@@ -116,7 +116,7 @@
 .bd-art { grid-row: 1; }
 
 /* 20 Dec: the construction drawing of the "o" behind the numbers fold, opened by holding the pointer on the ball at "1 connected studio" (js/statarch.js). Lines only, in ink on the grey stage. */
-.stat-arch { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: 0; }
+.stat-arch { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: 0; clip-path: circle(0px at 50% 50%); }
 .stat-arch svg { position: absolute; left: var(--ax, 50%); top: var(--ay, 50%); width: var(--as, 50vh); height: var(--as, 50vh); transform: translate(-50%, -50%); overflow: visible; display: block; }
 .stat-arch svg * { fill: none; vector-effect: non-scaling-stroke; stroke-width: 1; stroke: rgba(11, 11, 10, 0.34); }
 .stat-arch .sa-d { stroke-dasharray: 3 5; }
@@ -126,4 +126,4 @@
 .stat-arch .sa-o { stroke: rgba(11, 11, 10, 0.75); stroke-width: 1.5; }
 .stat-arch .sa-t { stroke: rgba(11, 11, 10, 0.5); }
 .stat-arch .sa-n { stroke: rgba(11, 11, 10, 0.7); }
-.stat-arch #saRing { fill: #fff; stroke: none; }
+.stat-arch.sm .sa-t, .stat-arch.sm .sa-n { display: none; }   /* round a small ball the fine marks would only be a smudge */

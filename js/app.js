@@ -498,7 +498,7 @@
       const ra = lerp(rd, R + 1.5, fe);
       { /* 20 Dec: the circle is the gradient tennis ball (photographs, assets/balls). Small and far away it is plain lime felt;
            number by number the real ball comes through */
-        const rr = Math.max(0.6, ra), ga = 1, limeA = FELT.ballA ? 0 : 1, D = rr * 2.2;   // the same ball from the first number to the last; drawn a touch larger than the circle so nothing dark shows round it
+        const rr = Math.max(0.6, ra), ga = 1, limeA = FELT.ballA ? 0 : 1, D = rr * 2.2; window.__sfBallR = rr * 1.1;   // the same ball from the first number to the last; drawn a touch larger than the circle so nothing dark shows round it
         if (limeA > 0.01) { ctx.save(); ctx.globalAlpha = limeA; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, TAU); ctx.clip(); ctx.fillStyle = FELT.lime || `rgb(${LIME[0]},${LIME[1]},${LIME[2]})`; ctx.fillRect(cx - rr, cy - rr, rr * 2, rr * 2); ctx.restore(); }
         if (FELT.ballA && ga > 0.01) { ctx.save(); ctx.globalAlpha = ga; ctx.drawImage(FELT.ballA, cx - D / 2, cy - D / 2, D, D); ctx.restore(); }
       }
