@@ -193,7 +193,7 @@
   let ballsLoad = null;
   const loadBalls = () => ballsLoad || (ballsLoad = new Promise(res => {
     if (window.SFBalls) return res(true);
-    const sc = document.createElement("script"); sc.src = "js/balls3d.js?v=1797761038"; sc.onload = () => res(!!window.SFBalls); sc.onerror = () => res(false); document.head.appendChild(sc);
+    const sc = document.createElement("script"); sc.src = "js/balls3d.js?v=1797761961"; sc.onload = () => res(!!window.SFBalls); sc.onerror = () => res(false); document.head.appendChild(sc);
   }));
   $$(".bookend").forEach(bk => {
     const conn = navigator.connection || {};
