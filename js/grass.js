@@ -29,7 +29,7 @@
         float cx = h * (1.0 - cos(a * t)) / a, cy = h * sin(a * t) / a;                             // a blade bent on an even curve, root fixed
         vec2 n = vec2(cos(a * t), sin(a * t));
         float taper = 1.0 - pow(t, 1.7);
-        float gy = uGround - 7.0 * (1.0 - aB.z);                                                    // back rows stand a little higher up
+        float gy = uGround + 4.0;                                                    // back rows stand a little higher up
         vec2 p = vec2(x + cx, gy - cy) + n * aV.x * w * 0.5 * taper;
         gl_Position = vec4(p.x / uRes.x * 2.0 - 1.0, 1.0 - p.y / uRes.y * 2.0, 0.0, 1.0);
         vT = t; vSide = aV.x; vRand = aB.y; vLayer = aB.z; vFace = aB.w; vTilt = a * t;
@@ -38,13 +38,14 @@
       precision mediump float;
       in float vT, vSide, vRand, vLayer, vFace, vTilt; out vec4 o;
       void main() {
-        vec3 root = vec3(0.20, 0.36, 0.06), mid = mix(vec3(0.33, 0.60, 0.09), vec3(0.52, 0.78, 0.10), vRand), tip = mix(vec3(0.70, 0.88, 0.22), vec3(0.80, 0.80, 0.36), vFace * vFace);
-        vec3 c = mix(root, mid, smoothstep(0.0, 0.45, vT)); c = mix(c, tip, smoothstep(0.55, 1.0, vT));
-        c *= mix(0.50, 1.0, smoothstep(0.0, 0.5, vT));                         // shade down among the roots
-        c *= 1.0 - 0.16 * (1.0 - abs(vSide));                                   // the centre vein
-        c *= 0.86 + 0.22 * vFace + 0.10 * sin(vTilt * 1.4 + vFace * 6.0);       // each blade faces the light a little differently, more so as it bends
-        c += vec3(0.16, 0.20, 0.02) * smoothstep(0.35, 1.0, vT) * (0.4 + 0.6 * vRand);   // light coming through the thin upper blade
-        c *= mix(0.62, 1.0, vLayer);                                            // rows further back sit in shade
+        /* 20 Dec (3): the grass grows out of the footer itself: its roots are exactly the footer lime (#c6f31e), no soil, no dark line */
+        vec3 root = vec3(0.776, 0.953, 0.118), mid = mix(vec3(0.60, 0.80, 0.07), vec3(0.72, 0.91, 0.10), vRand), tip = mix(vec3(0.80, 0.96, 0.22), vec3(0.88, 0.98, 0.40), vFace * vFace);
+        vec3 c = mix(root, mid, smoothstep(0.08, 0.55, vT)); c = mix(c, tip, smoothstep(0.55, 1.0, vT));
+        float body = smoothstep(0.1, 0.5, vT);                                   // the shading below fades out to nothing at the root
+        c *= 1.0 - 0.12 * (1.0 - abs(vSide)) * body;                                   // the centre vein
+        c *= mix(1.0, 0.88 + 0.18 * vFace + 0.08 * sin(vTilt * 1.4 + vFace * 6.0), body);       // each blade faces the light a little differently, more so as it bends
+        c += vec3(0.06, 0.05, 0.02) * smoothstep(0.35, 1.0, vT) * (0.4 + 0.6 * vRand);   // light coming through the thin upper blade
+        c *= mix(1.0, mix(0.84, 1.0, vLayer), body);                                            // rows further back sit in shade
         o = vec4(c, 1.0);
       }`;
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
@@ -67,7 +68,7 @@
       const pad = 20, per = innerWidth < 700 ? 1.3 : 2.4; blades = [];
       for (let l = 0; l < 4; l++) for (let x = pad; x < W - pad; x += (1 / per) * 4 * (0.5 + Math.random())) {
         const edge = Math.min(1, Math.min(x - pad, W - pad - x) / 46), layer = l / 3;
-        blades.push({ x, h: (16 + Math.random() * 30) * (0.4 + 0.6 * edge) * (1.12 - 0.22 * layer), w: 2.6 + Math.random() * 2.6, lean: (Math.random() - 0.5) * 0.55, ph: Math.random() * 6.28, rnd: Math.random(), layer, face: Math.random(), a: 0, v: 0, k: 55 + Math.random() * 55, side: Math.random() < 0.5 ? -1 : 1 });
+        blades.push({ x, h: (10 + Math.random() * 12) * (0.4 + 0.6 * edge) * (1.1 - 0.2 * layer), w: 2.6 + Math.random() * 2.6, lean: (Math.random() - 0.5) * 0.55, ph: Math.random() * 6.28, rnd: Math.random(), layer, face: Math.random(), a: 0, v: 0, k: 55 + Math.random() * 55, side: Math.random() < 0.5 ? -1 : 1 });
       }
       N = blades.length; const inst = new Float32Array(N * 8); bend = new Float32Array(N);
       blades.forEach((b, i) => inst.set([b.x, b.h, b.w, b.lean, b.ph, b.rnd, b.layer, b.face], i * 8));
