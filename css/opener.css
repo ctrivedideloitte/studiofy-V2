@@ -58,9 +58,19 @@ html.op-pre body::after { content: ""; position: fixed; inset: 0; z-index: 299; 
 #opener.strip:not(.top) { pointer-events: auto; }
 #opener.strip:not(.top):not(.closing) { transition: height 400ms cubic-bezier(1, 0, 0.47, 1.25), transform 400ms cubic-bezier(1, 0, 0.47, 1.25); }
 @media (hover: hover) { #opener.strip:not(.top):hover { height: 73px; transform: translateY(calc(var(--op-mid, 0px) - 6px)); } }
-.op-roll { display: inline; }
-.op-roll > span + span { display: none; }
 .op-col .op-roll, .op-col .op-roll > span { font-weight: inherit; font-size: inherit; line-height: inherit; }
 
 .op-am .op-amp { width: 21px; height: 30px; }
 .op-sfl .op-sf { width: 79px; height: 20px; }
+
+/* 20 Dec: the hover he liked is back on top of the grow: words roll over and the logos pop */
+.op-roll { display: inline-grid; overflow: hidden; vertical-align: top; }
+.op-roll > span { grid-area: 1 / 1; display: block; transition: transform 520ms cubic-bezier(0.76, 0, 0.24, 1); }
+.op-roll > span + span { transform: translateY(105%); }
+.op-col:hover .op-roll > span:first-child { transform: translateY(-105%); }
+.op-col:hover .op-roll > span + span { transform: translateY(0); }
+.op-team b .op-roll > span { transition-delay: 60ms; }
+.op-amp { transition: transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.op-col:hover .op-amp { transform: rotate(-8deg) scale(1.14); }
+.op-col:hover .op-sf { transform: rotate(-4deg) scale(1.12); }
+@media (prefers-reduced-motion: reduce) { .op-roll > span, .op-amp { transition: none; } }

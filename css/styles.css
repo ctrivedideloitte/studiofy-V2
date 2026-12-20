@@ -1314,7 +1314,7 @@ html.embed .header, html.embed .mobile-menu, html.embed .skip, html.embed .reel-
 .stat-when { position: absolute; right: clamp(20px, 3vw, 44px); bottom: clamp(16px, 2.4vh, 28px); margin: 0; font-size: 12px; letter-spacing: 0.01em; color: rgba(11, 11, 10, 0.55); z-index: 3; pointer-events: none; }
 
 /* 20 Dec footer: smaller, a short what-is with two links, and a toy strip along the bottom of the green box */
-.footer-panel { padding: clamp(22px, 3vw, 44px) clamp(22px, 3.2vw, 48px) 0; grid-template-columns: 1.4fr 1fr; row-gap: clamp(18px, 2.4vw, 32px); }
+.footer-panel { padding: clamp(22px, 3vw, 44px) clamp(22px, 3.2vw, 48px); grid-template-columns: 1.4fr 1fr; row-gap: clamp(18px, 2.4vw, 32px); }
 .footer-panel nav a { font-size: clamp(1.25rem, 1.9vw, 1.9rem); line-height: 1.12; }
 .footer-panel .fine { max-width: 42ch; font-size: 0.98rem; line-height: 1.45; color: rgba(11, 11, 10, 0.78); }
 .foot-more { display: flex; flex-wrap: wrap; gap: 8px; }

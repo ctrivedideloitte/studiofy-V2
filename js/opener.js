@@ -31,7 +31,7 @@
      The summit is what sits dead centre once the word has shrunk into it. */
   /* the &more band: its mark, the summit name in spaced capitals, a rule, the dates and the city; then the team line */
   /* the strip repeats four parts in a fixed order: Studiofy, the team line, the &more summit tag, the studio in numbers */
-  const roll = t => `<span class="op-roll"><span>${t}</span></span>`;
+  const roll = t => `<span class="op-roll"><span>${t}</span><span aria-hidden="true">${t}</span></span>`;
   const stat = re => { const r = ((window.SF && SF.stats) || []).find(x => re.test(x[1])); return r ? r[0] : ""; };
   const nStudios = stat(/studio/) || "7", nDesigners = stat(/designer/) || "247";
   const PARTS = [

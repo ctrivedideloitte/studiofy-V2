@@ -83,10 +83,15 @@
     /* the numbers fold: every fresh swipe moves exactly one number on (or back); the swipe's tail does nothing */
     const st = window.__sfStat;
     if (st && st.sec && Math.abs(st.sec.getBoundingClientRect().top + scrollY - f.top) < 4) {
-      const S = st.stops(); let k = 0; S.forEach((v, j) => { if (Math.abs(v - y) < Math.abs(S[k] - y)) k = j; });
+      const S = st.stops();
+      if (y < S[0] - 2 && dir > 0) { if (fresh) { edgeKey = ""; jump(S[0]); } return; }                 // arriving: the first number first, never skipped
+      if (y > S[S.length - 1] + 2 && dir < 0) { if (fresh) { edgeKey = ""; jump(S[S.length - 1]); } return; }
+      let k = 0; S.forEach((v, j) => { if (Math.abs(v - y) < Math.abs(S[k] - y)) k = j; });
       const nk = k + (dir > 0 ? 1 : -1);
       if (nk >= 0 && nk < S.length) { if (fresh) { edgeKey = ""; jump(S[nk]); } return; }
-      if (y < S[0] - 2 && dir > 0) { if (fresh) jump(S[0]); return; }
+      /* past the last number (or before the first): one swipe leaves the fold straight away, no slow glide through its tail */
+      if (fresh) { const nb = dir > 0 ? F[i + 1] : F[i - 1]; edgeKey = ""; jump(nb ? (dir > 0 ? nb.top : nb.end) : (dir > 0 ? f.end : f.top)); }
+      return;
     }
     const atEnd = dir > 0 && y >= f.end - 1, atStart = dir < 0 && y <= f.top + 1;
     if (atEnd || atStart) {

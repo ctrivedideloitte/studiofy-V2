@@ -186,7 +186,6 @@
           <p class="fine">Studiofy is the design studio inside Deloitte India: ${fStat(/designer/, "247")} designers in ${fStat(/studio/, "7")} studios, working as one team, from the first interview to the last pixel.</p>
           <div class="foot-more"><a href="about.html">What is Studiofy <span aria-hidden="true">→</span></a><a href="service-catalogue.html">What we do <span aria-hidden="true">→</span></a></div></div>
         <nav aria-label="Footer">${links.map(l => `<a href="${l[0]}">${l[1]}.</a>`).join("")}</nav>
-        <div class="foot-play" aria-hidden="true">${FOOT_TOYS}</div>
       </div>
       <div class="footer-bottom"><span>© Studiofy · Deloitte India. Draft.</span><span>A studio inside Deloitte India.</span></div>
     </footer>`;
