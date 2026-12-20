@@ -133,7 +133,7 @@
   }
   function words() {
     if (sel < 0) info.innerHTML = coarse ? "Touch and drag across the dots to meet us. Pick a craft to see how we are made up." : "Move over the dots to meet us. Pick a craft to see how we are made up.";
-    else { const c = crafts[sel]; info.innerHTML = `<b>${esc(c.name)}.</b> ${c.n} designers. ${esc(c.line)} <a class="link-arrow" href="service-catalogue.html">The service catalogue</a>`; }
+    else { const c = crafts[sel]; info.innerHTML = `<b>${esc(c.name)}.</b> ${c.n} designers. ${esc(c.line)} <a class="link-arrow" href="services.html">The service catalogue</a>`; }
   }
   function select(k) {
     sel = k === sel ? -1 : k;

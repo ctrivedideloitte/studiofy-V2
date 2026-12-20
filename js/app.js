@@ -105,7 +105,7 @@
 
   /* ---------- chrome ---------- */
   /* the menu, as in the IA of 16 Dec: Home, About, Work, Service catalogue, Crafts, News & events. How we work is shelved: the page is still in the folder, nothing links to it. */
-  const links = [["about.html", "About", "about"], ["work.html", "Work", "work"], ["services.html", "Services", "services"], ["service-catalogue.html", "Service catalogue", "service"], ["skills.html", "Crafts", "skills"], ["news.html", "News & events", "news"]];
+  const links = [["about.html", "About", "about"], ["work.html", "Work", "work"], ["services.html", "Services", "services"], ["skills.html", "Crafts", "skills"], ["news.html", "News & events", "news"]];
   const navKey = { case: "work", event: "news", article: "news" }[page] || page;
   const cur = k => (k === navKey ? ' aria-current="page"' : "");
   document.body.insertAdjacentHTML("afterbegin", `
@@ -184,7 +184,7 @@
       <div class="footer-panel">
         <div class="stack foot-about" style="--gap:1.2rem"><img class="foot-logo" src="assets/logo-word-black.png?v=4" alt="Studiofy" width="197" height="50">
           <p class="fine">Studiofy is the design studio inside Deloitte India: ${fStat(/designer/, "247")} designers in ${fStat(/studio/, "7")} studios, working as one team, from the first interview to the last pixel.</p>
-          <div class="foot-more"><a href="about.html">What is Studiofy <span aria-hidden="true">→</span></a><a href="service-catalogue.html">What we do <span aria-hidden="true">→</span></a></div></div>
+          <div class="foot-more"><a href="about.html">What is Studiofy <span aria-hidden="true">→</span></a><a href="services.html">What we do <span aria-hidden="true">→</span></a></div></div>
         <nav aria-label="Footer">${links.map(l => `<a href="${l[0]}">${l[1]}.</a>`).join("")}</nav>
       </div>
       <div class="footer-bottom"><span>© Studiofy · Deloitte India. Draft.</span><span>A studio inside Deloitte India.</span></div>

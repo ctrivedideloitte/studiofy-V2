@@ -128,3 +128,32 @@
   .svc-top { padding-top: 110px; }
 }
 @media (prefers-reduced-motion: reduce) { .svc .button { transition: none; } }
+
+/* 21 Dec: one page for the plays (the service catalogue is folded into this one). Order: the opening, then each play as its own screen, then where each play
+   comes in, then the ask. Each play fills a screen in three columns: what it is | why and when | what we offer and the proof. */
+.svc-hero { min-height: 100svh; box-sizing: border-box; padding-top: clamp(130px, 17vh, 190px); align-content: center; }
+.svc .hero__body { max-width: none; }                                    /* the opening paragraph runs edge to edge, three lines on a desktop */
+.svc .hero__body p { text-wrap: pretty; }
+.svc-journey { padding-top: clamp(70px, 10vh, 130px); }
+.svc .svc-proj { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+.svc .svc-proj h4 { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.svc .svc-proj ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.svc .svc-proj li { padding: 6px 12px; border-radius: 99px; font-size: 0.86rem; font-weight: 500; box-shadow: inset 0 0 0 1px var(--svc-rule); }
+.svc .svc-col { display: grid; gap: clamp(22px, 3vh, 34px); align-content: start; min-width: 0; }
+.svc .service__intro .actions { margin-top: 10px; }
+@media (min-width: 62rem) {
+  .svc .service { min-height: 100svh; box-sizing: border-box; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.2fr); gap: clamp(28px, 3vw, 52px); align-items: start;
+    padding-top: calc(var(--svc-top) + var(--svc-nav-h) + 30px); padding-bottom: 34px; }
+  .svc .service__intro { position: static; gap: 14px; }
+  .svc .service__intro h2 { font-size: clamp(1.8rem, 2.9vw, 2.9rem); }
+  .svc .service__outcome { padding: 12px 16px; font-size: clamp(1rem, 1.15vw, 1.15rem); }
+  .svc .service__lead { font-size: clamp(0.98rem, 1.1vw, 1.12rem); }
+  .svc .service__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: clamp(28px, 3vw, 52px); max-width: none; align-items: start; }
+  .svc .service .offer div { grid-template-columns: minmax(0, 2fr) minmax(0, 3.4fr); padding: 11px 0; gap: 4px 18px; }
+  .svc .service .offer dd, .svc .service .block p, .svc .service .callout li { font-size: 0.92rem; line-height: 1.42; }
+  .svc .service .offer dt { font-size: 0.95rem; }
+  .svc .service .question { font-size: 1.05rem; line-height: 1.35; }
+  .svc .service .block h3, .svc .service .callout h3 { font-size: 1.25rem; }
+  .svc .service .case { padding: 18px 20px; }
+  .svc .service .case h4 { font-size: 1.15rem; }
+}

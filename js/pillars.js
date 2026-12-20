@@ -10,7 +10,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => 1 - Math.pow(1 - t, 3);
-  const pillars = (SF.pillars || [1, 2, 3, 4, 5, 6].map(i => ["Pillar name", "One line about this pillar goes here. Dummy text."])).map((c, i) => ({ name: c[0], line: c[1], so: c[2] || "", href: "service-catalogue.html#p" + (i + 1) }));   // each pillar opens its own fold of the service catalogue
+  const pillars = (SF.pillars || [1, 2, 3, 4, 5, 6].map(i => ["Pillar name", "One line about this pillar goes here. Dummy text."])).map((c, i) => ({ name: c[0], line: c[1], so: c[2] || "", href: "services.html#" + ["prioritize", "innovate", "modernize", "reinvent-with-ai", "assess-optimize", "scale"][i] }));   // each pillar opens its own play on the Services page (the catalogue is merged into it)
   const arrow = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h10M7 2l4 4-4 4"/></svg>';
 
   /* a picture waits behind every pillar: it comes up on hover, and the pillar leans towards the pointer. Stand-in pictures until each pillar has its own image or film */

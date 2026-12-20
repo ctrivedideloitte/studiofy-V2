@@ -20,7 +20,7 @@
   word.innerHTML = CUTS.slice(1).map((c, i) => `<span style="clip-path:inset(-10% ${(100 - c).toFixed(2)}% -10% ${CUTS[i]}%)"><img src="assets/logo-word-black.svg?v=1" alt=""></span>`).join("");
   word.setAttribute("aria-label", "Studiofy");
   const track = document.createElement("div"); track.className = "op-track";
-  const links = [["about.html", "About"], ["work.html", "Work"], ["service-catalogue.html", "Service catalogue"], ["skills.html", "Crafts"], ["news.html", "News & events"]];
+  const links = [["about.html", "About"], ["work.html", "Work"], ["services.html", "Services"], ["skills.html", "Crafts"], ["news.html", "News & events"]];
   const bar = document.createElement("div"); bar.className = "op-bar";
   bar.innerHTML = `<a class="op-home" href="index.html" aria-label="Studiofy home"><img src="${LOGO}" alt="Studiofy"></a><nav aria-label="Main">${links.map(l => `<a href="${l[0]}">${l[1]}</a>`).join("")}</nav>`;
   el.append(word, track, bar);
