@@ -115,13 +115,15 @@
 .bd-copy { grid-row: 1; align-self: center; }
 .bd-art { grid-row: 1; }
 
-/* 20 Dec: the same drawing behind the numbers fold, built by holding the pointer on the green ball at "1 connected studio" (js/statarch.js); ink lines on the grey stage */
-.stat-arch { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; --p: 0; opacity: clamp(0, calc(var(--p) * 12), 1); }
-.stat-arch [style*="--a"] { --t: clamp(0, calc((var(--p) - var(--a)) / var(--b, 0.12)), 1); }
-.stat-arch svg { position: absolute; left: var(--ax, 50%); top: var(--ay, 50%); width: var(--as, 100vh); height: var(--as, 100vh); transform: translate(-50%, -50%); overflow: visible; display: block; }
-.stat-arch .bd-g { stroke: rgba(11, 11, 10, 0.34); }
-.stat-arch .bd-gd { stroke: rgba(11, 11, 10, 0.3); }
-.stat-arch .bd-gd.solid { stroke: rgba(11, 11, 10, 0.42); }
-.stat-arch .bd-out, .stat-arch.stat-arch .bd-v-pyr .bd-out { stroke: #0b0b0a; stroke-width: 2.5; }
-.stat-arch .bd-a { fill: var(--stat-bg); stroke: #0b0b0a; }
-.stat-arch .bd-dim { fill: rgba(11, 11, 10, 0.6); }
+/* 20 Dec: the construction drawing of the "o" behind the numbers fold, opened by holding the pointer on the ball at "1 connected studio" (js/statarch.js). Lines only, in ink on the grey stage. */
+.stat-arch { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: 0; }
+.stat-arch svg { position: absolute; left: var(--ax, 50%); top: var(--ay, 50%); width: var(--as, 50vh); height: var(--as, 50vh); transform: translate(-50%, -50%); overflow: visible; display: block; }
+.stat-arch svg * { fill: none; vector-effect: non-scaling-stroke; stroke-width: 1; stroke: rgba(11, 11, 10, 0.34); }
+.stat-arch .sa-d { stroke-dasharray: 3 5; }
+.stat-arch .sa-f { stroke-dasharray: 1 6; stroke: rgba(11, 11, 10, 0.3); }
+.stat-arch .sa-ax { stroke-dasharray: 14 4 2 4; stroke: rgba(11, 11, 10, 0.5); }
+.stat-arch .sa-s { stroke: rgba(11, 11, 10, 0.4); }
+.stat-arch .sa-o { stroke: rgba(11, 11, 10, 0.75); stroke-width: 1.5; }
+.stat-arch .sa-t { stroke: rgba(11, 11, 10, 0.5); }
+.stat-arch .sa-n { stroke: rgba(11, 11, 10, 0.7); }
+.stat-arch #saRing { fill: #fff; stroke: none; }
