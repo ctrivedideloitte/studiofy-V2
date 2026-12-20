@@ -1338,3 +1338,8 @@ html.embed .header, html.embed .mobile-menu, html.embed .skip, html.embed .reel-
 /* 20 Dec: grass along the top of the green footer box (js/grass.js); it sits in front of the balls so they rest in it */
 .footer-panel { position: relative; }
 .foot-grass { position: absolute; left: 0; top: -78px; width: 100%; height: 88px; z-index: 81; pointer-events: none; }
+
+/* 20 Dec: tennis-ball felt on the lime (js/felt.js adds the classes) */
+.felt-t { background: #c6f31e url(../assets/felt-lime.webp) 0 0 / 190px; -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; }
+.felt-b { background-image: url(../assets/felt-lime.webp) !important; background-size: 260px !important; }
+.bd-band { fill: url(#bdFelt); }

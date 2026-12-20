@@ -81,7 +81,7 @@
     }
     function step(dt) {
       const r = cv.getBoundingClientRect(), ground = r.top + TOP, balls = (window.__sfBalls ? window.__sfBalls() : []).filter(b => b.mode !== "hidden" && b.y + b.r > ground - 50);
-      const px = ptr.x - r.left, pNear = ptr.y > r.top - 20 && ptr.y < r.bottom + 10;
+      const px = ptr.x - r.left, pNear = ptr.y > r.top + 30 && ptr.y < r.bottom + 24;
       for (let i = 0; i < N; i++) {
         const b = blades[i]; let target = 0;
         for (const ball of balls) {
@@ -91,11 +91,11 @@
           const press = 1 - Math.max(0, clear) / b.h, dir = ad < 3 ? b.side : Math.sign(dx);
           target += dir * press * 1.5 + (ball.vx || 0) * 0.0009 * press;       // pressed out from under the ball, brushed along by its roll
         }
-        if (pNear) { const d = b.x - px, q = Math.abs(d); if (q < 50) target += (1 - q / 50) * (Math.sign(d) * 0.5 + ptr.vx * 0.012); }
+        if (pNear) { const d = b.x - px, q = Math.abs(d); if (q < 90) { const f = 1 - q / 90; target += f * f * (Math.sign(d) * 0.35 + Math.max(-1.1, Math.min(1.1, ptr.vx * 0.05))); } }   // a hand passing over: the blades lie over the way it moves, and part around it
         b.v += ((target - b.a) * b.k - b.v * 8.5) * dt; b.a += b.v * dt;         // a damped spring: swings back, overshoots a touch, settles
         bend[i] = b.a;
       }
-      ptr.vx *= 0.85;
+      ptr.vx *= 0.9;
     }
     function draw(now) {
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);

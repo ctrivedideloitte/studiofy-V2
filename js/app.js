@@ -368,6 +368,8 @@
     const stats = [...SF.stats].map(x => ({ raw: x, ...parse(x[0]) })), n = stats.length;   // shown in the order set at /admin, ending on the studios before "1 connected studio"
     /* the closing stop: after the last metric the circles become one circle, and the answer is one connected studio (the number of cities comes from the studios list) */
     const cityWord = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][SF.studios.length] || String(SF.studios.length);
+    const FELT = { lime: null, fur: null };
+    [["lime", "assets/felt-lime.webp"], ["fur", "assets/felt-fur.webp"]].forEach(([k, src]) => { const im = new Image(); im.onload = () => { const pc = document.createElement("canvas"); pc.width = pc.height = 256; pc.getContext("2d").drawImage(im, 0, 0, 256, 256); FELT[k] = ctx.createPattern(pc, "repeat"); dispatchEvent(new Event("resize")); }; im.src = src; });
     const FY_MARK = new Path2D("M36.1738 30C47.3597 30 52.1885 36.287 52.1885 43.3174V52.7812H42.4512V44.1279C42.4511 40.0046 40.5195 37.6387 36.335 37.6387C32.07 37.6388 30.2998 40.0726 30.2998 44.2637V57.9189H58.3496V38.9902H68.8115V59.2705C68.8115 63.3939 71.0645 65.4891 75.4902 65.4893C80.2382 65.4893 83.5381 62.8533 83.5381 59.2705V38.9902H94V73.1279C94 82.5242 85.9522 88 75.8125 88C64.2245 88 58.3498 82.66 58.3496 74.0752H68.0869C68.0871 77.9956 70.8232 80.4286 76.2949 80.4287C80.0771 80.4287 83.538 77.6576 83.5381 73.2637V67.8555C82.0896 70.8298 77.7439 72.5879 72.835 72.5879C65.9957 72.5879 60.5811 69.3658 58.8965 64.1377H30.2998V73.1289H19.999V43.3848C19.999 36.2193 24.5859 30.0001 36.1738 30Z");
     const FIN = { num: "1", label: "connected studio", note: "" }, U = n + 1;   // the seven studios were just counted, so no city line here
     /* the second design ("List"): every number stays in one fixed column; the one being read turns dark and its label slides in beside it */
@@ -412,7 +414,7 @@
     const sizeUp = () => {
       const r = cv.parentElement.getBoundingClientRect(); W = Math.max(10, r.width); H = Math.max(10, r.height); dpr = Math.min(2, devicePixelRatio || 1);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      R = Math.min(W, H) * 0.46;
+      R = Math.min(W, H) * 0.37;   // 20 Dec: the circle is a fifth smaller
       cap = Math.max(500, Math.min(6500, Math.round(Math.PI * R * R / 52)));
       Ni = stats.map(s => Math.max(1, Math.round(vmin * Math.pow(cap / vmin, Math.log(s.v / vmin) / Math.log(vmax / vmin)))));
       Ni[n - 1] = SF.studios.length + 1;                                         // the last count is the empty green circle and one black circle for each studio
@@ -463,7 +465,7 @@
     /* For small counts the circles stand evenly round the green one in a single ring, so a count of 9 really is nine circles: the green one and eight round it.
        The ring and the grid meet at 13 (the green circle and twelve round it): there the grid's inner six circles slide out to join the ring, so nothing jumps. */
     const NR = 13, CR = 1 / (((Math.sqrt(3) + RAD) / RAD - 1) * Math.sin(Math.PI / 12));
-    function drawDots(Nc, merge, rot, fin) {
+    function drawDots(Nc, merge, rot, fin, prog) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       const e = soft(merge), cx = W / 2, cy = H / 2, fe = soft(fin), k1 = 1 - e;
       ctx.fillStyle = `rgb(${INKc[0]},${INKc[1]},${INKc[2]})`; ctx.beginPath();
@@ -491,7 +493,20 @@
       ctx.fill();
       /* the green circle is the first circle of the pattern itself, at its centre and exactly the same size as all the others; at the very end it is the one that grows, outwards, until it is the whole circle */
       const ra = lerp(rd, R + 1.5, fe);
-      ctx.fillStyle = `rgb(${LIME[0]},${LIME[1]},${LIME[2]})`; ctx.beginPath(); ctx.arc(cx, cy, Math.max(0.6, ra), 0, TAU); ctx.fill();
+      { /* 20 Dec: the circle is tennis felt. On the first number it is plain lime felt; with every number more of the gradient ball's
+           colours come through (cyan, a touch of pink, off-white), and at the end it is dense fur with the fy mark pressed into it */
+        const rr = Math.max(0.6, ra);
+        ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, rr, 0, TAU); ctx.clip();
+        ctx.fillStyle = FELT.lime || `rgb(${LIME[0]},${LIME[1]},${LIME[2]})`; ctx.fillRect(cx - rr, cy - rr, rr * 2, rr * 2);
+        const ga = soft(prog || 0);
+        if (ga > 0.01) {
+          const g = ctx.createLinearGradient(cx - rr, cy - rr * 0.6, cx + rr, cy + rr * 0.6);
+          g.addColorStop(0, "rgba(195,238,20,0)"); g.addColorStop(0.3, "rgba(34,220,236,0.95)"); g.addColorStop(0.55, "rgba(255,170,225,0.95)"); g.addColorStop(0.78, "rgba(239,234,219,0.95)"); g.addColorStop(1, "rgba(195,238,20,0)");
+          ctx.globalAlpha = ga * 0.9; ctx.fillStyle = g; ctx.fillRect(cx - rr, cy - rr, rr * 2, rr * 2);
+          if (FELT.fur) { ctx.globalAlpha = ga * (0.55 + 0.45 * fe); ctx.globalCompositeOperation = "overlay"; ctx.fillStyle = FELT.fur; ctx.fillRect(cx - rr, cy - rr, rr * 2, rr * 2); if (fe > 0.05) { ctx.globalAlpha = fe * 0.7; ctx.fillRect(cx - rr, cy - rr, rr * 2, rr * 2); } }
+        }
+        ctx.restore();
+      }
       /* the studios' logos, once the count has settled on seven, gone again as the circles begin to join */
       const lw = Nc < NR ? Math.max(0, Math.min(1, 1 - Math.abs(Nc - SF.studios.length - 1) / 0.5)) * (1 - Math.min(1, merge / 0.3)) : 0;   // only on the seven studios, never on the counts before
       if (lw > 0.01 && spots.length >= SF.studios.length) {
@@ -504,8 +519,13 @@
         const da = Math.max(soft(lw), fe);
         if (da > 0.003) {
           const fs = Math.max(0.6, ra) * 1.05 * (0.6 + 0.4 * da), k = fs * 0.95 / 74;   // the mark is 74 units wide in its 110 box, centred on (57, 59)
-          ctx.save(); ctx.globalAlpha = da; ctx.fillStyle = "#0b0b0a"; ctx.translate(cx - 57 * k, cy - 59 * k); ctx.scale(k, k);
-          ctx.fill(FY_MARK); ctx.restore();
+          /* the mark is pressed into the felt: a darker, damp dent with a shadow under its upper edges and a lit lip under it */
+          ctx.save(); ctx.globalAlpha = da; ctx.translate(cx - 57 * k, cy - 59 * k); ctx.scale(k, k);
+          ctx.save(); ctx.translate(0, 1.4); ctx.fillStyle = "rgba(255,255,255,0.35)"; ctx.fill(FY_MARK); ctx.restore();   // the lit lower lip
+          ctx.fillStyle = "rgba(38,46,8,0.78)"; ctx.fill(FY_MARK);
+          ctx.save(); ctx.clip(FY_MARK); ctx.shadowColor = "rgba(0,0,0,0.85)"; ctx.shadowBlur = 7 * k * dpr; ctx.shadowOffsetY = 4 * k * dpr; ctx.shadowOffsetX = 1.5 * k * dpr; ctx.lineWidth = 3; ctx.strokeStyle = "rgba(0,0,0,0.55)"; ctx.stroke(FY_MARK); ctx.restore();
+          if (FELT.fur) { ctx.save(); ctx.clip(FY_MARK); ctx.globalCompositeOperation = "overlay"; ctx.globalAlpha = da * 0.5; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = FELT.fur; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+          ctx.restore();
         }
       }
     }
@@ -777,7 +797,7 @@
       let Nc, merge = 0, fin = 0;
       if (i < n - 1) Nc = Ni[i] * Math.pow(Ni[i + 1] / Ni[i], t);
       else { Nc = Ni[n - 1]; merge = i >= n ? 1 : Math.min(1, t / 0.6); fin = i >= n ? 1 : Math.max(0, Math.min(1, (t - 0.55) / 0.45)); }
-      drawDots(Nc, merge, p * TAU * 0.55, fin);
+      drawDots(Nc, merge, p * TAU * 0.55, fin, Math.max(0, Math.min(1, (i + t) / n)));
       readout(i, t, fin);
       /* a soft note each time a new statistic comes up (the first draw, and drawing again after a resize, make no sound) */
       const shown = i >= n ? n : i >= n - 1 ? (fin >= 0.5 ? n : n - 1) : (t >= 0.5 ? i + 1 : i);
