@@ -146,7 +146,7 @@
     const v = b.dataset.m === "sort"; if (v === sorted) return;
     sorted = v; sbtns.forEach(x => x.setAttribute("aria-pressed", String(x === b))); sw.classList.toggle("is-sort", v);
 
-    host.classList.toggle("is-list", v); if (v) { list.scrollTop = 0; listIn(); }
+    host.classList.toggle("is-list", v); if (v) listIn(); else if (SORT) SORT.show(false);
     vx = vy = 0; if (window.sfSound && sfSound.flip) sfSound.flip();
     if (reduce) sm = v ? 1 : 0;
     kick();
@@ -160,14 +160,11 @@
     const LGL = (window.SF && SF.logos) || {};
     const groupsL = studios.map(st => ({ st, ppl: ALL.filter(p => p.studio === st.slug || p.studio === st.name) })).filter(g => g.ppl.length);
     const rest = ALL.filter(p => !studios.some(st => p.studio === st.slug || p.studio === st.name)); if (rest.length) groupsL.push({ st: { name: "More" }, ppl: rest });
-    list.innerHTML = groupsL.map(g => `<section class="tw-lg"><h3><b>${esc(g.st.city || g.st.name)}</b><span>${g.ppl.length}</span></h3><div class="tw-lgrid">${g.ppl.map(pp => {
-      const tone = TONES[g.st.slug] || ["#1c1c1a", 0], lg = LGL[g.st.slug] ? (tone[1] ? LGL[g.st.slug] : LGL[g.st.slug].replace("-k.png", ".png")) : "";
-      const ph = pp.photo && pp.photo.trim() ? (pp.photo.includes("/") ? pp.photo : "assets/team/" + pp.photo) : "";
-      return `<figure class="tw-li${ph ? "" : " no-ph"}"><div class="tw-li-f">${ph ? `<img src="${esc(ph)}" alt="" loading="lazy" decoding="async">` : `<span class="tw-ini">${esc(ini(pp.name))}</span>`}<figcaption>${esc(pp.name)}</figcaption></div><div class="tw-li-b${tone[1] ? " is-light" : ""}" style="background:${tone[0]}">${lg ? `<img src="${lg}" alt="" loading="lazy">` : ""}</div></figure>`; }).join("")}</div></section>`).join("");
+    /* 21 Dec: the list is now the endless sorted wall of js/teamsort.js (rows by location, pannable any way) */
+    const photoOf = pp => pp.photo && pp.photo.trim() ? (pp.photo.includes("/") ? pp.photo : "assets/team/" + pp.photo) : "";
+    var SORT = window.sfTeamSort ? sfTeamSort(list, groupsL.map(g => ({ name: g.st.city || g.st.name, people: g.ppl.map(pp => ({ name: pp.name, photo: photoOf(pp) })) }))) : null; window.__twSort = SORT;
   }
-  function listIn() {   // the photos settle in one after another, top to bottom
-    list.querySelectorAll(".tw-li").forEach((c, j) => { c.style.transitionDelay = `${Math.min(j, 60) * 12}ms`; });
-  }
+  function listIn() { if (SORT) SORT.show(true); }
   cards.forEach(c => { c.el.style.zIndex = String(10 + c.z); });
 
   /* sizes, recomputed on resize */

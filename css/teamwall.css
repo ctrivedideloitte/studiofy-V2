@@ -135,3 +135,18 @@
 .tw-li-b { display: grid; place-items: center; transform: rotateY(180deg); }
 .tw-li-b img { width: 62%; height: auto; max-height: 40%; object-fit: contain; }
 @media (hover: hover) { .tw-li:hover .tw-li-f { transform: rotateY(-180deg); } .tw-li:hover .tw-li-b { transform: rotateY(0deg); } }
+
+/* 21 Dec: Sort is an endless wall (js/teamsort.js): rows by location, each looping sideways, dragged or wheeled any way. Black and white, colour under the pointer. */
+.tw-list { overflow: hidden; padding: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.tw-list.is-drag { cursor: grabbing; }
+.ts-t, .ts-lab { position: absolute; left: 0; top: 0; margin: 0; will-change: transform; display: none; }
+.ts-t { width: var(--ts-w); height: var(--ts-h); }
+.ts-in { position: absolute; inset: 0; border-radius: 8px; overflow: hidden; background: #1c1c1a; opacity: 0; transform: translateY(18px) scale(0.96); transition: opacity 260ms ease, transform 260ms ease; }
+.ts-t.in .ts-in { opacity: 1; transform: none; transition: opacity 800ms cubic-bezier(0.333, 1, 0.667, 1) var(--d, 0ms), transform 800ms cubic-bezier(0.333, 1, 0.667, 1) var(--d, 0ms); }
+.ts-in img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.06); transition: filter 300ms ease; pointer-events: none; }
+.ts-in figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 10px 9px; font: 600 12px/1.15 var(--font); color: #fff; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.8)); }
+.ts-t.no-ph .ts-in { display: grid; place-items: center; }
+@media (hover: hover) { .tw-list:not(.is-moving) .ts-t:hover img { filter: none; } }
+.ts-lab { height: 58px; align-items: flex-end; gap: 10px; padding-bottom: 12px; box-sizing: border-box; font: 700 clamp(1.15rem, 1.5vw, 1.5rem)/1 var(--font); letter-spacing: -0.02em; color: #fff; pointer-events: none; }
+.ts-lab span { font-size: 0.86rem; font-weight: 500; color: rgba(255, 255, 255, 0.5); }
+@media (max-width: 810px) { .ts-lab { height: 46px; } }

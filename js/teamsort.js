@@ -1,0 +1,85 @@
+/* People, Sort (21 Dec). The behaviour is that of the Play wall recreation Chitranssh supplied (play-react: src/wallGeometry.js, wallPresentation.js); only the
+   behaviour, none of its pictures or data. One row per location under its name; every row loops sideways on its own and the rows loop up and down, so the wall
+   can be dragged, flicked or wheeled any way and never ends. Dragging follows the hand, a flick glides on for 900ms, the wheel is followed with a little lag.
+   Photos are black and white and turn to colour under the pointer. js/teamwall.js hands over the groups and calls show(true / false). */
+window.sfTeamSort = function (box, groups) {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const M = { follow: 0.12, glide: 900, win: 100, minV: 40, maxV: 4000, dragAt: 6, wheel: 0.8, key: 120, settle: 0.05 };
+  const esc = t => String(t).replace(/[<>&"]/g, "");
+  const ini = n => n.split(/\s+/).map(w => w[0] || "").join("").slice(0, 2).toUpperCase();
+  const wrap = (v, period, margin) => ((v + margin) % period + period) % period - margin;
+  const cubic = p => 1 - Math.pow(1 - p, 3);
+  let W = 0, H = 0, tw = 0, th = 0, gap = 0, band = 0, stepX = 0, stepY = 0, periodY = 1, cells = [], rows = [], on = false, raf = 0, built = "";
+  const mo = { x: 0, y: 0, tx: 0, ty: 0, drag: null, glide: null, samples: [], dragged: false, last: 0 };
+  const gutter = () => Math.max(Math.min(88, Math.max(20, W * 0.061)), (W - 1264) / 2);
+
+  function build() {
+    const r = box.getBoundingClientRect(); W = r.width; H = r.height; if (!W || !H) return;
+    tw = W <= 480 ? 116 : W <= 810 ? 150 : W < 1600 ? 184 : 224; th = Math.round(tw * 1.25); gap = Math.round(tw * 0.14); band = W <= 810 ? 46 : 58;
+    const key = tw + "|" + Math.ceil(W / 200) + "|" + Math.ceil(H / 200); if (key === built) return; built = key;
+    stepX = tw + gap; stepY = th + gap + band;
+    const repeats = Math.max(1, Math.ceil((H + stepY) / (groups.length * stepY)));
+    box.textContent = ""; cells = []; rows = [];
+    box.style.setProperty("--ts-w", tw + "px"); box.style.setProperty("--ts-h", th + "px");
+    const frag = document.createDocumentFragment();
+    for (let row = 0; row < groups.length * repeats; row++) {
+      const g = groups[row % groups.length], n = g.people.length, copies = Math.max(1, Math.ceil((W + stepX) / (n * stepX)));
+      const lab = document.createElement("div"); lab.className = "ts-lab"; lab.innerHTML = `<b>${esc(g.name)}</b><span>${n}</span>`; if (row >= groups.length) lab.setAttribute("aria-hidden", "true");
+      frag.appendChild(lab); rows.push({ el: lab, y: row * stepY });
+      for (let c = 0; c < n * copies; c++) {
+        const p = g.people[c % n], el = document.createElement("figure"); el.className = "ts-t" + (p.photo ? "" : " no-ph");
+        el.dataset.src = p.photo || ""; el.innerHTML = `<div class="ts-in">${p.photo ? "" : `<span class="tw-ini">${esc(ini(p.name))}</span>`}<figcaption>${esc(p.name)}</figcaption></div>`;
+        if (c >= n || row >= groups.length) el.setAttribute("aria-hidden", "true");
+        frag.appendChild(el); cells.push({ el, x: c * stepX, y: row * stepY + band, periodX: n * copies * stepX, shown: false, img: false });
+      }
+    }
+    box.appendChild(frag); periodY = groups.length * repeats * stepY;
+    mo.x = mo.tx = Math.round(gutter()); mo.y = mo.ty = W <= 810 ? 78 : 104; mo.glide = mo.drag = null;
+  }
+  function place() {
+    for (const c of cells) {
+      const x = wrap(c.x + mo.x, c.periodX, stepX), y = wrap(c.y + mo.y, periodY, stepY), vis = x > -tw && x < W && y > -th && y < H;
+      if (vis) { c.px = x; c.py = y; c.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+        if (!c.img && c.el.dataset.src) { c.img = true; const im = new Image(); im.decoding = "async"; im.alt = ""; im.draggable = false; im.src = c.el.dataset.src; c.el.firstChild.prepend(im); } }   // a photo is fetched the first time its tile comes on screen
+      if (vis !== c.shown) { c.shown = vis; c.el.style.display = vis ? "block" : "none"; }
+    }
+    const gx = Math.round(gutter());
+    for (const r of rows) { const y = wrap(r.y + mo.y, periodY, stepY), vis = y > -band && y < H; r.el.style.display = vis ? "flex" : "none"; if (vis) r.el.style.transform = `translate3d(${gx}px,${y.toFixed(1)}px,0)`; }
+  }
+  function advance(now) {
+    const s = Math.min(0.05, (now - mo.last) / 1000) || 1 / 60; mo.last = now;
+    if (mo.glide) { const g = mo.glide, pr = Math.min(1, Math.max(0, (now - g.start) / M.glide)), d = cubic(pr), x = g.dx * d, y = g.dy * d;
+      mo.x += x - g.x; mo.tx += x - g.x; mo.y += y - g.y; mo.ty += y - g.y; g.x = x; g.y = y; if (pr === 1) mo.glide = null; }
+    if (!mo.drag) { const a = 1 - Math.pow(1 - M.follow, s * 60); mo.x += (mo.tx - mo.x) * a; mo.y += (mo.ty - mo.y) * a; }
+    const moving = !!(mo.drag || mo.glide || Math.abs(mo.tx - mo.x) > M.settle || Math.abs(mo.ty - mo.y) > M.settle);
+    if (!moving) { mo.x = mo.tx; mo.y = mo.ty; }
+    return moving;
+  }
+  const tick = now => { raf = 0; if (!on) return; const moving = advance(now); place(); box.classList.toggle("is-moving", moving); if (moving) raf = requestAnimationFrame(tick); };
+  const kick = () => { if (on && !raf) { mo.last = performance.now(); raf = requestAnimationFrame(tick); } };
+
+  box.addEventListener("pointerdown", e => { if (!on || e.button > 0) return; mo.glide = null; mo.tx = mo.x; mo.ty = mo.y; mo.drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, id: e.pointerId }; mo.dragged = false; mo.samples = [[e.timeStamp, e.clientX, e.clientY]]; try { box.setPointerCapture(e.pointerId); } catch (err) {} box.classList.add("is-drag"); kick(); });
+  box.addEventListener("pointermove", e => { const d = mo.drag; if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; mo.x += dx; mo.tx += dx; mo.y += dy; mo.ty += dy; d.x = e.clientX; d.y = e.clientY;
+    if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > M.dragAt) mo.dragged = true; mo.samples.push([e.timeStamp, e.clientX, e.clientY]); while (mo.samples.length > 2 && e.timeStamp - mo.samples[0][0] > M.win) mo.samples.shift(); kick(); });
+  const end = (e, cancelled) => { const d = mo.drag; if (!d || e.pointerId !== d.id) return; mo.drag = null; box.classList.remove("is-drag"); const a = mo.samples[0], b = mo.samples[mo.samples.length - 1];
+    if (cancelled || reduce || !mo.dragged || b[0] === a[0] || e.timeStamp - b[0] > M.win) return kick();
+    let vx = (b[1] - a[1]) / ((b[0] - a[0]) / 1000), vy = (b[2] - a[2]) / ((b[0] - a[0]) / 1000); const sp = Math.hypot(vx, vy); if (sp < M.minV) return kick();
+    if (sp > M.maxV) { vx *= M.maxV / sp; vy *= M.maxV / sp; }
+    mo.glide = { start: performance.now(), dx: vx * M.glide / 3000, dy: vy * M.glide / 3000, x: 0, y: 0 }; kick(); };
+  box.addEventListener("pointerup", e => end(e, false)); box.addEventListener("pointercancel", e => end(e, true));
+  /* the wheel moves the wall, both ways (a trackpad pans it freely); it is kept from the page while Sort is on */
+  addEventListener("wheel", e => { if (!on || !box.contains(e.target)) return; e.preventDefault(); e.stopImmediatePropagation();   // on the window, ahead of the fold scroller (js/folds.js), which would otherwise take a vertical wheel
+    mo.glide = null; const k = (e.deltaMode === 1 ? 16 : 1) * M.wheel; let dx = e.deltaX, dy = e.deltaY; if (e.shiftKey && !dx) { dx = dy; dy = 0; } mo.tx -= dx * k; mo.ty -= dy * k; kick(); }, { passive: false, capture: true });
+  addEventListener("keydown", e => { if (!on) return; const d = { ArrowLeft: [M.key, 0], ArrowRight: [-M.key, 0], ArrowUp: [0, M.key], ArrowDown: [0, -M.key] }[e.key]; if (!d) return; e.preventDefault(); mo.glide = null; mo.tx += d[0]; mo.ty += d[1]; kick(); });
+  addEventListener("resize", () => { if (on) { build(); place(); reveal(); } });
+
+  /* tiles come in nearest the middle first, 30ms apart */
+  function reveal() {
+    const cx = (W - tw) / 2, cy = (H - th) / 2, vis = cells.filter(c => c.shown).sort((a, b) => Math.hypot(a.px - cx, a.py - cy) - Math.hypot(b.px - cx, b.py - cy));
+    cells.forEach(c => { c.el.classList.remove("in"); c.el.style.removeProperty("--d"); });
+    void box.offsetWidth;
+    vis.forEach((c, i) => c.el.style.setProperty("--d", (100 + Math.min(i, 40) * 30) + "ms"));
+    cells.forEach(c => c.el.classList.add("in"));
+  }
+  return { show(v) { on = v; if (v) { built = ""; build(); place(); reveal(); kick(); } else { cells.forEach(c => c.el.classList.remove("in")); } }, state: () => ({ x: mo.x, y: mo.y, cells: cells.length, shown: cells.filter(c => c.shown).length, rows: rows.length, periodY }) };
+};
