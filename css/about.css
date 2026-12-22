@@ -111,3 +111,14 @@
   .ab-rank li { grid-template-columns: minmax(0, 1fr) 3.6em; } .ab-rank .hr { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .ab-g, .ab-step, .ab-studios li, .ab-node i, .ab-b circle, .ab-b text, .ab-rank li { transition: none; opacity: 1; transform: none; } .ab-st-pin, .ab-wf-pin { position: static; height: auto; } .ab-st-view { overflow-x: auto; } .ab-wordfold { height: auto; } .ab-wr { overflow-x: auto; } .ab-rank i { width: var(--w); transition: none; } }
+
+/* 22 Dec (2): the tennis-ball felt is back on the glance tiles. Same equal grid, but tiles again instead of ruled lines: the first is lime felt (js/felt.js), the second cyan, one paper, the rest ink. */
+.ab-glance { gap: 10px; border: 0; }
+.ab-g { border: 0; border-radius: 22px; background: #1c1c1a; overflow: hidden; }
+.ab-g:hover { background: #262624; }
+.ab-g span { font-weight: 600; }
+.ab-g:nth-child(1), .ab-g:nth-child(1):hover { background: var(--lime); color: var(--ink); }
+.ab-g:nth-child(2), .ab-g:nth-child(2):hover { background: var(--cyan, #33f0ff); color: var(--ink); }
+.ab-g:nth-child(6), .ab-g:nth-child(6):hover { background: #f3f2ea; color: var(--ink); }
+.ab-g:nth-child(1) b { color: inherit; }
+.ab-g:nth-child(1) span, .ab-g:nth-child(2) span, .ab-g:nth-child(6) span { color: rgba(11, 11, 10, 0.78); }
