@@ -1,6 +1,6 @@
 /* People, Sort (21 Dec). The behaviour is that of the Play wall recreation Chitranssh supplied (play-react: src/wallGeometry.js, wallPresentation.js); only the
    behaviour, none of its pictures or data. One row per location under its name. Nothing repeats (21 Dec, later): each location is there once and each person once, so a studio of two is a row of two.
-   The wall can be dragged, flicked or wheeled any way, but it has edges. Each row moves sideways on its own (the one under the pointer) and stops at its own first and last person; up and down the whole wall moves, between the first and last location.
+   The wall can be dragged, flicked or wheeled any way, but it has edges. As on the reference the whole wall moves as one, sideways as well (22 Dec): left and right it stops at the longest row, so a short row runs out before a long one does; up and down it stops at the first and last location.
    Once the last location is reached, the wheel goes on to the next fold of the page (and from the first, back to the one before).
    Dragging follows the hand, a flick glides on for 900ms, the wheel is followed with a little lag.
    Photos are black and white and turn to colour under the pointer. js/teamwall.js hands over the groups and calls show(true / false). */
@@ -26,7 +26,7 @@ window.sfTeamSort = function (box, groups) {
     for (let row = 0; row < groups.length; row++) {
       const g = groups[row], n = g.people.length;
       const lab = document.createElement("div"); lab.className = "ts-lab"; lab.innerHTML = `<b>${esc(g.name)}</b><span>${n}</span>`;
-      frag.appendChild(lab); const gx0 = Math.round(gutter()); rows.push({ el: lab, y: row * stepY, x: gx0, tx: gx0, maxX: gx0, minX: Math.min(gx0, W - gx0 - (n * stepX - gap)) });
+      frag.appendChild(lab); const gx0 = Math.round(gutter()); rows.push({ el: lab, y: row * stepY, x: gx0, tx: gx0, maxX: gx0, minX: Math.min(gx0, W - gx0 - (Math.max(...groups.map(q => q.people.length)) * stepX - gap)) });
       for (let c = 0; c < n; c++) {
         const p = g.people[c], el = document.createElement("figure"); el.className = "ts-t" + (p.photo ? "" : " no-ph");
         el.dataset.src = p.photo || ""; el.innerHTML = `<div class="ts-in">${p.photo ? "" : `<span class="tw-ini">${esc(ini(p.name))}</span>`}<figcaption>${esc(p.name)}</figcaption></div>`;
@@ -52,7 +52,7 @@ window.sfTeamSort = function (box, groups) {
   function advance(now) {
     const s = Math.min(0.05, (now - mo.last) / 1000) || 1 / 60; mo.last = now;
     if (mo.glide) { const g = mo.glide, pr = Math.min(1, Math.max(0, (now - g.start) / M.glide)), d = cubic(pr), x = g.dx * d, y = g.dy * d;
-      if (g.row) { g.row.x += x - g.x; g.row.tx += x - g.x; } mo.y += y - g.y; mo.ty += y - g.y; g.x = x; g.y = y; if (pr === 1) mo.glide = null; }
+      rows.forEach(r => { r.x += x - g.x; r.tx += x - g.x; }); mo.y += y - g.y; mo.ty += y - g.y; g.x = x; g.y = y; if (pr === 1) mo.glide = null; }
     const a = 1 - Math.pow(1 - M.follow, s * 60); let side = false;
     if (!mo.drag) mo.y += (mo.ty - mo.y) * a;
     for (const r of rows) { r.tx = Math.min(r.maxX, Math.max(r.minX, r.tx)); r.x = Math.min(r.maxX, Math.max(r.minX, r.x)); if (!mo.drag) r.x += (r.tx - r.x) * a; if (Math.abs(r.tx - r.x) > M.settle) side = true; else r.x = r.tx; }
@@ -66,7 +66,7 @@ window.sfTeamSort = function (box, groups) {
   const kick = () => { if (on && !raf) { mo.last = performance.now(); raf = requestAnimationFrame(tick); } };
 
   box.addEventListener("pointerdown", e => { if (!on || e.button > 0) return; mo.glide = null; mo.ty = mo.y; rows.forEach(r => { r.tx = r.x; }); mo.drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, id: e.pointerId, row: rowAt(e.clientY) }; mo.dragged = false; mo.samples = [[e.timeStamp, e.clientX, e.clientY]]; try { box.setPointerCapture(e.pointerId); } catch (err) {} box.classList.add("is-drag"); kick(); });
-  box.addEventListener("pointermove", e => { const d = mo.drag; if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; d.row.x += dx; d.row.tx += dx; mo.y += dy; mo.ty += dy; d.x = e.clientX; d.y = e.clientY;
+  box.addEventListener("pointermove", e => { const d = mo.drag; if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; rows.forEach(r => { r.x += dx; r.tx += dx; }); mo.y += dy; mo.ty += dy; d.x = e.clientX; d.y = e.clientY;
     if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > M.dragAt) mo.dragged = true; mo.samples.push([e.timeStamp, e.clientX, e.clientY]); while (mo.samples.length > 2 && e.timeStamp - mo.samples[0][0] > M.win) mo.samples.shift(); kick(); });
   const end = (e, cancelled) => { const d = mo.drag; if (!d || e.pointerId !== d.id) return; mo.drag = null; box.classList.remove("is-drag"); const a = mo.samples[0], b = mo.samples[mo.samples.length - 1];
     if (cancelled || reduce || !mo.dragged || b[0] === a[0] || e.timeStamp - b[0] > M.win) return kick();
@@ -80,8 +80,8 @@ window.sfTeamSort = function (box, groups) {
   addEventListener("wheel", e => { if (!on || !box.contains(e.target)) return;
     const k = (e.deltaMode === 1 ? 16 : 1) * M.wheel; let dx = e.deltaX, dy = e.deltaY; if (e.shiftKey && !dx) { dx = dy; dy = 0; }
     if (Math.abs(dy) > Math.abs(dx) && ((dy > 0 && mo.ty <= minY + 1) || (dy < 0 && mo.ty >= maxY - 1))) return;   // nothing more this way: the page takes it
-    e.preventDefault(); e.stopImmediatePropagation(); mo.glide = null; const r = rowAt(e.clientY); r.tx -= dx * k; mo.ty -= dy * k; kick(); }, { passive: false, capture: true });
-  addEventListener("keydown", e => { if (!on) return; const d = { ArrowLeft: [M.key, 0], ArrowRight: [-M.key, 0], ArrowUp: [0, M.key], ArrowDown: [0, -M.key] }[e.key]; if (!d) return; e.preventDefault(); mo.glide = null; const r = rowAt(box.getBoundingClientRect().top + H / 2); r.tx += d[0]; mo.ty += d[1]; kick(); });
+    e.preventDefault(); e.stopImmediatePropagation(); mo.glide = null; rows.forEach(r => { r.tx -= dx * k; }); mo.ty -= dy * k; kick(); }, { passive: false, capture: true });
+  addEventListener("keydown", e => { if (!on) return; const d = { ArrowLeft: [M.key, 0], ArrowRight: [-M.key, 0], ArrowUp: [0, M.key], ArrowDown: [0, -M.key] }[e.key]; if (!d) return; e.preventDefault(); mo.glide = null; rows.forEach(r => { r.tx += d[0]; }); mo.ty += d[1]; kick(); });
   addEventListener("resize", () => { if (on) { build(); place(); reveal(); } });
 
   /* tiles come in nearest the middle first, 30ms apart */

@@ -1,7 +1,7 @@
 /* Studiofy content. Written by the editor at /admin (and by cms/scan.js). Every page reads its words from here.
    Hand edits are fine: what follows the equals sign must stay valid JSON. */
 window.SF_CONTENT = {
- "version": 8,
+ "version": 9,
  "updated": "2026-12-18T22:04:33.914Z",
  "by": "Industries 15",
  "hero": {
@@ -4178,8 +4178,8 @@ window.SF_CONTENT = {
      "near": "pixel."
     },
     {
-     "t": "Eight capabilities, one team. Each one has a project behind it.",
-     "v": "Eight capabilities, one team. Each one has a project behind it.",
+     "t": "Six pillars, one team. Each one has a project behind it.",
+     "v": "Six pillars, one team. Each one has a project behind it.",
      "g": 54,
      "sect": "what",
      "near": "pixel."

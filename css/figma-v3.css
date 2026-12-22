@@ -34,3 +34,11 @@
 /* 03b card (14:64, 14 Dec update): the icon sits in a solid white 60px circle */
 #what .scard .ico-badge { background: #fff; color: var(--ink); box-shadow: none; }
 #what .scard .ico-badge svg { width: 30px; height: 30px; }
+
+/* 22 Dec: the pillars fold opens with the line that used to head the services tiles ("From the first interview to the last pixel."), its sentence and the link to the catalogue on the right. No "Our pillars." */
+.pl-top.pl-top-what { display: flex; align-items: flex-end; justify-content: space-between; gap: clamp(20px, 4vw, 70px); margin-bottom: 2.6vw; }
+.pl-top-what .pl-kicker { font-size: clamp(2rem, 3.6vw, 4.167vw); max-width: 17ch; text-wrap: balance; }
+.pl-top-what .pl-kicker .cy { color: var(--cyan); }
+.pl-top-what .pl-say { display: grid; gap: 12px; justify-items: start; max-width: 30ch; padding-bottom: 0.4vw; }
+.pl-top-what .pl-say p { margin: 0; font-size: clamp(0.95rem, 1.2vw, 1.2rem); line-height: 1.35; color: rgba(255, 255, 255, 0.78); }
+@media (max-width: 860px) { .pl-top.pl-top-what { display: block; } .pl-top-what .pl-say { margin-top: 14px; } }

@@ -1,15 +1,17 @@
-/* About: the story page. Every word and number on it is in A below (the glance numbers are SF.glance, shared with the home page).
-   Content comes from the content prototype of 16 Dec 2026; its sources are noted next to each block. */
+/* About: the story page. Every word and number on it comes from js/content.js (edited at /admin); the glance numbers are SF.glance, shared with the home page.
+   22 Dec: equal tiles at the top; "How we got here" runs left to right and is moved by the scroll; the words are a wall of rows in different typefaces that slide
+   against each other; "Who we hire from" is gone; "Where the work sits" is one picture (hours in 2026 by industry), no tabs. */
 (function () {
   const $ = (s, r = document) => r.querySelector(s), SF = window.SF || {};
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const A = (window.SF_CONTENT && window.SF_CONTENT.about) || { story: [], words: [], traits: [], hire: [], explorer: { cuts: [] } };   // every word of this page is edited at /admin (js/content.js)
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, small = () => innerWidth <= 860;
+  const A = (window.SF_CONTENT && window.SF_CONTENT.about) || { story: [], words: [], traits: [], hire: [], explorer: { cuts: [] } };
   const seen = (el, fn, th) => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(); io.disconnect(); } }), { threshold: th || 0.2 }); io.observe(el); };
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-  /* ---------- at a glance: tiles rise in, numbers count up ---------- */
+  /* ---------- at a glance: equal tiles, numbers count up ---------- */
   const gl = $("#abGlance");
-  gl.innerHTML = (SF.glance || []).map((g, i) => `<div class="ab-g ${g[2]}" style="--i:${i}"><b data-n="${esc(g[0])}">${esc(g[0])}</b><span>${esc(g[1])}</span></div>`).join("");
+  gl.innerHTML = (SF.glance || []).map((g, i) => `<div class="ab-g" style="--i:${i}"><b data-n="${esc(g[0])}">${esc(g[0])}</b><span>${esc(g[1])}</span></div>`).join("");
   seen(gl, () => {
     gl.classList.add("in"); if (reduce) return;
     gl.querySelectorAll("b").forEach((b, i) => {
@@ -20,41 +22,37 @@
     });
   });
 
-  /* ---------- how we got here ---------- */
-  const line = $("#abLine"), LG = SF.logos || {}, studios = SF.studios || [], n = A.story.length;
-  line.innerHTML = A.story.map((s, i) => `<li class="ab-step"><div class="ab-node"><i style="--d:${Math.round(14 + 30 * i / (n - 1))}px"></i></div><div>${s[0] ? `<p class="ab-when">${esc(s[0])}</p>` : ""}<h3>${esc(s[1])}</h3><p>${esc(s[2])}</p>${s[3] ? `<ul class="ab-studios" aria-label="The seven studios">${studios.map((st, k) => `<li style="--k:${k}">${LG[st.slug] ? `<img src="${LG[st.slug].replace("-k.png", ".png")}" alt="" loading="lazy" decoding="async">` : "<i></i>"}<span>${esc(st.name)}</span></li>`).join("")}</ul>` : ""}</div></li>`).join("");
-  const steps = [...line.children];
-  const onLine = () => {
-    const r = line.getBoundingClientRect(), ref = innerHeight * 0.62;
-    line.style.setProperty("--fill", Math.max(0, Math.min(1, (ref - r.top) / Math.max(1, r.height - 40))).toFixed(4));
-    steps.forEach(s => s.classList.toggle("on", s.getBoundingClientRect().top < ref));
-  };
-  if (reduce) { steps.forEach(s => s.classList.add("on")); line.style.setProperty("--fill", 1); } else { addEventListener("scroll", onLine, { passive: true }); addEventListener("resize", onLine); onLine(); }
+  /* ---------- how we got here: one line, left to right. The fold is pinned and the scroll carries the line across ---------- */
+  const story = $("#abStory"), line = $("#abLine"), LG = SF.logos || {}, studios = SF.studios || [];
+  line.innerHTML = A.story.map((s, i) => `<li class="ab-step"><div class="ab-node"><i></i></div><p class="ab-when">${s[0] ? esc(s[0]) : "&nbsp;"}</p><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p>${s[3] ? `<ul class="ab-studios" aria-label="The seven studios">${studios.map((st, k) => `<li style="--k:${k}">${LG[st.slug] ? `<img src="${LG[st.slug].replace("-k.png", ".png")}" alt="" loading="lazy" decoding="async">` : "<i></i>"}<span>${esc(st.name)}</span></li>`).join("")}</ul>` : ""}</li>`).join("");
+  const steps = [...line.children]; let extra = 0;
+  const sizeStory = () => { if (reduce || small()) { story.style.height = ""; line.style.transform = ""; steps.forEach(s => s.classList.add("on")); line.style.setProperty("--fill", 1); return; }
+    extra = Math.max(0, line.scrollWidth - line.parentElement.clientWidth); story.style.height = (innerHeight + extra) + "px"; onStory(); };
+  const onStory = () => { if (reduce || small()) return; const r = story.getBoundingClientRect(), p = extra ? clamp(-r.top / extra, 0, 1) : 1;
+    line.style.transform = `translate3d(${(-p * extra).toFixed(1)}px,0,0)`; const ref = innerWidth * 0.62;
+    let lastOn = 0; steps.forEach((s, i) => { const on = s.getBoundingClientRect().left < ref; s.classList.toggle("on", on); if (on) lastOn = i; });
+    const a = steps[lastOn], f = (a.offsetLeft + 9) / Math.max(1, line.scrollWidth); line.style.setProperty("--fill", f.toFixed(4)); };
+  addEventListener("scroll", onStory, { passive: true }); addEventListener("resize", sizeStory); sizeStory(); addEventListener("load", sizeStory);
 
-  /* ---------- the word wall: a fixed-seed scramble, so it looks the same on every visit ---------- */
+  /* ---------- the word wall: rows in different typefaces that slide against each other as the page scrolls. Fixed-seed shuffle, so it is the same on every visit ---------- */
   let seed = 2013;
   const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const range = (a, b) => a + rnd() * (b - a), words = A.words.map(w => ({ key: w[0] === "*", t: w.replace(/^\*/, "") }));
+  const words = A.words.map(w => ({ key: w[0] === "*", t: w.replace(/^\*/, "") }));
   for (let i = words.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [words[i], words[j]] = [words[j], words[i]]; }
-  const fills = ["l", "c", "p", "o"]; let fi = 0;
-  $("#abWords").innerHTML = words.map(w => {
-    let size, weight, cls = "";
-    if (w.key) { size = range(38, 58); weight = 700; cls = "f " + fills[fi++ % fills.length]; }
-    else { const roll = rnd(); size = roll < 0.36 ? range(15, 21) : roll < 0.82 ? range(23, 35) : range(38, 52); weight = [300, 300, 400, 500][Math.floor(rnd() * 4)]; cls = size > 44 && rnd() < 0.5 ? "out" : size < 22 && rnd() < 0.5 ? "up" : rnd() < 0.22 ? "it" : ""; }
-    if (/\s/.test(w.t)) size = Math.min(size, 38);
-    const st = [`--s:${Math.round(size)}`, `--w:${weight}`, `--y:${Math.round(range(-5, 7))}px`];
-    if (rnd() < 0.4) st.push(`--r:${range(-(w.key ? 3.5 : 6.5), w.key ? 3.5 : 6.5).toFixed(1)}deg`);
-    if (rnd() < 0.3) st.push(`--ml:${Math.round(range(8, 56))}px`);
-    return `<li class="${cls}" style="${st.join(";")}">${esc(w.t)}</li>`;
-  }).join("");
+  const FACES = ["sans", "serif", "mono", "wide", "soft", "line"], wall = $("#abWords"), wfold = $("#abWordFold");
+  const rowsW = FACES.map(() => []); words.forEach((w, i) => rowsW[i % FACES.length].push(w));
+  wall.innerHTML = rowsW.map((r, i) => `<li class="ab-wr f-${FACES[i]}"><div class="ab-wt">${r.map(w => `<span${w.key ? ' class="k"' : ""}>${esc(w.t)}</span>`).join("")}</div></li>`).join("");
+  const tracks = [...wall.querySelectorAll(".ab-wt")];
+  const onWords = () => { if (reduce || small()) return; const r = wfold.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight), p = clamp(-r.top / span, 0, 1), vw = wall.clientWidth;
+    tracks.forEach((t, i) => { const over = Math.max(0, t.scrollWidth - vw), x = i % 2 ? -(1 - p) * over : -p * over; t.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; }); };
+  addEventListener("scroll", onWords, { passive: true }); addEventListener("resize", onWords); onWords(); addEventListener("load", onWords); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { onWords(); sizeStory(); });
 
   /* ---------- what defines us ---------- */
-  $("#abTraits").innerHTML = A.traits.map((t, i) => `<li data-reveal style="--d:${i % 3}"><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></li>`).join("");
-  $("#abHire").innerHTML = A.hire.map((x, i) => `<li data-reveal style="--d:${i}">${esc(x)}</li>`).join("");
-  document.querySelectorAll("#abTraits [data-reveal], #abHire [data-reveal]").forEach(el => seen(el, () => el.classList.add("in"), 0.1));
+  $("#abTraits").innerHTML = A.traits.map((t, i) => `<li data-reveal style="--d:${i}"><i>${String(i + 1).padStart(2, "0")}</i><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></li>`).join("");
+  document.querySelectorAll("#abTraits [data-reveal]").forEach(el => seen(el, () => el.classList.add("in"), 0.1));
 
-  /* ---------- where the work sits: packed circles, no library ---------- */
-  const E = A.explorer, seg = $("#abSeg"), svg = $("#abBubbles"), legend = $("#abLegend"), read = $("#abRead"), NS = "http://www.w3.org/2000/svg";
+  /* ---------- where the work sits: one picture. Circles sized by hours, the same buckets ranked beside them. No tabs ---------- */
+  const E = A.explorer, cut = (E.cuts || []).find(c => c.total) || (E.cuts || [])[0], svg = $("#abBubbles"), legend = $("#abLegend"), NS = "http://www.w3.org/2000/svg";
   const sv = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
   function enclose(cs) {
     let cx = 0, cy = 0, W = 0; cs.forEach(c => { const w = c.r * c.r; cx += c.x * w; cy += c.y * w; W += w; }); cx /= W; cy /= W;
@@ -79,32 +77,21 @@
     });
     return enclose(arr);
   }
-  let cutIdx = 0, flat = [];
-  const fmt = n => n.toLocaleString("en-IN").length > 6 ? n.toLocaleString("en-US") : n.toLocaleString("en-US"), short = n => n >= 1000 ? Math.round(n / 1000) + "K" : String(n);
-  function select(nd) {
-    flat.forEach(m => { m.el.classList.toggle("sel", m === nd); m.el.classList.toggle("kin", !!(nd.kids && m.parent === nd)); m.row.classList.toggle("sel", m === nd); });
-    const more = nd.parent ? ` Part of ${nd.parent.name} (${nd.parent.count}).` : nd.kids ? ` Holds ${nd.kids.length} smaller ${nd.kids.length === 1 ? "bucket" : "buckets"}.` : "";
-    const cut = E.cuts[cutIdx], tot = cut.total || E.total;
-    read.innerHTML = `<b>${esc(nd.name)}</b> · ${fmt(nd.count)} of ${fmt(tot)} ${cut.noun || "proposals"}${cut.total ? ` (${Math.round(nd.count / tot * 100)}%)` : ""}.${esc(more)}`;
+  if (cut) {
+    const fmt = n => n.toLocaleString("en-US"), tot = cut.total || cut.nodes.reduce((a, x) => a + x[1], 0), pc = n => { const v = n / tot * 100; return (v < 1 ? v.toFixed(1) : Math.round(v)) + "%"; };
+    const nodes = cut.nodes.map(x => ({ name: x[0], count: x[1], r: Math.sqrt(x[1]) })).sort((a, b) => b.count - a.count);
+    $("#abTotal").innerHTML = `<b>${fmt(tot)}</b><span>${esc(cut.noun || "")}</span>`;
+    $("#abSrc").textContent = cut.source || E.source || "";
+    const s = 47 / pack(nodes, 1.2), g = sv("g", { transform: "translate(50 50)" }); svg.append(g);
+    const pick = k => { nodes.forEach((n, i) => { n.el.classList.toggle("sel", i === k); n.row.classList.toggle("sel", i === k); }); svg.classList.toggle("has-sel", k >= 0); };
+    nodes.forEach((n, i) => {
+      const r = n.r * s, gr = sv("g", { class: "ab-b t" + Math.min(i, 3) }), c = sv("circle", { cx: n.x * s, cy: n.y * s, r }); gr.append(c); c.style.transformOrigin = `${n.x * s}px ${n.y * s}px`; gr.style.setProperty("--i", i);
+      if (r >= 3.2) { const t = sv("text", { x: n.x * s, y: n.y * s }); t.textContent = pc(n.count); t.style.fontSize = clamp(r * 0.5, 2.2, 7) + "px"; gr.append(t); }
+      n.el = gr; g.append(gr);
+      const row = document.createElement("li"); row.className = "t" + Math.min(i, 3); row.style.setProperty("--w", (n.count / nodes[0].count * 100).toFixed(1) + "%"); row.style.setProperty("--i", i);
+      row.innerHTML = `<span class="nm">${esc(n.name)}</span><span class="pc">${pc(n.count)}</span><span class="hr">${fmt(n.count)}</span><i></i>`; n.row = row; legend.append(row);
+      [gr, row].forEach(el => { el.addEventListener("mouseenter", () => pick(i)); el.addEventListener("mouseleave", () => pick(-1)); });
+    });
+    seen($("#abWork"), () => $("#abWork").classList.add("in"), 0.25);
   }
-  function draw() {
-    const cut = E.cuts[cutIdx]; svg.replaceChildren(); legend.replaceChildren(); flat = [];
-    const top = cut.nodes.map(x => { const nd = { name: x[0], count: x[1] }; if (x[2]) { nd.kids = x[2].map(c => ({ name: c[0], count: c[1], parent: nd, r: Math.sqrt(c[1]) })); nd.r = pack(nd.kids, 1.5) + 1.3; } else nd.r = Math.sqrt(x[1]); return nd; });
-    const s = 47 / pack(top, 2.2), g = sv("g", { transform: "translate(50 50)" }); svg.append(g);
-    const mk = (nd, x, y, cls, i) => {
-      const r = nd.r * s, gr = sv("g", { class: "ab-b " + cls }), c = sv("circle", { cx: x * s, cy: y * s, r }); gr.append(c);
-      if (!reduce) c.animate([{ transform: "scale(0)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: 700, delay: i * 28, easing: "cubic-bezier(0.3,1.5,0.4,1)", fill: "backwards" }), c.style.transformOrigin = `${x * s}px ${y * s}px`;
-      if (cls !== "parent" && r >= 1.4) { const t = sv("text", { x: x * s, y: y * s }); t.textContent = short(nd.count); t.style.fontSize = Math.max(1.8, Math.min(r * 0.62, 6)) + "px"; gr.append(t); }
-      nd.el = gr; flat.push(nd); gr.addEventListener("click", () => select(nd)); gr.addEventListener("mouseenter", () => select(nd)); return gr;
-    };
-    let i = 0;
-    top.forEach(nd => { g.append(mk(nd, nd.x, nd.y, nd.kids ? "parent" : "flat", i++)); if (nd.kids) nd.kids.forEach(c => g.append(mk(c, nd.x + c.x, nd.y + c.y, "child", i++))); });
-    const row = (nd, cls) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.innerHTML = `<span>${esc(nd.name)}</span><span class="n">${fmt(nd.count)}</span>`; nd.row = b; b.addEventListener("click", () => select(nd)); b.addEventListener("mouseenter", () => select(nd)); legend.append(b); };
-    const sorted = [...top].sort((a, b) => b.count - a.count);
-    sorted.forEach(nd => { row(nd, "p"); if (nd.kids) [...nd.kids].sort((a, b) => b.count - a.count).forEach(c => row(c, "c")); });
-    $("#abSrc").textContent = (cut.note ? cut.note + " " : "") + (cut.source || E.source);
-    select(sorted[0]);
-  }
-  E.cuts.forEach((c, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = c.label; b.setAttribute("aria-pressed", String(i === 0)); b.addEventListener("click", () => { cutIdx = i; [...seg.children].forEach((x, j) => x.setAttribute("aria-pressed", String(j === i))); draw(); }); seg.append(b); });
-  draw();
 })();

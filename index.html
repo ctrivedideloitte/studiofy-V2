@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="css/neu.css?v=3">
 <link rel="stylesheet" href="css/fold-figma.css?v=2">
 <link rel="stylesheet" href="css/figma-v2.css?v=1">
-<link rel="stylesheet" href="css/figma-v3.css?v=2">
+<link rel="stylesheet" href="css/figma-v3.css?v=22">
 <link rel="stylesheet" href="css/teamwall.css?v=1797857746">
 <link rel="stylesheet" href="css/perf.css?v=1797757684">
 <link rel="stylesheet" href="css/pass4.css?v=4">
@@ -114,20 +114,12 @@
   <!-- F4 · Numbers: a pinned scroll story, 240 dots regroup to tell each statistic -->
   <section class="stat-section"><div data-render="statStory"></div></section>
 
-  <!-- F5 · What we do (services): the capability cards -->
-  <section class="section wrap" id="what">
-    <div class="two" style="align-items:end;margin-bottom:clamp(36px,5vw,80px)">
-      <h2 class="h-xl split">From the first interview to the last <span class="cy">pixel.</span></h2>
-      <div class="stack"><p class="lede" data-reveal>Eight capabilities, one team. Each one has a project behind it.</p><div data-reveal style="--d:1"><a class="link-arrow" href="services.html">The service catalogue</a></div></div>
-    </div>
-    <!-- the eight services as one bento grid: a tile pops in with each scroll, hover (or tap) flips it for the detail (js/services.js, css/services.css) -->
-    <div class="sv-pin"><div class="sv-stage"><div class="sv-grid" id="svcBento"></div></div></div>
-  </section>
+  <!-- F5 (the eight-capability tiles) was taken out on 22 Dec: its heading and line now open the pillars fold below, and the link goes to the Services page with the six pillars -->
 
   <!-- F6 · Pillars: six columns rise into place (js/pillars.js, css/neu.css). DUMMY CONTENT until the real six pillars come in -->
   <section class="pl-sec" id="pillars" aria-label="Our pillars">
     <div class="pl-sticky">
-      <div class="pl-top"><span class="pl-count">01 &rarr; 06</span><h2 class="pl-kicker">Our pillars<span class="fs">.</span></h2><a class="pl-pill" href="services.html">Service catalogue</a></div>
+      <div class="pl-top pl-top-what"><h2 class="pl-kicker">From the first interview to the last <span class="cy">pixel.</span></h2><div class="pl-say"><p>Six pillars, one team. Each one has a project behind it.</p><a class="link-arrow" href="services.html">The service catalogue</a></div></div>
       <div class="pl-cols" data-render="pillars"></div>
     </div>
   </section>
@@ -157,7 +149,7 @@
 <script src="js/opener.js?v=1797805227"></script>
 <script src="js/pillars.js?v=1797805227"></script>
 <script src="js/fold-figma.js?v=3"></script>
-<script src="js/teamsort.js?v=1797862135"></script>
+<script src="js/teamsort.js?v=1797915910"></script>
 <script src="js/teamwall.js?v=1797857746"></script>
 <script src="js/folds.js?v=1797758552"></script>
 <script src="js/perf.js?v=1797757684"></script>
