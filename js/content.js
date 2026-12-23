@@ -1,7 +1,7 @@
 /* Studiofy content. Written by the editor at /admin (and by cms/scan.js). Every page reads its words from here.
    Hand edits are fine: what follows the equals sign must stay valid JSON. */
 window.SF_CONTENT = {
- "version": 12,
+ "version": 13,
  "updated": "2026-12-22T06:41:15.161Z",
  "by": "Hozefa",
  "hero": {
@@ -1791,7 +1791,7 @@ window.SF_CONTENT = {
   }
  },
  "skills": {
-  "intro": "Explore 37 skills across 8 design areas.",
+  "intro": "",
   "sub": "the skills behind the work.",
   "areas": [
    {

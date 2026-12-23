@@ -47,11 +47,10 @@
       lead: "The six pillars and the projects behind each one.",
       blocks: [["catalogueProjects", "Projects behind each pillar", "The project sheets that open from each pillar."]] },
     { id: "skills", name: "Crafts", file: "skills.html", text: ["skills"], src: ["skills.js"],
-      lead: "The eight design areas with their skills, the ready briefs, and the crafts in the studio.",
+      lead: "The eight design areas, laid out along the process, and the crafts in the studio.",
       blocks: [
-        ["skills.intro", "Intro", ""], ["skills.sub", "Line under the title (after the &)", ""],
-        ["skills.areas", "The eight design areas", "Process tags, what we do, our skills, what you get and working with AI."],
-        ["skills.briefs", "Ready briefs", "The chips under the search box. Skill names must match the names in the areas."],
+        ["skills.sub", "Line under the title (after the &)", ""],
+        ["skills.areas", "The eight design areas", "Process tags, what we do, our skills, what you get and working with AI. The first stage of the process the area sits in is its \"main\" one."],
         ["skills.crafts", "Who is in the room (crafts)", "The cards you can turn over."]
       ] },
     { id: "news", name: "News & events", file: "news.html", text: ["news", "article"],
