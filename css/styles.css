@@ -1341,19 +1341,9 @@ html.embed .header, html.embed .mobile-menu, html.embed .skip, html.embed .reel-
 
 /* 20 Dec: tennis-ball felt on the lime (js/felt.js adds the classes). The edges are not cut sharp: the #feltEdge filter (index.html)
    roughens them into fuzz and lights them like the rim of the ball (lit top-left, shaded bottom-right). */
-.felt-t { display: inline-block; padding: 0.12em 0.08em 0.24em; margin: -0.12em -0.08em -0.24em; background: #c6f31e url(../assets/felt-lime.webp?v=2) 0 0 / 240px; -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; filter: url(#feltEdgeT); }
-.felt-b { background: none !important; isolation: isolate; }
-.felt-rel { position: relative; }
-.felt-b::before { content: ""; position: absolute; z-index: -1; pointer-events: none; }
 /* small pieces (buttons, chips): live filter */
-.felt-s::before { inset: 3px; border-radius: inherit; filter: url(#feltEdge);
-  background: url(../assets/felt-lime.webp?v=2) 0 0 / 240px; }
 /* large boxes: baked fuzzy, bevelled edge (no live filter) */
-.felt-l::before { inset: 0; border: 13px solid transparent; border-image: url(../assets/felt-edge.png?v=1) 40 / 13px round;
-  background: url(../assets/felt-lime.webp?v=2) 0 0 / 300px padding-box; }
-.felt-flat { background: url(../assets/felt-lime.webp?v=2) 0 0 / 300px !important; }
 /* each filtered felt piece is its own cached layer, so things moving around it don't make the filter run again */
-.felt-s::before, .felt-t { will-change: transform; }
 
 /* 21 Dec: the mud-under-the-pointer hover on felt is taken out again; the pyramid's four name bands are plain lime, no felt.
    Pillars: the "Explore pillar" links all sit on one line at the bottom, whatever the length of the text above. */
@@ -1375,7 +1365,7 @@ html.embed .header, html.embed .mobile-menu, html.embed .skip, html.embed .reel-
   #hdr .bar .nav .nav-logo { padding: 0 !important; margin-right: 16px; }
   #hdr .bar .nav .nav-logo { height: 17px; }
   #hdr .bar .nav .nav-logo img { height: 17px; width: 67.1px; }
-  #hdr .bar .nav a[aria-current="page"] { height: 30px; padding: 4px 12px !important; font-weight: 600; color: #0b0b0a !important; background: url(../assets/felt-lime.webp?v=2) 0 0 / 160px auto !important; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); }
+  #hdr .bar .nav a[aria-current="page"] { height: 30px; padding: 4px 12px !important; font-weight: 600; color: #0b0b0a !important; background: #c6f31e !important; box-shadow: none; }
   #hdr .snd.in-bar { position: static !important; height: 22px !important; padding: 0 !important; gap: 0 !important; border-radius: 4px; color: #fff !important; background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; opacity: 1 !important; pointer-events: auto !important; transform: none; flex: none; }
   #hdr .snd.in-bar span { display: none; }
   #hdr .snd.in-bar i { width: 16px; height: 13.3px; gap: 2.5px; }

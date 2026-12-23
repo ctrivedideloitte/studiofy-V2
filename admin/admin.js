@@ -47,11 +47,11 @@
       lead: "The six pillars and the projects behind each one.",
       blocks: [["catalogueProjects", "Projects behind each pillar", "The project sheets that open from each pillar."]] },
     { id: "skills", name: "Crafts", file: "skills.html", text: ["skills"], src: ["skills.js"],
-      lead: "The eight design areas, laid out along the process, and the crafts in the studio.",
+      lead: "The ask box and the eight design areas, laid out along the process.",
       blocks: [
         ["skills.sub", "Line under the title (after the &)", ""],
         ["skills.areas", "The eight design areas", "Process tags, what we do, our skills, what you get and working with AI. The first stage of the process the area sits in is its \"main\" one."],
-        ["skills.crafts", "Who is in the room (crafts)", "The cards you can turn over."]
+        ["skills.ask", "The ask box", "Title, example, and the one-line replies. Each reply belongs to the kind of request named beside it."]
       ] },
     { id: "news", name: "News & events", file: "news.html", text: ["news", "article"],
       lead: "News posts, articles, events and recognition.",
@@ -112,7 +112,7 @@
     "about.explorer.cuts.*.nodes.*.2.*": { tuple: ["Name", "Count"] },
     "about.explorer.cuts.*": { title: it => it.label },
     "skills.skills": { fixed: true }, "skills.at": { fixed: true },
-    "skills.areas": { fixed: true }, "skills.areas.*": { title: it => it.name, hideKeys: ["id", "main"] }, "skills.briefs.*": { title: it => it.label, hideKeys: ["id"] },
+    "skills.areas": { fixed: true }, "skills.ask.quips": { fixed: true }, "skills.ask.quips.*": { tuple: ["When they ask about", "Reply"] }, "skills.areas.*": { title: it => it.name, hideKeys: ["id", "main"] }, "skills.briefs.*": { title: it => it.label, hideKeys: ["id"] },
     "skills.areas.*.skills": { strings: true }, "skills.areas.*.stages": { strings: true }, "skills.briefs.*.skills": { strings: true }, "skills.briefs.*.beats": { strings: true }, "skills.briefs.*.out": { strings: true },
     "skills.at.*": { title: (it, i) => "Step " + (i + 1) },
     "skills.crafts.*": { tuple: ["Craft", "One line", "What they make"] },

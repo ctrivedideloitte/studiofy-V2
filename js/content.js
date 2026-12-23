@@ -1,7 +1,7 @@
 /* Studiofy content. Written by the editor at /admin (and by cms/scan.js). Every page reads its words from here.
    Hand edits are fine: what follows the equals sign must stay valid JSON. */
 window.SF_CONTENT = {
- "version": 13,
+ "version": 14,
  "updated": "2026-12-22T06:41:15.161Z",
  "by": "Hozefa",
  "hero": {
@@ -1792,6 +1792,76 @@ window.SF_CONTENT = {
  },
  "skills": {
   "intro": "",
+  "ask": {
+   "title": "What are you looking for?",
+   "placeholder": "I am looking for a UI designer for my project",
+   "button": "Ask",
+   "count": "That takes {n} skills across {m} stages.",
+   "countOne": "That takes {n} skills, all in one stage.",
+   "none": "Hmm, that one is new to us. Try words like website, app, pitch, workshop, video, brand, research or accessibility.",
+   "quips": [
+    [
+     "website",
+     "A website. So it has to look great and actually work. Rude of it to want both."
+    ],
+    [
+     "app, UI, product",
+     "UI, got it. Pixels are the easy part. Making sure nobody needs a manual is the job."
+    ],
+    [
+     "rapid, quick",
+     "Fast? Fine. We will make it clickable before the meeting ends."
+    ],
+    [
+     "service",
+     "That one lives between the screens. We will map what people actually go through."
+    ],
+    [
+     "pitch, deck",
+     "You want to win this one. Good. So do we."
+    ],
+    [
+     "workshop",
+     "Everyone in one room, one marker each. Somebody bring snacks."
+    ],
+    [
+     "video, film",
+     "Show it, don't say it. We know a few people with cameras and opinions."
+    ],
+    [
+     "research, test",
+     "Before anyone opens a design file, somebody has to ask real people. That is us."
+    ],
+    [
+     "brand",
+     "Make it look like you, everywhere. Yes, even the slide nobody reads."
+    ],
+    [
+     "accessibility",
+     "If it does not work with a keyboard, it does not work."
+    ],
+    [
+     "copy, content",
+     "Words. The cheapest thing to fix and the first thing people read."
+    ],
+    [
+     "strategy",
+     "Where should this go first? Let's find out before the budget does."
+    ],
+    [
+     "AI",
+     "AI, naturally. It drafts, we check. In that order."
+    ],
+    [
+     "programme, delivery",
+     "Keeping everyone aligned is a craft too."
+    ],
+    [
+     "design system",
+     "One source of truth, so nobody redraws the button again."
+    ]
+   ]
+  },
   "sub": "the skills behind the work.",
   "areas": [
    {

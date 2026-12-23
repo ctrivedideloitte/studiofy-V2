@@ -1,17 +1,20 @@
-/* Crafts: the skills catalogue, laid out as the process (23 Dec, second pass).
+/* Crafts: the skills catalogue as the process (23 Dec, third pass).
    Content is the Skills catalog v7 page, word for word: eight design areas, each with what we do, our skills, what you get and working with AI, and its process tags.
-   The page follows those tags: three stages down the page, each area inside its main stage as a small flow (what we do, our skills, what you get), and the one area
-   tagged "Across every stage" as a band under all three. The rail at the top fills as you scroll and lights every stage the area in view is tagged with.
-   Search is an add-on: the content prototype's keyword match (KEYWORDS, skill names matched to v7), plus a plain look through the page's own words. Not AI.
+   - The ask box: type what you are looking for; a one-line reply is typed out and the skills it takes are listed by stage. It is keyword matching (KEYWORDS, from the
+     content prototype, skill names matched to v7) with written replies (js/content.js: skills.ask), not a language model.
+   - The map: the three stages in one line with their areas, and "Across every stage" under all three.
+   - The folds: one per design area. A small looping drawing shows what the area does (ART), the three steps come in one after the other, and the AI panel is its own piece.
+   - The side nav is one sticky column: one number that changes with the stage, the stages, and the areas of the stage in view.
    Areas are edited at /admin (js/content.js: skills.areas). */
 (function () {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const K = (window.SF_CONTENT && window.SF_CONTENT.skills) || {};
-  const AREAS = K.areas || [], CRAFTS = K.crafts || [];
+  const AREAS = K.areas || [], ASK = K.ask || {};
   const STAGES = ["Discover & define", "Design & prototype", "Test & launch"], ACROSS = "Across every stage";
   const TONE = { "Discover & define": "cyan", "Design & prototype": "lime", "Test & launch": "white", "Across every stage": "paper" };
   const n2 = i => String(i).padStart(2, "0"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const stageNo = st => STAGES.indexOf(st) < 0 ? "01\u201303" : n2(STAGES.indexOf(st) + 1);
   const KEYWORDS = [
     { w: ["website", "web site", "landing page", "microsite", "web", "portal"], s: ["User experience design", "Information architecture", "Visual design", "Brand identity", "Copywriting", "Content writing", "UX writing", "Accessibility testing", "Design systems", "Prototyping"] },
     { w: ["app", "mobile", "prototype", "feature", "onboarding", "checkout", "flow", "screen", "interface", "journey", "ui", "ux", "product"], s: ["User experience design", "Interaction design", "Prototyping", "Design systems", "Visual design", "Usability testing"] },
@@ -29,83 +32,114 @@
     { w: ["programme", "program", "plan", "delivery", "timeline", "scale", "transformation"], s: ["Project management", "Product thinking", "Communication and collaboration", "Product strategy"] },
     { w: ["design system", "components", "library", "tokens"], s: ["Design systems", "Visual design", "Interaction design"] }
   ];
-  const SPARK = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 2Q11 12 20 13Q11 14 10 24Q9 14 0 13Q9 12 10 2M19 0Q19.5 4.5 24 5Q19.5 5.5 19 10Q18.5 5.5 14 5Q18.5 4.5 19 0"/></svg>';
-  const ARROW = '<svg class="sa-arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';
+  const SPARK = '<svg class="sp" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 2Q11 12 20 13Q11 14 10 24Q9 14 0 13Q9 12 10 2"/><path class="sp2" fill="currentColor" d="M19 0Q19.5 4.5 24 5Q19.5 5.5 19 10Q18.5 5.5 14 5Q18.5 4.5 19 0"/></svg>';
+
+  /* ---------- the drawings: one per area, lines only, looping while the fold is in view ---------- */
+  const svg = b => `<svg viewBox="0 0 320 260" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+  const dots = (pts, cls) => pts.map((p, i) => `<circle class="${cls}" cx="${p[0]}" cy="${p[1]}" r="${p[4] || 7}" style="--dx:${p[2]}px;--dy:${p[3]}px;--i:${i}"/>`).join("");
+  const ART = {
+    /* notes scattered, then grouped by theme, then ranked */
+    research: svg(dots([[62, 70, 40, 60], [84, 62, -30, 90], [72, 90, 120, 20], [52, 92, 200, -20], [150, 66, -90, 70], [172, 74, 60, 80], [158, 92, -20, -30], [246, 70, -150, 50], [266, 82, -60, 90], [252, 94, 30, -40]], "a-gather acc") +
+      `<g class="a-rank"><rect x="40" y="150" width="56" height="84" rx="6" class="accf" style="--i:0"/><rect x="132" y="178" width="56" height="56" rx="6" style="--i:1"/><rect x="224" y="202" width="56" height="32" rx="6" style="--i:2"/></g><path d="M24 234h272" opacity=".5"/>`),
+    /* a journey; one moment is picked to invest in first */
+    strategy: svg(`<path class="a-draw" pathLength="100" d="M22 196C70 196 76 92 128 92S186 176 232 150 270 70 300 60"/>` +
+      [[22, 196], [128, 92], [200, 160], [300, 60]].map((p, i) => `<circle class="a-pop" cx="${p[0]}" cy="${p[1]}" r="8" fill="#151513" style="--i:${i}"/>`).join("") +
+      `<g class="a-pick"><circle cx="128" cy="92" r="20" class="acc"/><circle cx="128" cy="92" r="8" class="accf"/><path class="acc" d="M128 62V30h34l-8 10 8 10h-34"/></g>`),
+    /* a screen is put together, then clicked through */
+    interaction: svg(`<rect x="50" y="18" width="220" height="224" rx="16"/><path d="M50 52h220" opacity=".5"/><circle cx="68" cy="35" r="3"/><circle cx="82" cy="35" r="3"/>
+      <rect class="a-in" x="70" y="70" width="180" height="56" rx="8" style="--i:0"/><rect class="a-in" x="70" y="138" width="84" height="40" rx="8" style="--i:1"/><rect class="a-in" x="166" y="138" width="84" height="40" rx="8" style="--i:2"/>
+      <rect class="a-in a-btn" x="70" y="192" width="180" height="32" rx="16" style="--i:3"/><path class="a-cursor" fill="#fff" stroke="#151513" stroke-width="2" d="M0 0l0 26 7-6 5 12 6-3-5-11 9-1z"/>`),
+    /* one mark, tried in a few shapes and colours */
+    brand: svg(`<rect class="a-morph accf" x="46" y="40" width="110" height="110"/><text x="176" y="140" font-size="96" font-weight="700" fill="currentColor" stroke="none" letter-spacing="-6">Aa</text>` +
+      [0, 1, 2, 3, 4].map(i => `<circle class="a-sw s${i}" cx="${62 + i * 49}" cy="206" r="18" style="--i:${i}"/>`).join("")),
+    /* lines are written; one is rewritten */
+    words: svg([[40, 60, 240], [40, 96, 200], [40, 132, 220], [40, 168, 150]].map((l, i) => `<rect class="a-type${i === 1 ? " a-old" : ""}" x="${l[0]}" y="${l[1]}" width="${l[2]}" height="14" rx="7" fill="currentColor" stroke="none" style="--i:${i}"/>`).join("") +
+      `<rect class="a-new accf" x="40" y="96" width="232" height="14" rx="7" stroke="none"/><rect class="a-caret accf" x="198" y="162" width="4" height="26" rx="2" stroke="none"/><path class="a-strike acc" d="M34 103h214"/>`),
+    /* the focus moves through each control; each one passes */
+    accessibility: svg([0, 1, 2].map(i => `<rect x="50" y="${40 + i * 66}" width="220" height="48" rx="10" opacity=".55"/><path d="M96 ${64 + i * 66}h120" opacity=".55"/><path class="a-tick acc" pathLength="100" d="M236 ${64 + i * 66}l8 8 14-16" style="--i:${i}"/>`).join("") +
+      `<rect class="a-focus acc" x="42" y="32" width="236" height="64" rx="16" stroke-width="3.5"/><g opacity=".7"><rect x="62" y="56" width="20" height="16" rx="4"/><rect x="62" y="122" width="20" height="16" rx="4"/><rect x="62" y="188" width="20" height="16" rx="4"/></g>`),
+    /* a storyboard runs past, frame by frame */
+    film: svg(`<g class="a-strip">` + [0, 1, 2, 3, 4].map(i => `<g transform="translate(${20 + i * 150} 60)"><rect width="134" height="100" rx="10"/><circle cx="${30 + (i % 3) * 30}" cy="${36 + (i % 2) * 18}" r="${10 + (i % 2) * 6}" ${i % 2 ? 'class="accf"' : ""}/><path d="M8 ${86 - (i % 3) * 8}l36-${22 + i * 2} 30 18 26-${14 + i} 26 ${20}" opacity=".7"/></g>`).join("") + `</g>
+      <path d="M0 40h320M0 180h320" opacity=".5"/><g class="a-play"><circle cx="160" cy="218" r="22" class="accf"/><path d="M153 208l18 10-18 10z" fill="#151513" stroke="#151513"/></g>`),
+    /* several tracks fall into one line, with shared review points */
+    leadership: svg([0, 1, 2].map(r => `<path d="M28 ${70 + r * 60}h264" opacity=".35"/>` + dots([0, 1, 2, 3].map(c => [52 + c * 72, 70 + r * 60, 0, [[-22, 18, -12, 24], [16, -20, 22, -14], [-14, 20, -24, 12]][r][c], 9]), "a-align" + (r === 0 ? " accf" : ""))).join("") +
+      [0, 1, 2, 3].map(c => `<path class="a-mile acc" pathLength="100" d="M${52 + c * 72} 44v172" style="--i:${c}"/>`).join(""))
+  };
 
   /* ---------- build ---------- */
   if ($("#skSub") && K.sub) $("#skSub").innerHTML = '<span>&amp;</span> ' + esc(K.sub);
-  const area = (a, i) => `<article class="sa" id="${esc(a.id)}" data-i="${i}" aria-labelledby="sa-${esc(a.id)}">
-    <header class="sa-top"><h3 id="sa-${esc(a.id)}">${esc(a.name)}</h3><div class="sa-tags">${a.stages.map(t => `<span class="sa-tag ${TONE[t] || ""}">${esc(t)}</span>`).join("")}</div></header>
-    <div class="sa-flow">
-      <div class="sa-step"><h4>What we do</h4><p>${esc(a.what)}</p></div>${ARROW}
-      <div class="sa-step sa-skills"><h4>Our skills</h4><ul role="list">${a.skills.map(s => `<li data-skill="${esc(s)}">${esc(s)}</li>`).join("")}</ul></div>${ARROW}
-      <div class="sa-step sa-get"><h4>What you get</h4><p>${esc(a.get)}</p></div>
+  const order = STAGES.concat([ACROSS]), byStage = st => AREAS.map((a, i) => i).filter(i => AREAS[i].main === st);
+  const seq = order.flatMap(byStage);
+  const aiText = t => esc(t).replace(/\bAI\b/g, '<b class="ai-w">AI</b>');
+  $("#skFolds").innerHTML = seq.map(i => { const a = AREAS[i]; return `<article class="sa ${TONE[a.main]}" id="${esc(a.id)}" data-i="${i}" aria-labelledby="sa-${esc(a.id)}">
+    <header class="sa-top"><div class="sa-tags">${a.stages.map(t => `<span class="sa-tag ${TONE[t] || ""}"><i>${stageNo(t)}</i>${esc(t)}</span>`).join("")}</div><h3 id="sa-${esc(a.id)}">${esc(a.name)}</h3></header>
+    <div class="sa-body">
+      <div class="sa-art">${ART[a.id] || ""}</div>
+      <div class="sa-flow">
+        <div class="sa-step" style="--s:0"><h4>What we do</h4><p>${esc(a.what)}</p></div>
+        <div class="sa-step sa-skills" style="--s:1"><h4>Our skills</h4><ul role="list">${a.skills.map((s, k) => `<li data-skill="${esc(s)}" style="--k:${k}">${esc(s)}</li>`).join("")}</ul></div>
+        <div class="sa-step sa-get" style="--s:2"><h4>What you get</h4><p>${esc(a.get)}</p></div>
+      </div>
     </div>
-    <div class="sa-ai"><h4>${SPARK}Working with AI</h4><p>${esc(a.ai)}</p></div>
-  </article>`;
-  const proc = $("#skProc"), idx = AREAS.map((a, i) => i);
-  proc.innerHTML = STAGES.map((st, s) => `<section class="sk-stage ${TONE[st]}" data-stage="${esc(st)}" id="stage-${s + 1}" aria-labelledby="st-${s + 1}">
-      <div class="sk-side"><div class="sk-side-in"><b aria-hidden="true">${n2(s + 1)}</b><h2 id="st-${s + 1}">${esc(st)}</h2></div></div>
-      <div class="sk-list">${idx.filter(i => AREAS[i].main === st).map(i => area(AREAS[i], i)).join("")}</div>
-    </section>`).join("") +
-    idx.filter(i => AREAS[i].main === ACROSS).map(i => `<section class="sk-stage sk-across paper" data-stage="${esc(ACROSS)}" id="stage-across"><div class="sk-across-bar" aria-hidden="true">${STAGES.map((st, s) => `<span class="${TONE[st]}">${n2(s + 1)}</span>`).join("<i></i>")}</div>${area(AREAS[i], i)}</section>`).join("");
-  $("#skRailIn").innerHTML = `<span class="sk-fill" id="skFill"></span>` + STAGES.map((st, s) => `<a class="sk-stop ${TONE[st]}" href="#stage-${s + 1}" data-stage="${esc(st)}"><b>${n2(s + 1)}</b><span>${esc(st)}</span></a>`).join("") + `<a class="sk-stop sk-stop-x paper" href="#stage-across" data-stage="${esc(ACROSS)}"><span>${esc(ACROSS)}</span></a>`;
+    <div class="sa-ai"><span class="sa-ai-ic">${SPARK}</span><div><h4>Working with AI</h4><p>${aiText(a.ai)}</p></div></div>
+  </article>`; }).join("");
+  $("#skMap").innerHTML = `<div class="sk-map-row">${STAGES.map((st, s) => `<div class="sk-mc ${TONE[st]}" style="--s:${s}"><a class="sk-mh" href="#${esc(AREAS[byStage(st)[0]].id)}"><b>${n2(s + 1)}</b><span>${esc(st)}</span></a><ul role="list">${byStage(st).map(i => `<li><a href="#${esc(AREAS[i].id)}">${esc(AREAS[i].name)}</a></li>`).join("")}</ul></div>`).join("")}</div>` +
+    byStage(ACROSS).map(i => `<a class="sk-mx" href="#${esc(AREAS[i].id)}"><span>${esc(ACROSS)}</span><b>${esc(AREAS[i].name)}</b></a>`).join("");
+  $("#skNav").innerHTML = `<div class="sk-now"><b id="skNum">01</b></div><ol role="list">${order.map(st => `<li class="sk-ns ${TONE[st]}" data-stage="${esc(st)}"><a href="#${esc(AREAS[byStage(st)[0]].id)}">${esc(st)}</a><ul role="list">${byStage(st).map(i => `<li data-i="${i}"><a href="#${esc(AREAS[i].id)}">${esc(AREAS[i].name)}</a></li>`).join("")}</ul></li>`).join("")}</ol>`;
 
-  /* ---------- the rail: fills with scroll, lights the stages of the area in view ---------- */
-  const fill = $("#skFill"), stops = $$(".sk-stop"), cards = $$(".sa", proc);
-  function rail() {
-    const r = proc.getBoundingClientRect(), mid = innerHeight * 0.5;
-    const p = Math.max(0, Math.min(1, (mid - r.top) / Math.max(1, r.height)));
-    fill.style.transform = "scaleX(" + p.toFixed(4) + ")";
-    let best = null, bd = 1e9;
-    cards.forEach(c => { if (c.hidden) return; const b = c.getBoundingClientRect(); const d = b.top > mid ? b.top - mid : b.bottom < mid ? mid - b.bottom : 0; if (d < bd) { bd = d; best = c; } });
-    const inside = r.top < mid && r.bottom > mid * 0.6, a = best && inside ? AREAS[+best.dataset.i] : null;
-    stops.forEach(s => { const st = s.dataset.stage; s.classList.toggle("on", !!a && (a.stages.includes(st) || a.stages.includes(ACROSS))); s.classList.toggle("now", !!a && a.main === st); });
-    cards.forEach(c => c.classList.toggle("is-now", c === best && inside));
+  /* ---------- the nav follows the fold in view ---------- */
+  const cards = $$(".sa"), num = $("#skNum"), nav = $("#skNav"), proc = $("#skProc");
+  let cur = -1;
+  function follow() {
+    const mid = innerHeight * 0.5; let best = null, bd = 1e9;
+    cards.forEach(c => { const b = c.getBoundingClientRect(); const d = b.top > mid ? b.top - mid : b.bottom < mid ? mid - b.bottom : 0; if (d < bd) { bd = d; best = c; } });
+    const i = best ? +best.dataset.i : -1; if (i === cur) return; cur = i;
+    const a = AREAS[i];
+    cards.forEach(c => { const on = c === best; c.classList.toggle("is-now", on); if (on) c.classList.add("seen"); });
+    $$(".sk-ns", nav).forEach(li => li.classList.toggle("on", li.dataset.stage === a.main));
+    $$(".sk-ns li", nav).forEach(li => li.classList.toggle("on", +li.dataset.i === i));
+    nav.className = "sk-nav " + TONE[a.main];
+    const t = stageNo(a.main); if (num.textContent !== t) { num.classList.remove("sw"); void num.offsetWidth; num.textContent = t; num.classList.add("sw"); num.classList.toggle("wide", t.length > 2); }
   }
-  let tick = 0; const onScroll = () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; rail(); }); };
-  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll);
-  $("#skRailIn").addEventListener("click", e => { const a = e.target.closest(".sk-stop"); if (!a) return; e.preventDefault(); const t = $(a.getAttribute("href")); if (t) scrollTo({ top: t.getBoundingClientRect().top + scrollY - 130, behavior: reduce ? "auto" : "smooth" }); });
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
-  cards.forEach(c => io.observe(c)); $$(".sk-side-in", proc).forEach(c => io.observe(c));
+  let tick = 0; const onScroll = () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; follow(); }); };
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); follow();
+  const jump = e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const t = document.getElementById(a.getAttribute("href").slice(1)); if (!t) return; e.preventDefault(); scrollTo({ top: t.getBoundingClientRect().top + scrollY - 104, behavior: reduce ? "auto" : "smooth" }); };
+  nav.addEventListener("click", jump); $("#skMap").addEventListener("click", jump);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.2 });
+  io.observe($("#skMap")); io.observe($("#skAsk"));
+  /* fold by fold: the page settles on each area (wide screens, and only while the folds are in view) */
+  const snap = () => document.documentElement.classList.toggle("sk-snap", innerWidth > 1000 && !reduce); snap(); addEventListener("resize", snap);
 
-  /* ---------- search (add-on) ---------- */
-  const input = $("#skQ"), status = $("#skStatus"), clear = $("#skClear");
+  /* ---------- the ask box ---------- */
+  const input = $("#skQ"), reply = $("#skReply"), say = $("#skSay"), need = $("#skNeed");
+  $("#skAskH").textContent = ASK.title || ""; input.placeholder = ASK.placeholder || ""; $("#skGo").textContent = ASK.button || "Ask";
+  const STOP = new Set("for the and our with you can need want looking project help get make some new have that this design designer designers your someone who are what how".split(" "));
   const words = t => t.toLowerCase().replace(/[^a-z0-9\s\-]/g, " ").split(/\s+/).filter(Boolean);
   function match(text) {
-    const t = " " + words(text).join(" ") + " ", score = {}, toks = words(text).filter(w => w.length > 2), areaHit = new Set();
-    KEYWORDS.forEach(r => { if (r.w.some(w => w.length <= 3 ? new RegExp("\\b" + w + "\\b").test(t) : t.includes(w))) r.s.forEach(x => { score[x] = 1; }); });
-    AREAS.forEach((a, i) => {
-      a.skills.forEach(s => { const l = s.toLowerCase(); if (toks.some(w => l.includes(w))) score[s] = 1; });
-      const body = (a.name + " " + a.what + " " + a.get + " " + a.ai + " " + a.stages.join(" ")).toLowerCase();
-      if (toks.some(w => body.includes(w))) areaHit.add(i);
+    const t = " " + words(text).join(" ") + " ", hit = new Set(), toks = words(text).filter(w => w.length > 2 && !STOP.has(w)); let top = -1, topN = 0;
+    KEYWORDS.forEach((r, g) => { const n = r.w.filter(w => w.length <= 3 ? new RegExp("\\b" + w + "\\b").test(t) : t.includes(w)).length; if (n) { r.s.forEach(x => hit.add(x)); if (n > topN) { topN = n; top = g; } } });
+    AREAS.forEach(a => a.skills.forEach(s => { const l = s.toLowerCase(); if (toks.some(w => l.includes(w))) hit.add(s); }));
+    return { hit, top };
+  }
+  let typing = 0;
+  function type(el, text, done) { clearInterval(typing); if (reduce) { el.textContent = text; done && done(); return; } let n = 0; el.textContent = ""; el.classList.add("typing"); typing = setInterval(() => { n += 2; el.textContent = text.slice(0, n); if (n >= text.length) { clearInterval(typing); el.classList.remove("typing"); done && done(); } }, 22); }
+  function mark(hit) { $$(".sa li[data-skill]").forEach(li => { li.classList.toggle("hit", !!hit && hit.has(li.dataset.skill)); li.classList.toggle("off", !!hit && hit.size > 0 && !hit.has(li.dataset.skill)); }); $$(".sk-ns li", nav).forEach(li => li.classList.toggle("has", !!hit && AREAS[+li.dataset.i].skills.some(s => hit.has(s)))); }
+  function ask() {
+    const v = input.value.trim(); if (!v) return clearAll();
+    const m = match(v); reply.hidden = false; need.innerHTML = ""; need.classList.remove("in");
+    if (!m.hit.size) { mark(null); type(say, ASK.none || ""); return; }
+    const groups = order.map(st => ({ st, rows: byStage(st).map(i => ({ i, sk: AREAS[i].skills.filter(s => m.hit.has(s)) })).filter(r => r.sk.length) })).filter(g => g.rows.length);
+    const n = m.hit.size, quip = m.top >= 0 && ASK.quips && ASK.quips[m.top] ? ASK.quips[m.top][1] + " " : "";
+    const count = (groups.length === 1 ? ASK.countOne || ASK.count || "" : ASK.count || "").replace("{n}", n).replace("{m}", groups.length);
+    mark(m.hit);
+    type(say, quip + count, () => {
+      need.innerHTML = groups.map((g, k) => `<div class="sk-ng ${TONE[g.st]}" style="--k:${k}"><span class="sk-ngh"><i>${stageNo(g.st)}</i>${esc(g.st)}</span>${g.rows.map(r => `<a class="sk-nr" href="#${esc(AREAS[r.i].id)}"><b>${esc(AREAS[r.i].name)}</b><span>${r.sk.map(s => `<em>${esc(s)}</em>`).join("")}</span></a>`).join("")}</div>`).join("");
+      requestAnimationFrame(() => need.classList.add("in"));
     });
-    return { skills: new Set(Object.keys(score)), areaHit };
+    if (window.sfSound && sfSound.pop) sfSound.pop(0);
   }
-  function paint() {
-    const v = input.value.trim(), m = v ? match(v) : null; let shown = 0, lit = 0;
-    cards.forEach(el => {
-      const i = +el.dataset.i; let any = false;
-      $$("li", el).forEach(li => { const hit = !!m && m.skills.has(li.dataset.skill); li.classList.toggle("hit", hit); li.classList.toggle("off", !!m && !hit); if (hit) { any = true; lit++; } });
-      const show = !m || any || m.areaHit.has(i); el.hidden = !show; if (show) { shown++; el.classList.add("in"); }
-    });
-    $$(".sk-stage", proc).forEach(s => { s.hidden = !s.querySelector(".sa:not([hidden])"); });
-    clear.hidden = !v; proc.classList.toggle("is-search", !!m);
-    status.textContent = !m ? "" : shown ? lit + (lit === 1 ? " skill" : " skills") + " in " + shown + (shown === 1 ? " design area" : " design areas") + "." : "No match yet. Try words like website, app, pitch, workshop, video, brand, research or accessibility.";
-    rail();
-  }
-  let t; input.addEventListener("input", () => { clearTimeout(t); t = setTimeout(paint, 120); });
-  $("#skSearch").addEventListener("submit", e => { e.preventDefault(); paint(); const first = proc.querySelector(".sa:not([hidden])"); if (first && input.value.trim()) scrollTo({ top: proc.getBoundingClientRect().top + scrollY - 150, behavior: reduce ? "auto" : "smooth" }); });
-  clear.addEventListener("click", () => { input.value = ""; paint(); input.focus(); });
-  addEventListener("keydown", e => { if (e.key === "/" && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); input.focus(); } if (e.key === "Escape" && document.activeElement === input) { input.value = ""; paint(); } });
-  paint();
-
-  /* ---------- who is in the room: unchanged ---------- */
-  const box = $("#skCrafts");
-  if (box) {
-    box.innerHTML = CRAFTS.map((c, i) => `<button type="button" class="sk-card" aria-pressed="false" data-reveal style="--d:${i % 5}"><span class="sk-in"><span class="sk-f"><i>${n2(i + 1)}</i><b>${esc(c[0])}</b></span><span class="sk-b"><em>${esc(c[1])}</em>${c[2].map(x => `<span>${esc(x)}</span>`).join("")}</span></span></button>`).join("");
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.08 });
-    $$("#skCrafts [data-reveal]").forEach(e => io.observe(e));
-    box.addEventListener("click", e => { const b = e.target.closest(".sk-card"); if (!b) return; b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); if (window.sfSound && sfSound.flip) sfSound.flip(); });
-  }
+  function clearAll() { clearInterval(typing); input.value = ""; reply.hidden = true; say.textContent = ""; need.innerHTML = ""; mark(null); }
+  $("#skSearch").addEventListener("submit", e => { e.preventDefault(); ask(); });
+  $("#skClear").addEventListener("click", () => { clearAll(); input.focus(); });
+  need.addEventListener("click", jump);
 })();
