@@ -150,3 +150,6 @@
 .ts-lab { height: 58px; align-items: flex-end; gap: 10px; padding-bottom: 12px; box-sizing: border-box; font: 700 clamp(1.15rem, 1.5vw, 1.5rem)/1 var(--font); letter-spacing: -0.02em; color: #fff; pointer-events: none; }
 .ts-lab span { font-size: 0.86rem; font-weight: 500; color: rgba(255, 255, 255, 0.5); }
 @media (max-width: 810px) { .ts-lab { height: 46px; } }
+
+/* 23 Dec: the studio's name in brackets after each location */
+.ts-lab em, .tw-grps em, .tw-grp em { font-style: normal; font-weight: 500; color: rgba(255, 255, 255, 0.62); }

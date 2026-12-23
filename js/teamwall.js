@@ -123,20 +123,22 @@
     cards.forEach((c, i) => { const w = who(i), k = w ? studios.findIndex(st => st.slug === w.studio || st.name === w.studio) : -1; c.city = k >= 0 ? k : pool[i]; });
   }
   /* Pune's people wear the Wada pattern */
+  /* 23 Dec: each location carries its studio's name in brackets. Names as on the studio identities ("Twelve years" page); Kolkata has no name yet. A studio's own "studio" field in the data wins if it is ever added. */
+  const STUDIO_NAME = Object.assign({ mumbai: "Khopchaa", pune: "Wada", gurugram: "Chaupaal", bengaluru: "Namma", hyderabad: "Minar", chennai: "Madras" }, ...((window.SF && SF.studios) || []).filter(x => x.studio).map(x => ({ [x.slug]: x.studio })));
   /* the back of every card: hover (or tap) turns the photo over to show the person's studio */
   /* one colour per studio on the back (Pune is the Wada green); [colour, 1 = light colour so the logo and text go black] */
   const TONES = { pune: ["#1f6b45", 0], mumbai: ["#d9482b", 0], hyderabad: ["#5b3a9e", 0], bengaluru: ["#e8b923", 1], chennai: ["#0f5e9c", 0], kolkata: ["#a51d36", 0], gurugram: ["#127a73", 0] };
   { const LGB = (window.SF && SF.logos) || {};
     cards.forEach(c => {
       const st = studios[c.city] || {}, tone = TONES[st.slug] || ["#1c1c1a", 0], logo = LGB[st.slug] ? (tone[1] ? LGB[st.slug] : LGB[st.slug].replace("-k.png", ".png")) : "";
-      c.el.insertAdjacentHTML("beforeend", `<div class="tw-back${tone[1] ? " is-light" : ""}" style="background:${tone[0]}" aria-hidden="true">${logo ? `<img src="${logo}" alt="" loading="lazy" decoding="async">` : ""}<p><b>${nameOf(c.i)}</b><span>${st.name || ""}</span></p></div>`);
+      c.el.insertAdjacentHTML("beforeend", `<div class="tw-back${tone[1] ? " is-light" : ""}" style="background:${tone[0]}" aria-hidden="true">${logo ? `<img src="${logo}" alt="" loading="lazy" decoding="async">` : ""}<p><span>${st.name || ""}</span></p></div>`);
       if (coarse) c.el.addEventListener("click", () => { const on = !c.el.classList.contains("flip"); cards.forEach(o => o.el.classList.remove("flip")); c.el.classList.toggle("flip", on); });
     }); }
   /* Mix / Sort. Sorted, every card flies to its studio's column; the wall stops drifting and cannot be dragged until it is mixed again. */
   const LG = (window.SF && SF.logos) || {};
   const groups = studios.map((st, i) => {
     const el = document.createElement("div"); el.className = "tw-grp";
-    el.innerHTML = `<b>${st.city || st.name}</b><span>${cards.filter(c => c.city === i).length}</span>`;   // 20 Dec: location only (the logo is on the back of each photo)
+    el.innerHTML = `<b>${st.city || st.name}</b>${STUDIO_NAME[st.slug] ? `<em>(${STUDIO_NAME[st.slug]})</em>` : ""}<span>${cards.filter(c => c.city === i).length}</span>`;   // 20 Dec: location only (the logo is on the back of each photo)
     grpBox.append(el);
     return { el, list: cards.filter(c => c.city === i) };
   });
@@ -162,7 +164,7 @@
     const rest = ALL.filter(p => !studios.some(st => p.studio === st.slug || p.studio === st.name)); if (rest.length) groupsL.push({ st: { name: "More" }, ppl: rest });
     /* 21 Dec: the list is now the endless sorted wall of js/teamsort.js (rows by location, pannable any way) */
     const photoOf = pp => pp.photo && pp.photo.trim() ? (pp.photo.includes("/") ? pp.photo : "assets/team/" + pp.photo) : "";
-    var SORT = window.sfTeamSort ? sfTeamSort(list, groupsL.map(g => ({ name: g.st.city || g.st.name, people: g.ppl.map(pp => ({ name: pp.name, photo: photoOf(pp) })) }))) : null; window.__twSort = SORT;
+    var SORT = window.sfTeamSort ? sfTeamSort(list, groupsL.map(g => ({ name: g.st.city || g.st.name, studio: STUDIO_NAME[g.st.slug] || "", people: g.ppl.map(pp => ({ name: pp.name, photo: photoOf(pp) })) }))) : null; window.__twSort = SORT;
   }
   function listIn() { if (SORT) SORT.show(true); }
   cards.forEach(c => { c.el.style.zIndex = String(10 + c.z); });

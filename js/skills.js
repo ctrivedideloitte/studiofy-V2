@@ -90,10 +90,16 @@
   /* ---------- the nav follows the fold in view ---------- */
   const cards = $$(".sa"), num = $("#skNum"), nav = $("#skNav"), proc = $("#skProc");
   let cur = -1;
+  /* 23 Dec (4): the folds stack. Each area sticks under the menu and the next one slides up over it (no snapping: the page scrolls as it always does), the one underneath sinks back a little. */
+  const folds = $("#skFolds"), stackOK = () => innerWidth > 1000 && innerHeight >= 720 && !reduce;
+  let stack = false, tops = [];
+  function measure() { stack = stackOK() && cards.every(c => c.offsetHeight <= innerHeight - 100); folds.classList.toggle("is-stack", stack); const gap = parseFloat(getComputedStyle(folds).rowGap) || 0; let y = folds.getBoundingClientRect().top + scrollY; tops = cards.map(c => { const t = y; y += c.offsetHeight + gap + (parseFloat(getComputedStyle(c).marginBottom) || 0); return t; }); }
   function follow() {
-    const mid = innerHeight * 0.5; let best = null, bd = 1e9;
-    cards.forEach(c => { const b = c.getBoundingClientRect(); const d = b.top > mid ? b.top - mid : b.bottom < mid ? mid - b.bottom : 0; if (d < bd) { bd = d; best = c; } });
-    const i = best ? +best.dataset.i : -1; if (i === cur) return; cur = i;
+    const line = stack ? 100 : innerHeight * 0.5; let k = 0;
+    cards.forEach((c, n) => { if (tops[n] - scrollY <= line + (stack ? innerHeight * 0.45 : 0)) k = n; });
+    if (stack) cards.forEach((c, n) => { const nx = cards[n + 1]; const p = nx ? Math.max(0, Math.min(1, (100 + c.offsetHeight - (tops[n + 1] - scrollY)) / c.offsetHeight)) : 0; c.style.setProperty("--cover", p.toFixed(3)); }); else cards.forEach(c => c.style.removeProperty("--cover"));
+    cards.forEach((c, n) => { if (tops[n] - scrollY < innerHeight * 0.82) c.classList.add("seen"); });
+    const best = cards[k], i = +best.dataset.i; if (i === cur) return; cur = i;
     const a = AREAS[i];
     cards.forEach(c => { const on = c === best; c.classList.toggle("is-now", on); if (on) c.classList.add("seen"); });
     $$(".sk-ns", nav).forEach(li => li.classList.toggle("on", li.dataset.stage === a.main));
@@ -102,13 +108,12 @@
     const t = stageNo(a.main); if (num.textContent !== t) { num.classList.remove("sw"); void num.offsetWidth; num.textContent = t; num.classList.add("sw"); num.classList.toggle("wide", t.length > 2); }
   }
   let tick = 0; const onScroll = () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; follow(); }); };
-  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); follow();
-  const jump = e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const t = document.getElementById(a.getAttribute("href").slice(1)); if (!t) return; e.preventDefault(); scrollTo({ top: t.getBoundingClientRect().top + scrollY - 104, behavior: reduce ? "auto" : "smooth" }); };
+  measure(); addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", () => { measure(); cur = -1; onScroll(); }); addEventListener("load", () => { measure(); follow(); }); follow();
+  if (window.ResizeObserver) new ResizeObserver(() => { measure(); onScroll(); }).observe(document.body);
+  const jump = e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const t = document.getElementById(a.getAttribute("href").slice(1)); if (!t) return; e.preventDefault(); const n = cards.indexOf(t); scrollTo({ top: (n >= 0 ? tops[n] : t.getBoundingClientRect().top + scrollY) - 98, behavior: reduce ? "auto" : "smooth" }); };
   nav.addEventListener("click", jump); $("#skMap").addEventListener("click", jump);
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.2 });
   io.observe($("#skMap")); io.observe($("#skAsk"));
-  /* fold by fold: the page settles on each area (wide screens, and only while the folds are in view) */
-  const snap = () => document.documentElement.classList.toggle("sk-snap", innerWidth > 1000 && !reduce); snap(); addEventListener("resize", snap);
 
   /* ---------- the ask box ---------- */
   const input = $("#skQ"), reply = $("#skReply"), say = $("#skSay"), need = $("#skNeed");

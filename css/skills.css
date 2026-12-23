@@ -35,7 +35,6 @@
 .sk-mx span { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; } .sk-mx b { font-size: clamp(1.2rem, 2vw, 1.9rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1; } .sk-mx:hover b { text-decoration: underline; text-underline-offset: 5px; }
 
 /* ---------- the folds, with one side nav that follows ---------- */
-html.sk-snap { scroll-snap-type: y proximity; }
 .sk-proc { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(20px, 4vw, 70px); align-items: start; padding: 0 var(--gutter) clamp(56px, 9vw, 140px); }
 .sk-nav { position: sticky; top: 104px; }
 .sk-now { height: clamp(110px, 12.5vw, 190px); overflow: hidden; }
@@ -49,7 +48,7 @@ html.sk-snap { scroll-snap-type: y proximity; }
 .sk-ns li a { display: block; padding: 6px 0 6px 20px; color: rgba(255, 255, 255, 0.5); text-decoration: none; font-size: 0.9rem; font-weight: 500; line-height: 1.25; box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.14); transition: color 250ms ease, box-shadow 250ms ease; } .sk-ns li:last-child a { margin-bottom: 12px; }
 .sk-ns li.on a { color: #fff; box-shadow: inset 2px 0 0 var(--c); } .sk-ns li.has a::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-radius: 50%; background: var(--c); vertical-align: 1px; }
 .sk-folds { display: grid; gap: 14px; min-width: 0; }
-.sa { scroll-snap-align: start; scroll-margin-top: 96px; min-height: calc(100svh - 120px); display: grid; grid-template-rows: auto 1fr auto; gap: clamp(18px, 2.2vw, 30px); border-radius: 30px; background: #151513; padding: clamp(20px, 2.6vw, 40px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); transition: box-shadow 500ms ease; }
+.sa { scroll-margin-top: 96px; min-height: calc(100svh - 120px); display: grid; grid-template-rows: auto 1fr auto; gap: clamp(18px, 2.2vw, 30px); border-radius: 30px; background: #151513; padding: clamp(20px, 2.6vw, 40px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); transition: box-shadow 500ms ease; }
 .sa.is-now { box-shadow: inset 0 0 0 1.5px var(--c); }
 .sa-top { display: flex; flex-direction: column; gap: 14px; }
 .sa h3 { margin: 0; font-size: clamp(2rem, 4vw, 3.9rem); font-weight: 700; letter-spacing: -0.045em; line-height: 0.98; text-wrap: balance; }
@@ -118,3 +117,9 @@ html.sk-snap { scroll-snap-type: y proximity; }
   .sk-ask-in, .sk-mc, .sk-mx, .sa-step, .sa-skills li, .sa-ai { opacity: 1; transform: none; transition: none; } .sa-step::before { background: var(--c); }
   .sa-art *, .sk-spark, .sa-ai::before, .ai-w, .sa-ai-ic .sp, .sa-ai-ic .sp2, .sk-ask-in::before, .sk-now b.sw { animation: none !important; } .a-tick { stroke-dashoffset: 0; }
 }
+
+/* 23 Dec (4): stacked folds (js adds .is-stack when every fold fits the screen) */
+.sk-folds.is-stack { gap: 0; padding-bottom: 4vh; }
+.sk-folds.is-stack .sa { position: sticky; top: 98px; min-height: calc(100svh - 122px); margin-bottom: 26vh; transform-origin: 50% 0; transform: scale(calc(1 - var(--cover, 0) * 0.06)); filter: brightness(calc(1 - var(--cover, 0) * 0.55)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 -24px 60px rgba(0, 0, 0, 0.55); will-change: transform; }
+.sk-folds.is-stack .sa.is-now { box-shadow: inset 0 0 0 1.5px var(--c), 0 -24px 60px rgba(0, 0, 0, 0.55); } .sk-folds.is-stack .sa.paper { box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.55); }
+.sk-folds.is-stack .sa:last-child { margin-bottom: 0; }

@@ -25,8 +25,8 @@ window.sfTeamSort = function (box, groups) {
     const frag = document.createDocumentFragment();
     for (let row = 0; row < groups.length; row++) {
       const g = groups[row], n = g.people.length;
-      const lab = document.createElement("div"); lab.className = "ts-lab"; lab.innerHTML = `<b>${esc(g.name)}</b><span>${n}</span>`;
-      frag.appendChild(lab); const gx0 = Math.round(gutter()); rows.push({ el: lab, y: row * stepY, x: gx0, tx: gx0, maxX: gx0, minX: Math.min(gx0, W - gx0 - (Math.max(...groups.map(q => q.people.length)) * stepX - gap)) });
+      const lab = document.createElement("div"); lab.className = "ts-lab"; lab.innerHTML = `<b>${esc(g.name)}</b>${g.studio ? `<em>(${esc(g.studio)})</em>` : ""}<span>${n}</span>`;
+      frag.appendChild(lab); const gx0 = Math.round(gutter()); rows.push({ el: lab, n, y: row * stepY, x: gx0, tx: gx0, maxX: gx0, minX: gx0 });
       for (let c = 0; c < n; c++) {
         const p = g.people[c], el = document.createElement("figure"); el.className = "ts-t" + (p.photo ? "" : " no-ph");
         el.dataset.src = p.photo || ""; el.innerHTML = `<div class="ts-in">${p.photo ? "" : `<span class="tw-ini">${esc(ini(p.name))}</span>`}<figcaption>${esc(p.name)}</figcaption></div>`;
@@ -54,8 +54,11 @@ window.sfTeamSort = function (box, groups) {
     if (mo.glide) { const g = mo.glide, pr = Math.min(1, Math.max(0, (now - g.start) / M.glide)), d = cubic(pr), x = g.dx * d, y = g.dy * d;
       rows.forEach(r => { r.x += x - g.x; r.tx += x - g.x; }); mo.y += y - g.y; mo.ty += y - g.y; g.x = x; g.y = y; if (pr === 1) mo.glide = null; }
     const a = 1 - Math.pow(1 - M.follow, s * 60); let side = false;
+    /* 23 Dec: sideways the wall stops where the longest row ON SCREEN ends (it used to run on to the end of the longest row anywhere, which left the screen empty and felt stuck) */
+    { let most = 0; for (const r of rows) { const y = r.y + mo.ty; if (y > -stepY * 0.5 && y < H - band - th * 0.4) most = Math.max(most, r.n); } if (!most) most = Math.max(...rows.map(r => r.n));
+      const lim = Math.min(rows[0].maxX, W - rows[0].maxX - (most * stepX - gap)); for (const r of rows) r.minX = lim; }
     if (!mo.drag) mo.y += (mo.ty - mo.y) * a;
-    for (const r of rows) { r.tx = Math.min(r.maxX, Math.max(r.minX, r.tx)); r.x = Math.min(r.maxX, Math.max(r.minX, r.x)); if (!mo.drag) r.x += (r.tx - r.x) * a; if (Math.abs(r.tx - r.x) > M.settle) side = true; else r.x = r.tx; }
+    for (const r of rows) { r.tx = Math.min(r.maxX, Math.max(r.minX, r.tx)); if (mo.drag) r.x = Math.min(r.maxX, Math.max(r.minX, r.x)); if (!mo.drag) r.x += (r.tx - r.x) * a; if (Math.abs(r.tx - r.x) > M.settle) side = true; else r.x = r.tx; }
     mo.ty = Math.min(maxY, Math.max(minY, mo.ty)); mo.y = Math.min(maxY, Math.max(minY, mo.y));   // the wall stops at its edges
     const moving = !!(mo.drag || mo.glide || side || Math.abs(mo.ty - mo.y) > M.settle);
     if (!moving) mo.y = mo.ty;
