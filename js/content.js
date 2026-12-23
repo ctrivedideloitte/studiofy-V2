@@ -1,7 +1,7 @@
 /* Studiofy content. Written by the editor at /admin (and by cms/scan.js). Every page reads its words from here.
    Hand edits are fine: what follows the equals sign must stay valid JSON. */
 window.SF_CONTENT = {
- "version": 11,
+ "version": 12,
  "updated": "2026-12-22T06:41:15.161Z",
  "by": "Hozefa",
  "hero": {
@@ -1791,7 +1791,345 @@ window.SF_CONTENT = {
   }
  },
  "skills": {
-  "intro": "Experience Design covers two disciplines: Interaction Design and User Experience Design.",
+  "intro": "Explore 37 skills across 8 design areas.",
+  "sub": "the skills behind the work.",
+  "areas": [
+   {
+    "id": "research",
+    "name": "Customer Research & Insights",
+    "stages": [
+     "Discover & define",
+     "Test & launch"
+    ],
+    "what": "We combine customer feedback with usage data to understand what drives adoption and retention.",
+    "skills": [
+     "User research",
+     "Customer interviews",
+     "Survey design",
+     "Behavioral analytics",
+     "Insight synthesis"
+    ],
+    "get": "A ranked list of unmet needs, supporting evidence and recommendations for what to test next.",
+    "ai": "AI groups interview notes by theme. We check each finding against the original conversations.",
+    "main": "Discover & define"
+   },
+   {
+    "id": "strategy",
+    "name": "Experience Strategy",
+    "stages": [
+     "Discover & define"
+    ],
+    "what": "We help you decide which parts of the customer journey deserve investment first.",
+    "skills": [
+     "Stakeholder workshops",
+     "Competitive research",
+     "Journey mapping",
+     "Customer personas",
+     "Product strategy"
+    ],
+    "get": "A customer journey map and a roadmap that weighs customer impact against delivery effort.",
+    "ai": "We use AI to sort feedback by journey stage, then verify which problems recur across channels.",
+    "main": "Discover & define"
+   },
+   {
+    "id": "interaction",
+    "name": "UX & Interaction Design",
+    "stages": [
+     "Design & prototype",
+     "Test & launch"
+    ],
+    "what": "We simplify complex tasks so customers can complete them without help.",
+    "skills": [
+     "User experience design",
+     "Interaction design",
+     "Information architecture",
+     "Prototyping",
+     "Design systems"
+    ],
+    "get": "A clickable prototype, user test findings and screen specifications for developers.",
+    "ai": "We use AI to prototype alternative paths, then test which steps users can skip.",
+    "main": "Design & prototype"
+   },
+   {
+    "id": "brand",
+    "name": "Visual Design & Brand Experience",
+    "stages": [
+     "Design & prototype"
+    ],
+    "what": "We make your brand recognizable across products, campaigns and channels.",
+    "skills": [
+     "Visual design",
+     "Brand identity",
+     "Graphic design",
+     "Motion design"
+    ],
+    "get": "Brand guidelines and reusable templates for screens and campaigns.",
+    "ai": "We use AI to explore layouts and color palettes, then refine the options that fit your brand.",
+    "main": "Design & prototype"
+   },
+   {
+    "id": "words",
+    "name": "Content Design & Storytelling",
+    "stages": [
+     "Design & prototype",
+     "Test & launch"
+    ],
+    "what": "We explain what your product offers and help customers take the next step.",
+    "skills": [
+     "Copywriting",
+     "Content writing",
+     "UX writing",
+     "Storytelling"
+    ],
+    "get": "A product narrative, campaign copy and guidance for key moments such as sign-up and renewal.",
+    "ai": "AI drafts alternative messages. Our writers check the claims, refine the tone and test for clarity.",
+    "main": "Design & prototype"
+   },
+   {
+    "id": "accessibility",
+    "name": "Usability & Accessibility",
+    "stages": [
+     "Design & prototype",
+     "Test & launch"
+    ],
+    "main": "Test & launch",
+    "what": "We test key tasks with users and check for barriers to keyboard and screen reader access.",
+    "skills": [
+     "Usability testing",
+     "Heuristic evaluation",
+     "Accessibility testing"
+    ],
+    "get": "A list of issues ranked by severity, with evidence and recommended fixes for each.",
+    "ai": "We use AI to draft image descriptions, then edit them in context and test them with a screen reader."
+   },
+   {
+    "id": "film",
+    "name": "Film, Motion & Immersive Experiences",
+    "stages": [
+     "Design & prototype",
+     "Test & launch"
+    ],
+    "main": "Test & launch",
+    "what": "We show how a product or service works, even before customers can try it.",
+    "skills": [
+     "Film and video",
+     "Animation",
+     "Storyboarding",
+     "Immersive experiences"
+    ],
+    "get": "A storyboard and a finished film, animation or interactive demo tailored to your audience.",
+    "ai": "AI turns scripts into rough storyboards so you can review the sequence before production begins."
+   },
+   {
+    "id": "leadership",
+    "name": "Design Leadership & Delivery",
+    "stages": [
+     "Across every stage"
+    ],
+    "what": "We set a shared design direction and coordinate delivery across teams and releases.",
+    "skills": [
+     "Creative vision",
+     "Creative direction",
+     "Design critique",
+     "Product thinking",
+     "Project management",
+     "Communication and collaboration",
+     "Thought leadership"
+    ],
+    "get": "A delivery plan with clear owners, shared design standards and review points for each release.",
+    "ai": "AI flags inconsistencies across designs. We use customer evidence and business priorities to decide what to change.",
+    "main": "Across every stage"
+   }
+  ],
+  "briefs": [
+   {
+    "id": "prototype",
+    "label": "Create a prototype",
+    "ask": "“Can we see it working before we build it?”",
+    "skills": [
+     "User experience design",
+     "Interaction design",
+     "Prototyping",
+     "Design systems",
+     "Visual design",
+     "Usability testing"
+    ],
+    "beats": [
+     "Sketch the flow.",
+     "Make it clickable.",
+     "Test it, then improve it."
+    ],
+    "out": [
+     "Clickable prototype",
+     "User flows",
+     "User testing results"
+    ]
+   },
+   {
+    "id": "pitch",
+    "label": "Create a pitch deck",
+    "ask": "“We need to win this one.”",
+    "skills": [
+     "Competitive research",
+     "Product strategy",
+     "Storytelling",
+     "Copywriting",
+     "Visual design",
+     "Graphic design",
+     "Brand identity",
+     "Storyboarding"
+    ],
+    "beats": [
+     "Find the story.",
+     "Show the art of the possible.",
+     "Make it look real."
+    ],
+    "out": [
+     "A stronger narrative",
+     "Art of the possible",
+     "Storyboards"
+    ]
+   },
+   {
+    "id": "workshop",
+    "label": "Run a workshop",
+    "ask": "“Get everyone in a room and agree on the problem.”",
+    "skills": [
+     "Stakeholder workshops",
+     "Journey mapping",
+     "Customer personas",
+     "User research",
+     "Communication and collaboration"
+    ],
+    "beats": [
+     "Everyone grabs a marker.",
+     "Map what people go through.",
+     "Leave with one direction."
+    ],
+    "out": [
+     "Journey maps",
+     "User personas",
+     "Business objectives"
+    ]
+   },
+   {
+    "id": "website",
+    "label": "Design a website",
+    "ask": "“It should look great and actually work.”",
+    "skills": [
+     "User experience design",
+     "Information architecture",
+     "Visual design",
+     "Brand identity",
+     "Copywriting",
+     "Content writing",
+     "UX writing",
+     "Accessibility testing",
+     "Design systems",
+     "Prototyping"
+    ],
+    "beats": [
+     "Map the pages.",
+     "Design the look and the words.",
+     "Check it works for everyone."
+    ],
+    "out": [
+     "Content architecture",
+     "User flows",
+     "Style guide and design system"
+    ]
+   },
+   {
+    "id": "film",
+    "label": "Tell it on film",
+    "ask": "“Can we show it, not just say it?”",
+    "skills": [
+     "Film and video",
+     "Animation",
+     "Storyboarding",
+     "Storytelling",
+     "Motion design",
+     "Immersive experiences"
+    ],
+    "beats": [
+     "Storyboard the idea.",
+     "Shoot and animate it.",
+     "Cut it until it moves people."
+    ],
+    "out": [
+     "Storyboards",
+     "Animation",
+     "Pursuit videos or case studies"
+    ]
+   },
+   {
+    "id": "test",
+    "label": "Test it with real people",
+    "ask": "“Will anyone actually be able to use this?”",
+    "skills": [
+     "User research",
+     "Customer interviews",
+     "Survey design",
+     "Usability testing",
+     "Heuristic evaluation",
+     "Accessibility testing",
+     "Behavioral analytics"
+    ],
+    "beats": [
+     "Find the people.",
+     "Watch where they struggle.",
+     "Fix what matters first."
+    ],
+    "out": [
+     "Research findings",
+     "Usability benchmark",
+     "What to fix first"
+    ]
+   },
+   {
+    "id": "direction",
+    "label": "Set the creative direction",
+    "ask": "“Where should all of this be heading?”",
+    "skills": [
+     "Creative vision",
+     "Creative direction",
+     "Design critique",
+     "Thought leadership",
+     "Brand identity",
+     "Storytelling"
+    ],
+    "beats": [
+     "Decide what great looks like.",
+     "Review the work against it.",
+     "Make the standard stick."
+    ],
+    "out": [
+     "Creative direction and design strategy",
+     "Design reviews and quality control"
+    ]
+   },
+   {
+    "id": "programme",
+    "label": "Run a design programme",
+    "ask": "“Keep everything moving and everyone aligned.”",
+    "skills": [
+     "Project management",
+     "Product thinking",
+     "Product strategy",
+     "Stakeholder workshops",
+     "Communication and collaboration"
+    ],
+    "beats": [
+     "Agree the plan.",
+     "Keep everyone aligned.",
+     "Review and adjust."
+    ],
+    "out": [
+     "Product roadmap",
+     "Project estimates"
+    ]
+   }
+  ],
   "skills": [
    {
     "id": "dm",
@@ -1974,7 +2312,7 @@ window.SF_CONTENT = {
     ]
    ]
   ],
-  "introTail": "Six skills describe what great looks like."
+  "introTail": ""
  },
  "catalogueProjects": [
   [
